@@ -1,0 +1,45 @@
+sh	Dark Angel
+se	1	Dark Angel	2000-2001
+ep	1	1	Pilot	None	Dark Angel	12/12/2012
+ep	1	2	Heat	None	Dark Angel	12/12/2012
+ep	1	3	Flushed	None	Dark Angel	12/12/2012
+ep	1	4	C,R,E,A,M.	None	Dark Angel	12/12/2012
+ep	1	5	411 on the DL	None	Dark Angel	12/12/2012
+ep	1	6	Prodigy	None	Dark Angel	12/12/2012
+ep	1	7	Cold Comfort	None	Dark Angel	12/12/2012
+ep	1	8	Blah Blah Woof Woof	None	Dark Angel	12/12/2012
+ep	1	9	Out	None	Dark Angel	12/12/2012
+ep	1	10	Red	None	Dark Angel	12/12/2012
+ep	1	11	Art Attack	None	Dark Angel	12/12/2012
+ep	1	12	Rising	None	Dark Angel	12/12/2012
+ep	1	13	The Kidz are Aiight	None	Dark Angel	12/12/2012
+ep	1	14	Female Trouble	None	Dark Angel	12/12/2012
+ep	1	15	Haven	None	Dark Angel	12/12/2012
+ep	1	16	Shorties in Love	None	Dark Angel	12/12/2012
+ep	1	17	Pollo Loco	None	Dark Angel	12/12/2012
+ep	1	18	I and I am a Camera	None	Dark Angel	12/12/2012
+ep	1	19	Hit a Sista Back	None	Dark Angel	12/12/2012
+ep	1	20	Meow	None	Dark Angel	12/12/2012
+ep	1	21	And Jesus Brought a Casserole	None	Dark Angel	12/12/2012
+se	2	Dark Angel	2001-2002
+ep	2	1	Designate This	None	Dark Angel	12/12/2012
+ep	2	2	Bag 'em	None	Dark Angel	12/12/2012
+ep	2	3	Proof of Purchase	None	Dark Angel	12/12/2012
+ep	2	4	Radar Love	None	Dark Angel	12/12/2012
+ep	2	5	Boo	None	Dark Angel	12/12/2012
+ep	2	6	Two	None	Dark Angel	12/12/2012
+ep	2	7	Some Assembly Required	None	Dark Angel	12/12/2012
+ep	2	8	Gill Girl	None	Dark Angel	12/12/2012
+ep	2	9	Medium is the Message	None	Dark Angel	12/12/2012
+ep	2	10	Brainiac	None	Dark Angel	12/12/2012
+ep	2	11	The Berrisford Agenda	None	Dark Angel	12/12/2012
+ep	2	12	Borrowed Time	None	Dark Angel	12/12/2012
+ep	2	13	Harbor Lights	None	Dark Angel	12/12/2012
+ep	2	14	Love in Vein	None	Dark Angel	12/12/2012
+ep	2	15	Fuhgeddaboudit	None	Dark Angel	12/12/2012
+ep	2	16	Exposure	None	Dark Angel	12/12/2012
+ep	2	17	Hello Goodbye	None	Dark Angel	12/12/2012
+ep	2	18	Dawg Day Afternoon	None	Dark Angel	12/12/2012
+ep	2	19	She Ain't Heavy	None	Dark Angel	12/12/2012
+ep	2	20	Love Among the Runes	None	Dark Angel	12/12/2012
+ep	2	21	Freak Nation	None	Dark Angel	12/12/2012

@@ -1,0 +1,16 @@
+sh	Firefly
+se	1	Firefly	2002-2003
+ep	1	1	Serenity	None	Firefly	12/12/2012
+ep	1	2	Train Job	None	Firefly	12/12/2012
+ep	1	3	Bushwacked	None	Firefly	12/12/2012
+ep	1	4	Shindig	None	Firefly	12/12/2012
+ep	1	5	Safe	None	Firefly	12/12/2012
+ep	1	6	Mrs Reynolds	None	Firefly	12/12/2012
+ep	1	7	Jaynestown	None	Firefly	12/12/2012
+ep	1	8	Out of Gas	None	Firefly	12/12/2012
+ep	1	9	Ariel	None	Firefly	12/12/2012
+ep	1	10	War Stories	None	Firefly	12/12/2012
+ep	1	11	Trash	None	Firefly	12/12/2012
+ep	1	12	The Message	None	Firefly	12/12/2012
+ep	1	13	Heart Of Gold	None	Firefly	12/12/2012
+ep	1	14	Objects In Space	None	Firefly	12/12/2012

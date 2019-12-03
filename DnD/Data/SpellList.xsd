@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2018 sp1 (http://www.altova.com) by Jessica Hoover (Myself) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.1">
+	<xs:element name="SpellList">
+		<xs:annotation>
+			<xs:documentation>The root element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence maxOccurs="unbounded">
+				<xs:element name="Spell" type="SpellType"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="SpellType">
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string"/>
+			<xs:element name="Level" block="restriction">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Cantrip"/>
+						<xs:enumeration value="First"/>
+						<xs:enumeration value="Second"/>
+						<xs:enumeration value="Third"/>
+						<xs:enumeration value="Fourth"/>
+						<xs:enumeration value="Fifth"/>
+						<xs:enumeration value="Sixth"/>
+						<xs:enumeration value="Seventh"/>
+						<xs:enumeration value="Eighth"/>
+						<xs:enumeration value="Ninth"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="School" block="restriction">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Abjuration"/>
+						<xs:enumeration value="Conjuration"/>
+						<xs:enumeration value="Divination"/>
+						<xs:enumeration value="Enchantment"/>
+						<xs:enumeration value="Evocation"/>
+						<xs:enumeration value="Illusion"/>
+						<xs:enumeration value="Necromancy"/>
+						<xs:enumeration value="Transmutation"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Ritual" type="xs:boolean"/>
+			<xs:element name="CastingTime" type="xs:string"/>
+			<xs:element name="Range" type="xs:string"/>
+			<xs:element name="Components" type="ComponentsType"/>
+			<xs:element name="Materials" type="xs:string"/>
+			<xs:element name="Duration" type="xs:string"/>
+			<xs:element name="Concentration" type="xs:boolean"/>
+			<xs:element name="Description" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ComponentsType">
+		<xs:sequence>
+			<xs:element name="Verbal" type="xs:boolean"/>
+			<xs:element name="Somatic" type="xs:boolean"/>
+			<xs:element name="Material" type="xs:boolean"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

@@ -1,0 +1,15 @@
+sh	The Finder
+se	1	The Finder	2012
+ep	1	1	An Orphan Walks into a Bar	None	The Finder	12/12/2012
+ep	1	2	Bullets	None	The Finder	12/12/2012
+ep	1	3	A Cinderella Story	None	The Finder	12/12/2012
+ep	1	4	Swing and a Miss	None	The Finder	12/12/2012
+ep	1	5	The Great Escape	None	The Finder	12/12/2012
+ep	1	6	Little Green Men	None	The Finder	12/12/2012
+ep	1	7	Eye of the Storm	None	The Finder	12/12/2012
+ep	1	8	Life After Death	None	The Finder	12/12/2012
+ep	1	9	The Last Meal	None	The Finder	12/12/2012
+ep	1	10	The Conversation	None	The Finder	12/12/2012
+ep	1	11	The Inheritance	None	The Finder	12/12/2012
+ep	1	12	Voodoo Undo	None	The Finder	12/12/2012
+ep	1	13	The Boy With the Bucket	None	The Finder	12/12/2012

@@ -1,0 +1,5 @@
+﻿CREATE TABLE [dbo].[Levels]
+(
+	[Id] INT NOT NULL PRIMARY KEY IDENTITY, 
+    [Name] VARCHAR(10) NOT NULL
+)

@@ -1,0 +1,57 @@
+sh	Once Upon A Time
+se	1	Once Upon A Time	2011-2012
+ep	1	1	Pilot	None	Once Upon A Time	12/12/2012
+ep	1	2	The Thing You Love Most	None	Once Upon A Time	12/12/2012
+ep	1	3	Snow Falls	None	Once Upon A Time	12/12/2012
+ep	1	4	The Price of Gold	None	Once Upon A Time	12/12/2012
+ep	1	5	That Still Small Voice	None	Once Upon A Time	12/12/2012
+ep	1	6	The Shepherd	None	Once Upon A Time	12/12/2012
+ep	1	7	The Heart is a Lonely Hunter	None	Once Upon A Time	12/12/2012
+ep	1	8	Desperate Souls	None	Once Upon A Time	12/12/2012
+ep	1	9	True North	None	Once Upon A Time	12/12/2012
+ep	1	10	715 AM	None	Once Upon A Time	12/12/2012
+ep	1	11	Fruit of the Poisonous Tree	None	Once Upon A Time	12/12/2012
+ep	1	12	Skin Deep	None	Once Upon A Time	12/12/2012
+ep	1	13	What Happened to Frederick	None	Once Upon A Time	12/12/2012
+ep	1	14	Dreamy	None	Once Upon A Time	12/12/2012
+ep	1	15	Red Handed	None	Once Upon A Time	12/12/2012
+ep	1	16	Heart of Darkness	None	Once Upon A Time	12/12/2012
+ep	1	17	Hat Trick	None	Once Upon A Time	12/12/2012
+ep	1	18	Stable Boy	None	Once Upon A Time	12/12/2012
+ep	1	19	The Return	None	Once Upon A Time	12/12/2012
+ep	1	20	The Stranger	None	Once Upon A Time	12/12/2012
+ep	1	21	Apple Red as Blood	None	Once Upon A Time	12/12/2012
+ep	1	22	Land Without Magic	None	Once Upon A Time	12/12/2012
+se	2	Once Upon A Time	2012-2013
+ep	2	1	Broken	None	Once Upon A Time	12/12/2012
+ep	2	2	We Are Both	None	Once Upon A Time	12/12/2012
+ep	2	3	Lady of the Lake	None	Once Upon A Time	12/12/2012
+ep	2	4		None	Once Upon A Time	1/1/2001
+ep	2	5		None	Once Upon A Time	1/1/2001
+ep	2	6		None	Once Upon A Time	1/1/2001
+ep	2	7		None	Once Upon A Time	1/1/2001
+ep	2	8		None	Once Upon A Time	1/1/2001
+ep	2	9		None	Once Upon A Time	1/1/2001
+ep	2	10		None	Once Upon A Time	1/1/2001
+ep	2	11		None	Once Upon A Time	1/1/2001
+ep	2	12		None	Once Upon A Time	1/1/2001
+ep	2	13		None	Once Upon A Time	1/1/2001
+ep	2	14		None	Once Upon A Time	1/1/2001
+ep	2	15		None	Once Upon A Time	1/1/2001
+ep	2	16		None	Once Upon A Time	1/1/2001
+ep	2	17		None	Once Upon A Time	1/1/2001
+ep	2	18		None	Once Upon A Time	1/1/2001
+ep	2	19		None	Once Upon A Time	1/1/2001
+ep	2	20		None	Once Upon A Time	1/1/2001
+ep	2	21		None	Once Upon A Time	1/1/2001
+ep	2	22		None	Once Upon A Time	1/1/2001
+se	3	Once Upon A Time	2013-2014
+ep	3	1		None	Once Upon A Time	1/1/2001
+ep	3	2		None	Once Upon A Time	1/1/2001
+ep	3	3		None	Once Upon A Time	1/1/2001
+ep	3	4		None	Once Upon A Time	1/1/2001
+ep	3	5		None	Once Upon A Time	1/1/2001
+ep	3	6		None	Once Upon A Time	1/1/2001
+ep	3	7		None	Once Upon A Time	1/1/2001
+ep	3	8		None	Once Upon A Time	1/1/2001
+ep	3	9		None	Once Upon A Time	1/1/2001
