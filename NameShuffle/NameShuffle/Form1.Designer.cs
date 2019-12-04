@@ -32,18 +32,21 @@
             this.lblAddName = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
             this.lstNames = new System.Windows.Forms.ListBox();
-            this.btnAddName = new System.Windows.Forms.Button();
             this.cmsNamesMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmiRemove = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiExclusions = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiEdit = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.btnShuffle = new System.Windows.Forms.Button();
             this.lstPairs = new System.Windows.Forms.ListBox();
             this.btnLoad = new System.Windows.Forms.Button();
             this.lblOr = new System.Windows.Forms.Label();
             this.btnClearNames = new System.Windows.Forms.Button();
             this.cmsPairsMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.setPairToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiSsetPair = new System.Windows.Forms.ToolStripMenuItem();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
+            this.btnAddName = new System.Windows.Forms.Button();
             this.cmsNamesMenu.SuspendLayout();
             this.cmsPairsMenu.SuspendLayout();
             this.SuspendLayout();
@@ -80,32 +83,42 @@
             this.lstNames.TabIndex = 12;
             this.lstNames.MouseDown += new System.Windows.Forms.MouseEventHandler(this.lstNames_MouseDown);
             // 
-            // btnAddName
-            // 
-            this.btnAddName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddName.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btnAddName.Image = global::NameShuffle.Properties.Resources.plus;
-            this.btnAddName.Location = new System.Drawing.Point(242, 71);
-            this.btnAddName.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddName.Name = "btnAddName";
-            this.btnAddName.Size = new System.Drawing.Size(22, 22);
-            this.btnAddName.TabIndex = 11;
-            this.btnAddName.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-            this.btnAddName.UseVisualStyleBackColor = true;
-            this.btnAddName.Click += new System.EventHandler(this.btnAddName_Click);
-            // 
             // cmsNamesMenu
             // 
             this.cmsNamesMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tsmiRemove});
+            this.tsmiRemove,
+            this.tsmiExclusions});
             this.cmsNamesMenu.Name = "cmsNamesMenu";
-            this.cmsNamesMenu.Size = new System.Drawing.Size(118, 26);
+            this.cmsNamesMenu.Size = new System.Drawing.Size(130, 48);
             // 
             // tsmiRemove
             // 
             this.tsmiRemove.Name = "tsmiRemove";
-            this.tsmiRemove.Size = new System.Drawing.Size(117, 22);
+            this.tsmiRemove.Size = new System.Drawing.Size(129, 22);
             this.tsmiRemove.Text = "Remove";
+            this.tsmiRemove.Click += new System.EventHandler(this.tsmiRemove_Click);
+            // 
+            // tsmiExclusions
+            // 
+            this.tsmiExclusions.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiEdit,
+            this.toolStripSeparator1});
+            this.tsmiExclusions.Name = "tsmiExclusions";
+            this.tsmiExclusions.Size = new System.Drawing.Size(129, 22);
+            this.tsmiExclusions.Text = "Exclusions";
+            this.tsmiExclusions.MouseHover += new System.EventHandler(this.tsmiExclusions_MouseHover);
+            // 
+            // tsmiEdit
+            // 
+            this.tsmiEdit.Name = "tsmiEdit";
+            this.tsmiEdit.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEdit.Text = "Edit";
+            this.tsmiEdit.Click += new System.EventHandler(this.tsmiEdit_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
             // 
             // btnShuffle
             // 
@@ -125,6 +138,8 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lstPairs.BackColor = System.Drawing.SystemColors.Control;
             this.lstPairs.FormattingEnabled = true;
+            this.lstPairs.Items.AddRange(new object[] {
+            "some"});
             this.lstPairs.Location = new System.Drawing.Point(11, 246);
             this.lstPairs.Margin = new System.Windows.Forms.Padding(2);
             this.lstPairs.Name = "lstPairs";
@@ -168,19 +183,20 @@
             this.btnClearNames.TabIndex = 19;
             this.btnClearNames.Text = "Clear Names";
             this.btnClearNames.UseVisualStyleBackColor = true;
+            this.btnClearNames.Click += new System.EventHandler(this.btnClearNames_Click);
             // 
             // cmsPairsMenu
             // 
             this.cmsPairsMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.setPairToolStripMenuItem});
+            this.tsmiSsetPair});
             this.cmsPairsMenu.Name = "cmsPairsMenu";
             this.cmsPairsMenu.Size = new System.Drawing.Size(114, 26);
             // 
-            // setPairToolStripMenuItem
+            // tsmiSsetPair
             // 
-            this.setPairToolStripMenuItem.Name = "setPairToolStripMenuItem";
-            this.setPairToolStripMenuItem.Size = new System.Drawing.Size(113, 22);
-            this.setPairToolStripMenuItem.Text = "Set Pair";
+            this.tsmiSsetPair.Name = "tsmiSsetPair";
+            this.tsmiSsetPair.Size = new System.Drawing.Size(113, 22);
+            this.tsmiSsetPair.Text = "Set Pair";
             // 
             // btnSave
             // 
@@ -206,13 +222,27 @@
             this.btnExit.UseVisualStyleBackColor = true;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
+            // btnAddName
+            // 
+            this.btnAddName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAddName.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btnAddName.Image = global::NameShuffle.Properties.Resources.plus;
+            this.btnAddName.Location = new System.Drawing.Point(242, 71);
+            this.btnAddName.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddName.Name = "btnAddName";
+            this.btnAddName.Size = new System.Drawing.Size(22, 22);
+            this.btnAddName.TabIndex = 11;
+            this.btnAddName.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            this.btnAddName.UseVisualStyleBackColor = true;
+            this.btnAddName.Click += new System.EventHandler(this.btnAddName_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.CancelButton = this.btnExit;
-            this.ClientSize = new System.Drawing.Size(275, 450);
+            this.ClientSize = new System.Drawing.Size(275, 402);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnClearNames);
             this.Controls.Add(this.lblOr);
@@ -224,6 +254,7 @@
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.lstNames);
             this.Controls.Add(this.btnExit);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.KeyPreview = true;
             this.Name = "Form1";
             this.Text = "Name Shuffler";
@@ -248,9 +279,12 @@
         private System.Windows.Forms.Label lblOr;
         private System.Windows.Forms.Button btnClearNames;
         private System.Windows.Forms.ContextMenuStrip cmsPairsMenu;
-        private System.Windows.Forms.ToolStripMenuItem setPairToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem tsmiSsetPair;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnExit;
+        private System.Windows.Forms.ToolStripMenuItem tsmiExclusions;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEdit;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
     }
 }
 

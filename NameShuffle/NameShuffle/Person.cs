@@ -1,27 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace NameShuffle
 {
     public class Person
     {
+        public static readonly string NoPairStr = "[No Pair]";
+        public static readonly string EndOfPersonStr = "EndOfPerson";
         public string Name { get; }
-        public string PairName { get; }
+        public string PairName { get; set; }
         public List<string> Exclusions { get; }
+
+        public string PairStr => $"{Name} will buy for {PairName}";
 
         public Person(string name)
         {
             Name = name;
+            PairName = NoPairStr;
             Exclusions = new List<string>();
         }
 
-        public new string ToString()
+        public Person(List<string> list)
         {
-            return $"{Name} will buy for {PairName}";
+            Name = list[0];
+            PairName = list[1];
+
+            foreach (string str in list.Skip(2))
+                Exclusions.Add(str);
         }
 
         public byte[] Serialize()
@@ -31,50 +37,16 @@ namespace NameShuffle
                 using (BinaryWriter bw = new BinaryWriter(ms))
                 {
                     bw.Write(Name);
-                    bw.Write(PairName.HasValue() ? "No Pair" : PairName);
+                    bw.Write(PairName.HasValue() ? NoPairStr : PairName);
                     
                     foreach (string exclusion in Exclusions)
                         bw.Write(exclusion);
 
-                    bw.Write("EndOfPerson");
+                    bw.Write(EndOfPersonStr);
                 }
 
                 return ms.ToArray();
             }
         }
-    }
-    public class MyClass
-    {
-
-        public int Id { get; set; }
-        public string Name { get; set; }
-
-        public byte[] Serialize()
-        {
-            using (MemoryStream m = new MemoryStream())
-            {
-                using (BinaryWriter writer = new BinaryWriter(m))
-                {
-                    writer.Write(Id);
-                    writer.Write(Name);
-                }
-                return m.ToArray();
-            }
-        }
-
-        public static MyClass Desserialize(byte[] data)
-        {
-            MyClass result = new MyClass();
-            using (MemoryStream m = new MemoryStream(data))
-            {
-                using (BinaryReader reader = new BinaryReader(m))
-                {
-                    result.Id = reader.ReadInt32();
-                    result.Name = reader.ReadString();
-                }
-            }
-            return result;
-        }
-
     }
 }
