@@ -1,12 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace NameShuffle
@@ -23,7 +18,32 @@ namespace NameShuffle
 
         private void btnLoad_Click(object sender, EventArgs e)
         {
+            ofdLoad.InitialDirectory = "";
+            ofdLoad.ShowHelp = true;
+            DialogResult result = ofdLoad.ShowDialog();
 
+            if (result != DialogResult.OK)
+                return;
+
+            byte[] bytes = File.ReadAllBytes(ofdLoad.FileName);
+            List<Person> list = new List<Person>();
+
+            using (MemoryStream ms = new MemoryStream(bytes))
+                using (BinaryReader br = new BinaryReader(ms))
+                {
+                    while (br.PeekChar() > -1)
+                    {
+                        List<string> fields = new List<string>();
+                        string field = "";
+
+                        while ((field = br.ReadString()) != Person.EndOfPersonStr)
+                            fields.Add(field);
+
+                        list.Add(new Person(fields));
+                    }
+                }
+
+            lstNames.Items.AddRange(list.ToArray());
         }
 
         private void txtName_KeyPress(object sender, KeyPressEventArgs e)
@@ -77,7 +97,7 @@ namespace NameShuffle
 
         private void tsmiRemove_Click(object sender, EventArgs e)
         {
-            if (lstPairs.Items.Count > 0)//TODO: Need to remove them from exclusions as well
+            if (lstPairs.Items.Count > 0)
             {
                 DialogResult result = MessageBox.Show("This will also clear the shuffle results. Are you sure?", "Warning", MessageBoxButtons.OKCancel);
 
@@ -85,6 +105,20 @@ namespace NameShuffle
                     return;
             }
 
+            Person p = (Person) lstNames.SelectedItem;
+            List<Person> exclusions = lstNames.Items.OfType<Person>().Where(x => x.Exclusions.Contains(p.Name)).ToList();
+
+            if (exclusions.Any())
+            {
+                DialogResult result = MessageBox.Show($"This will also remove them from any Exclusion lists.\nThey are currently excluded by {exclusions.Select(x => x.Name).Aggregate((c, n) => $"{c}, {n}")}\nAre you sure?", "Warning", MessageBoxButtons.OKCancel);
+
+                if (result == DialogResult.Cancel)
+                    return;
+
+                foreach (Person exclusion in exclusions)
+                    exclusion.Exclusions.Remove(p.Name);
+            }
+                
             lstNames.Items.Remove(lstNames.SelectedItem);
             lstNames.Items.OfType<Person>().ToList().ForEach(x => x.PairName = Person.NoPairStr);
             lstPairs.Items.Clear();
@@ -92,6 +126,9 @@ namespace NameShuffle
 
         private void tsmiExclusions_MouseHover(object sender, EventArgs e)
         {
+            for (int i = tsmiExclusions.DropDownItems.Count - 1; i > 1; i--)
+                tsmiExclusions.DropDownItems.RemoveAt(i);
+
             foreach (string exclusion in ((Person)lstNames.SelectedItem).Exclusions)
                 tsmiExclusions.DropDownItems.Add(exclusion);
         }
@@ -123,6 +160,39 @@ namespace NameShuffle
             }
 
             Random r = new Random();
+            bool good = false;
+
+            do
+            {
+                List<string> available = lstNames.Items.OfType<Person>().Select(x => x.Name).ToList();
+                Dictionary<string, string> taken = new Dictionary<string, string>();
+
+                foreach (Person person in lstNames.Items)
+                {
+                    List<string> possibilities = new List<string>();
+                    possibilities.AddRange(available);
+                    possibilities.Remove(person.Name);
+                    person.Exclusions.ForEach(x => possibilities.Remove(x));
+
+                    if (taken.ContainsKey(person.Name))
+                        possibilities.Remove(taken[person.Name]);
+
+                    if (possibilities.Count == 0)
+                        break;
+
+                    int rand = r.Next(0, possibilities.Count);
+                    person.PairName = possibilities[rand];
+                    available.Remove(person.PairName);
+
+                    taken.Add(person.PairName, person.Name);
+                }
+
+                if (available.Count == 0)
+                    good = true;
+            } while (!good);
+
+            lstPairs.Items.Clear();
+            lstPairs.Items.AddRange(lstNames.Items);
         }
 
         private void lstPairs_MouseDown(object sender, MouseEventArgs e)
@@ -139,31 +209,37 @@ namespace NameShuffle
             }
         }
 
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+
+            sfdSave.DefaultExt = ".xms";
+            sfdSave.Filter = "Christmas List files (*.xms)|*.xms";
+            DialogResult result = sfdSave.ShowDialog();
+
+            if (result == DialogResult.Cancel)
+                return;
+
+            List<Person> list = lstNames.Items.OfType<Person>().ToList();
+            List<byte> bytes = new List<byte>();
+
+            foreach (Person person in list)
+                bytes.AddRange(person.Serialize());
+
+            File.WriteAllBytes(sfdSave.FileName, bytes.ToArray());
+
+            MessageBox.Show("Done!", "Success!", MessageBoxButtons.OK);
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            string text = lstNames.Items.OfType<Person>().Select(x => x.PairStr).Aggregate((c, n) => $"{c}{Environment.NewLine}{n}");
+            FrmDisplay frm = new FrmDisplay(text);
+            frm.ShowDialog();
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             Close();
         }
-    }
-
-    public class MyClass
-    {
-
-        public int Id { get; set; }
-        public string Name { get; set; }
-
-        public static MyClass Desserialize(byte[] data)
-        {
-            MyClass result = new MyClass();
-            using (MemoryStream m = new MemoryStream(data))
-            {
-                using (BinaryReader reader = new BinaryReader(m))
-                {
-                    result.Id = reader.ReadInt32();
-                    result.Name = reader.ReadString();
-                }
-            }
-            return result;
-        }
-
     }
 }

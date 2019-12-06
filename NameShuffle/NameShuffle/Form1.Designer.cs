@@ -46,7 +46,10 @@
             this.tsmiSsetPair = new System.Windows.Forms.ToolStripMenuItem();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
+            this.sfdSave = new System.Windows.Forms.SaveFileDialog();
             this.btnAddName = new System.Windows.Forms.Button();
+            this.ofdLoad = new System.Windows.Forms.OpenFileDialog();
             this.cmsNamesMenu.SuspendLayout();
             this.cmsPairsMenu.SuspendLayout();
             this.SuspendLayout();
@@ -111,14 +114,14 @@
             // tsmiEdit
             // 
             this.tsmiEdit.Name = "tsmiEdit";
-            this.tsmiEdit.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEdit.Size = new System.Drawing.Size(94, 22);
             this.tsmiEdit.Text = "Edit";
             this.tsmiEdit.Click += new System.EventHandler(this.tsmiEdit_Click);
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(91, 6);
             // 
             // btnShuffle
             // 
@@ -138,8 +141,6 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lstPairs.BackColor = System.Drawing.SystemColors.Control;
             this.lstPairs.FormattingEnabled = true;
-            this.lstPairs.Items.AddRange(new object[] {
-            "some"});
             this.lstPairs.Location = new System.Drawing.Point(11, 246);
             this.lstPairs.Margin = new System.Windows.Forms.Padding(2);
             this.lstPairs.Name = "lstPairs";
@@ -206,21 +207,36 @@
             this.btnSave.Location = new System.Drawing.Point(11, 358);
             this.btnSave.Margin = new System.Windows.Forms.Padding(2);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(253, 33);
+            this.btnSave.Size = new System.Drawing.Size(145, 33);
             this.btnSave.TabIndex = 21;
             this.btnSave.Text = "Save to file";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnExit
             // 
             this.btnExit.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnExit.Location = new System.Drawing.Point(118, 137);
+            this.btnExit.Location = new System.Drawing.Point(106, 141);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(75, 23);
+            this.btnExit.Size = new System.Drawing.Size(79, 26);
             this.btnExit.TabIndex = 22;
             this.btnExit.Text = "Exit";
             this.btnExit.UseVisualStyleBackColor = true;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
+            // 
+            // btnPrint
+            // 
+            this.btnPrint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrint.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPrint.Location = new System.Drawing.Point(160, 358);
+            this.btnPrint.Margin = new System.Windows.Forms.Padding(2);
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Size = new System.Drawing.Size(104, 33);
+            this.btnPrint.TabIndex = 23;
+            this.btnPrint.Text = "Print";
+            this.btnPrint.UseVisualStyleBackColor = true;
+            this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
             // 
             // btnAddName
             // 
@@ -236,6 +252,10 @@
             this.btnAddName.UseVisualStyleBackColor = true;
             this.btnAddName.Click += new System.EventHandler(this.btnAddName_Click);
             // 
+            // ofdLoad
+            // 
+            this.ofdLoad.FileName = "openFileDialog1";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -243,6 +263,7 @@
             this.AutoSize = true;
             this.CancelButton = this.btnExit;
             this.ClientSize = new System.Drawing.Size(275, 402);
+            this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnClearNames);
             this.Controls.Add(this.lblOr);
@@ -285,6 +306,9 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiExclusions;
         private System.Windows.Forms.ToolStripMenuItem tsmiEdit;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.Button btnPrint;
+        private System.Windows.Forms.SaveFileDialog sfdSave;
+        private System.Windows.Forms.OpenFileDialog ofdLoad;
     }
 }
 

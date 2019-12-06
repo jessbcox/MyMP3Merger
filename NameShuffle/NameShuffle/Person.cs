@@ -21,9 +21,8 @@ namespace NameShuffle
             Exclusions = new List<string>();
         }
 
-        public Person(List<string> list)
+        public Person(List<string> list) : this (list[0])
         {
-            Name = list[0];
             PairName = list[1];
 
             foreach (string str in list.Skip(2))
