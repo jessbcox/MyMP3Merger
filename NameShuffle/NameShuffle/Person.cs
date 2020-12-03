@@ -21,6 +21,13 @@ namespace NameShuffle
             Exclusions = new List<string>();
         }
 
+        public Person(string[] parts)
+        {
+            Name = parts[0];
+            PairName = parts[1];
+            Exclusions = new List<string> {parts[2]};
+        }
+
         public Person(List<string> list) : this (list[0])
         {
             PairName = list[1];
@@ -36,7 +43,7 @@ namespace NameShuffle
                 using (BinaryWriter bw = new BinaryWriter(ms))
                 {
                     bw.Write(Name);
-                    bw.Write(PairName.HasValue() ? NoPairStr : PairName);
+                    bw.Write(PairName.HasValue() ? PairName : NoPairStr);
                     
                     foreach (string exclusion in Exclusions)
                         bw.Write(exclusion);

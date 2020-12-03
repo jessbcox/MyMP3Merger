@@ -20,6 +20,8 @@ namespace NameShuffle
         {
             ofdLoad.InitialDirectory = "";
             ofdLoad.ShowHelp = true;
+            ofdLoad.Filter = "xmas files (*.xmas)|*.xmas";
+            ofdLoad.FilterIndex = 1;
             DialogResult result = ofdLoad.ShowDialog();
 
             if (result != DialogResult.OK)
@@ -29,21 +31,24 @@ namespace NameShuffle
             List<Person> list = new List<Person>();
 
             using (MemoryStream ms = new MemoryStream(bytes))
-                using (BinaryReader br = new BinaryReader(ms))
+            using (BinaryReader br = new BinaryReader(ms))
+            {
+                while (br.PeekChar() > -1)
                 {
-                    while (br.PeekChar() > -1)
-                    {
-                        List<string> fields = new List<string>();
-                        string field = "";
+                    List<string> fields = new List<string>();
+                    string field = "";
 
-                        while ((field = br.ReadString()) != Person.EndOfPersonStr)
-                            fields.Add(field);
+                    while ((field = br.ReadString()) != Person.EndOfPersonStr)
+                        fields.Add(field);
 
-                        list.Add(new Person(fields));
-                    }
+                    list.Add(new Person(fields));
                 }
+            }
 
             lstNames.Items.AddRange(list.ToArray());
+
+            if (list.Any(x => x.PairName.HasValue()))
+                lstPairs.Items.AddRange(list.ToArray());
         }
 
         private void txtName_KeyPress(object sender, KeyPressEventArgs e)
