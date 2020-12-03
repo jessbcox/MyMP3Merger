@@ -105,7 +105,6 @@ namespace MyMP3Merger
             this.txtArtist.Name = "txtArtist";
             this.txtArtist.Size = new System.Drawing.Size(285, 20);
             this.txtArtist.TabIndex = 6;
-            this.txtArtist.Text = "Ted Dekker";
             // 
             // txtAlbum
             // 

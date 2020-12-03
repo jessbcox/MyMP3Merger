@@ -30,8 +30,12 @@ namespace MyMP3Merger
         private List<FileInfo> GetFiles()
         {
             FileInfo[] originalFiles = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original")).GetFiles("*.mp3", SearchOption.AllDirectories);
-            FileInfo[] editedFiles = new DirectoryInfo(Path.Combine(txtFolder.Text, "Edited Files")).GetFiles("*.mp3", SearchOption.AllDirectories);
+            FileInfo[] editedFiles = new FileInfo[0];
             List<FileInfo> files = new List<FileInfo>();
+
+            DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Edited Files"));
+                if (di.Exists)
+                    editedFiles = di.GetFiles("*.mp3", SearchOption.AllDirectories);
 
             foreach (FileInfo fi in editedFiles)
             {
