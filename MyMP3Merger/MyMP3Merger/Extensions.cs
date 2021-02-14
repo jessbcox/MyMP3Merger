@@ -26,5 +26,32 @@ namespace MyMP3Merger
 
             return parts.ToArray();
         }
+
+        public static string AppendDelimited(this string pi_sUseString, string pi_AddString, string pi_Delimiter)
+        {
+
+            string m_Result = pi_sUseString;
+            if (m_Result.NoNull().Trim().Length > 0 && pi_AddString.NoNull() != "")
+            {
+                m_Result = m_Result + pi_Delimiter + pi_AddString;
+            }
+            else if (m_Result.NoNull().Trim().Length == 0 && pi_AddString.NoNull() != "")
+            {
+                m_Result = pi_AddString;
+            }
+            return m_Result;
+        }
+
+        public static string NoNull(this string pi_UseString)
+        {
+            if (pi_UseString != null)
+            {
+                return pi_UseString;
+            }
+            else
+            {
+                return "";
+            }
+        }
     }
 }

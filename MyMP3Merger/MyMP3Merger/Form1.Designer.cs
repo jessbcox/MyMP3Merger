@@ -38,12 +38,15 @@ namespace MyMP3Merger
             this.lblAlbum = new System.Windows.Forms.Label();
             this.txtArtist = new System.Windows.Forms.TextBox();
             this.txtAlbum = new System.Windows.Forms.TextBox();
+            this.txtLogs = new System.Windows.Forms.TextBox();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnMerge
             // 
-            this.btnMerge.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.btnMerge.Location = new System.Drawing.Point(162, 92);
+            this.btnMerge.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnMerge.Location = new System.Drawing.Point(50, 92);
             this.btnMerge.Name = "btnMerge";
             this.btnMerge.Size = new System.Drawing.Size(75, 23);
             this.btnMerge.TabIndex = 0;
@@ -101,6 +104,8 @@ namespace MyMP3Merger
             // 
             // txtArtist
             // 
+            this.txtArtist.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtArtist.Location = new System.Drawing.Point(57, 39);
             this.txtArtist.Name = "txtArtist";
             this.txtArtist.Size = new System.Drawing.Size(285, 20);
@@ -108,16 +113,53 @@ namespace MyMP3Merger
             // 
             // txtAlbum
             // 
+            this.txtAlbum.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtAlbum.Location = new System.Drawing.Point(57, 66);
             this.txtAlbum.Name = "txtAlbum";
             this.txtAlbum.Size = new System.Drawing.Size(285, 20);
             this.txtAlbum.TabIndex = 7;
             // 
+            // txtLogs
+            // 
+            this.txtLogs.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtLogs.Location = new System.Drawing.Point(15, 121);
+            this.txtLogs.Multiline = true;
+            this.txtLogs.Name = "txtLogs";
+            this.txtLogs.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtLogs.Size = new System.Drawing.Size(357, 200);
+            this.txtLogs.TabIndex = 8;
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Enabled = false;
+            this.btnCancel.Location = new System.Drawing.Point(155, 92);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 23);
+            this.btnCancel.TabIndex = 9;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // btnClear
+            // 
+            this.btnClear.Location = new System.Drawing.Point(260, 92);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(75, 23);
+            this.btnClear.TabIndex = 10;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(384, 127);
+            this.ClientSize = new System.Drawing.Size(384, 333);
+            this.Controls.Add(this.btnClear);
+            this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.txtAlbum);
             this.Controls.Add(this.txtArtist);
             this.Controls.Add(this.lblAlbum);
@@ -126,6 +168,7 @@ namespace MyMP3Merger
             this.Controls.Add(this.txtFolder);
             this.Controls.Add(this.lblFolder);
             this.Controls.Add(this.btnMerge);
+            this.Controls.Add(this.txtLogs);
             this.Name = "Form1";
             this.Text = "MP3 Merger";
             this.ResumeLayout(false);
@@ -144,6 +187,9 @@ namespace MyMP3Merger
         private System.Windows.Forms.Label lblAlbum;
         private System.Windows.Forms.TextBox txtArtist;
         private System.Windows.Forms.TextBox txtAlbum;
+        private System.Windows.Forms.TextBox txtLogs;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnClear;
     }
 }
 

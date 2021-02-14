@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using TagLib;
@@ -11,6 +14,11 @@ namespace MyMP3Merger
 {
     public partial class Form1 : Form
     {
+        private static CancellationTokenSource _TokenSource = null;
+        private CancellationToken _CancellationToken = CancellationToken.None;
+        delegate void LogDelegate(string text);
+        delegate void SetCancelEnabledDelegate(bool enabled);
+
         public Form1()
         {
             InitializeComponent();
@@ -18,13 +26,33 @@ namespace MyMP3Merger
 
         private void btnMerge_Click(object sender, EventArgs e)
         {
-            List<FileInfo> files = GetFiles();
-            List<ChapterData> chapterList = GetChapterList(files);
+            _TokenSource = new CancellationTokenSource();
+            _CancellationToken = _TokenSource.Token;
+            SetCancelButtonEnabled(true);
 
-            foreach (ChapterData chapter in chapterList)
-                MergeFiles(chapter);
+            Task.Run(() =>
+            {
+                try
+                {
+                    List<FileInfo> files = GetFiles();
+                    List<ChapterData> chapterList = GetChapterList(files);
 
-            MessageBox.Show("Done!");
+                    foreach (var x in chapterList.Select((chapter, i) => new {chapter, i}))
+                    {
+                        Log($"Processing file {x.i + 1} of {chapterList.Count} - {x.chapter.Title}");
+                        MergeFiles(x.chapter);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (ex.GetType() != typeof(OperationCanceledException))
+                        Log(ex.Message + Environment.NewLine + ex.StackTrace);
+                }
+
+                Log("Done!");
+
+                SetCancelButtonEnabled(false);
+            });
         }
 
         private List<FileInfo> GetFiles()
@@ -94,16 +122,22 @@ namespace MyMP3Merger
         private void MergeFiles(ChapterData chapter)
         {
             DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
-            
             if (!temp.Exists)
                 temp.Create();
+
             string condensed = Path.Combine(txtFolder.Text, "Condensed");
+            DirectoryInfo cond = new DirectoryInfo(condensed);
+            if (!cond.Exists)
+                cond.Create();
+
             List<byte> newFile = new List<byte>();
 
             foreach (var file in chapter.Files.Select((fi, i) => new {fi, i}))
             {
+                CheckCancel();
+
                 string newPath = Path.Combine(temp.FullName, file.fi.Name);
-                file.fi.CopyTo(newPath);
+                file.fi.CopyTo(newPath, true);
 
                 TagLib.File tagFile = TagLib.File.Create(newPath);
                 tagFile.RemoveTags(TagTypes.AllTags);
@@ -124,6 +158,45 @@ namespace MyMP3Merger
             newTagFile.Save();
 
             temp.Delete(true);
+        }
+
+        private void Log(string text)
+        {
+            if (txtLogs.InvokeRequired)
+            {
+                LogDelegate d = Log;
+                Invoke(d, text);
+            }
+            else
+            {
+                txtLogs.Text = txtLogs.Text.AppendDelimited(text, Environment.NewLine);
+
+                txtLogs.Select(txtLogs.Text.Length, 0);
+                txtLogs.ScrollToCaret();
+            }
+        }
+
+        private void SetCancelButtonEnabled(bool enabled)
+        {
+            if (btnCancel.InvokeRequired)
+            {
+                SetCancelEnabledDelegate d = SetCancelButtonEnabled;
+                Invoke(d, enabled);
+            }
+            else
+            {
+                btnCancel.Enabled = enabled;
+            }
+        }
+
+        private void CheckCancel()
+        {
+            if (_CancellationToken.IsCancellationRequested)
+            {
+                Log("Canceling...");
+
+                _CancellationToken.ThrowIfCancellationRequested();
+            }
         }
 
         private void btnOpenFolder_Click(object sender, EventArgs e)
@@ -158,6 +231,20 @@ namespace MyMP3Merger
         private void txtFolder_Leave(object sender, EventArgs e)
         {
             txtFolder.Text = txtFolder.Text.Replace("\"", "");
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtFolder.Text = "";
+            txtAlbum.Text = "";
+            txtArtist.Text = "";
+            txtLogs.Text = "";
+            txtFolder.Focus();
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            _TokenSource?.Cancel();
         }
     }
 }
