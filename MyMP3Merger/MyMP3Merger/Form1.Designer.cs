@@ -41,12 +41,13 @@ namespace MyMP3Merger
             this.txtLogs = new System.Windows.Forms.TextBox();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
+            this.chkPart = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // btnMerge
             // 
-            this.btnMerge.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.btnMerge.Location = new System.Drawing.Point(50, 92);
+            this.btnMerge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnMerge.Location = new System.Drawing.Point(50, 115);
             this.btnMerge.Name = "btnMerge";
             this.btnMerge.Size = new System.Drawing.Size(75, 23);
             this.btnMerge.TabIndex = 0;
@@ -122,10 +123,9 @@ namespace MyMP3Merger
             // 
             // txtLogs
             // 
-            this.txtLogs.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtLogs.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtLogs.Location = new System.Drawing.Point(15, 121);
+            this.txtLogs.Location = new System.Drawing.Point(15, 144);
             this.txtLogs.Multiline = true;
             this.txtLogs.Name = "txtLogs";
             this.txtLogs.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
@@ -134,8 +134,9 @@ namespace MyMP3Merger
             // 
             // btnCancel
             // 
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.btnCancel.Enabled = false;
-            this.btnCancel.Location = new System.Drawing.Point(155, 92);
+            this.btnCancel.Location = new System.Drawing.Point(155, 115);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 9;
@@ -145,7 +146,8 @@ namespace MyMP3Merger
             // 
             // btnClear
             // 
-            this.btnClear.Location = new System.Drawing.Point(260, 92);
+            this.btnClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClear.Location = new System.Drawing.Point(260, 115);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
             this.btnClear.TabIndex = 10;
@@ -153,11 +155,22 @@ namespace MyMP3Merger
             this.btnClear.UseVisualStyleBackColor = true;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
+            // chkPart
+            // 
+            this.chkPart.AutoSize = true;
+            this.chkPart.Location = new System.Drawing.Point(15, 92);
+            this.chkPart.Name = "chkPart";
+            this.chkPart.Size = new System.Drawing.Size(171, 17);
+            this.chkPart.TabIndex = 11;
+            this.chkPart.Text = "Include \"Part - \" in chapter title";
+            this.chkPart.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(384, 333);
+            this.ClientSize = new System.Drawing.Size(384, 356);
+            this.Controls.Add(this.chkPart);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.txtAlbum);
@@ -190,6 +203,7 @@ namespace MyMP3Merger
         private System.Windows.Forms.TextBox txtLogs;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.CheckBox chkPart;
     }
 }
 

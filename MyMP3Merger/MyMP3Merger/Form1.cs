@@ -93,12 +93,25 @@ namespace MyMP3Merger
             foreach (var l in lines.Where(x => x.HasValue()).Select((line, i) => new { line, i }))
             {
                 string[] parts = l.line.Split(" - ");
+                string title;
+                string location;
+
+                if (chkPart.Checked)
+                {
+                    title = $"{parts[0]} - {parts[1]}";
+                    location = parts[2];
+                }
+                else
+                {
+                    title = parts[0];
+                    location = parts[1];
+                }
 
                 list.Add(new ChapterData
                 {
                     Track = l.i + 1,
-                    Title = parts[0],
-                    Location = parts[1]
+                    Title = title,
+                    Location = location
                 });
             }
 
