@@ -42,6 +42,7 @@ namespace MyMP3Merger
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnClear = new System.Windows.Forms.Button();
             this.chkPart = new System.Windows.Forms.CheckBox();
+            this.chkSplit = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // btnMerge
@@ -165,11 +166,23 @@ namespace MyMP3Merger
             this.chkPart.Text = "Include \"Part - \" in chapter title";
             this.chkPart.UseVisualStyleBackColor = true;
             // 
+            // chkSplit
+            // 
+            this.chkSplit.AutoSize = true;
+            this.chkSplit.Location = new System.Drawing.Point(192, 92);
+            this.chkSplit.Name = "chkSplit";
+            this.chkSplit.Size = new System.Drawing.Size(70, 17);
+            this.chkSplit.TabIndex = 12;
+            this.chkSplit.Text = "Split Files";
+            this.chkSplit.UseVisualStyleBackColor = true;
+            this.chkSplit.CheckedChanged += new System.EventHandler(this.chkSplit_CheckedChanged);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(384, 356);
+            this.Controls.Add(this.chkSplit);
             this.Controls.Add(this.chkPart);
             this.Controls.Add(this.btnClear);
             this.Controls.Add(this.btnCancel);
@@ -204,6 +217,7 @@ namespace MyMP3Merger
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.CheckBox chkPart;
+        private System.Windows.Forms.CheckBox chkSplit;
     }
 }
 

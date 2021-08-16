@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace MyMP3Merger
@@ -20,6 +21,7 @@ namespace MyMP3Merger
         }
 
         public string Location { get; set; }
+        public TimeSpan Time { get; set; }
         public List<FileInfo> Files { get; }
     }
 }
