@@ -252,9 +252,9 @@ namespace MorseCodePics
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            BmpDot.Dispose();
-            BmpSpace.Dispose();
-            BmpFinal.Dispose();
+            BmpDot?.Dispose();
+            BmpSpace?.Dispose();
+            BmpFinal?.Dispose();
         }
 
         private void txtRes_ValueChanged(object sender, EventArgs e)
