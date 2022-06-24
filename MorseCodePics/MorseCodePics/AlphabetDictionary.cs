@@ -15,7 +15,7 @@ namespace MorseCodePics
                 {'C', (new List<bool[]> {dash, dot, dash, dot}).Combine()},
                 {'D', (new List<bool[]> {dash, dot, dot}).Combine()},
                 {'E', (new List<bool[]> {dot}).Combine()},
-                {'F', (new List<bool[]> {dot, dot, dash}).Combine()},
+                {'F', (new List<bool[]> {dot, dot, dash, dot}).Combine()},
                 {'G', (new List<bool[]> {dash, dash, dot}).Combine()},
                 {'H', (new List<bool[]> {dot, dot, dot, dot}).Combine()},
                 {'I', (new List<bool[]> {dot, dot}).Combine()},
@@ -49,17 +49,21 @@ namespace MorseCodePics
                 {'.', (new List<bool[]> {dot, dash, dot, dash, dot, dash}).Combine()},
                 {',', (new List<bool[]> {dash, dash, dot, dot, dash, dash}).Combine()},
                 {'?', (new List<bool[]> {dot, dot, dash, dash, dot, dot}).Combine()},
-                {'!', (new List<bool[]> {dot, dot, dash, dot}).Combine()},
-                {':', (new List<bool[]> {dash, dash, dash, dot, dot, dot}).Combine()},
-                {'"', (new List<bool[]> {dot, dash, dot, dot, dash, dot}).Combine()},
                 {'\'', (new List<bool[]> {dot, dash, dash, dash, dash, dot}).Combine()},
-                {'=', (new List<bool[]> {dash, dot, dot, dot, dash}).Combine()},
-                {'-', (new List<bool[]> {dash, dot, dot, dot, dot, dash}).Combine()},
+                {'!', (new List<bool[]> {dash, dot, dash, dot, dash, dash}).Combine()},
+                {'/', (new List<bool[]> {dash, dot, dot, dash, dot}).Combine()},
                 {'(', (new List<bool[]> {dash, dot, dash, dash, dot}).Combine()},
                 {')', (new List<bool[]> {dash, dot, dash, dash, dot, dash}).Combine()},
-                {'/', (new List<bool[]> {dash, dot, dot, dash, dot}).Combine()},
-                {'@', (new List<bool[]> {dot, dash, dash, dot, dash, dot}).Combine()},
-                {';', (new List<bool[]> {dash, dot, dash, dot, dash, dot}).Combine()}
+                {'&', (new List<bool[]> {dot, dash, dot, dot, dot}).Combine()},
+                {':', (new List<bool[]> {dash, dash, dash, dot, dot, dot}).Combine()},
+                {';', (new List<bool[]> {dash, dot, dash, dot, dash, dot}).Combine()},
+                {'=', (new List<bool[]> {dash, dot, dot, dot, dash}).Combine()},
+                {'+', (new List<bool[]> {dot, dash, dot, dash, dot}).Combine()},
+                {'-', (new List<bool[]> {dash, dot, dot, dot, dot, dash}).Combine()},
+                {'_', (new List<bool[]> {dot, dot, dash, dash, dot, dash}).Combine()},
+                {'"', (new List<bool[]> {dot, dash, dot, dot, dash, dot}).Combine()},
+                {'$', (new List<bool[]> {dot, dot, dot, dash, dot, dot, dash}).Combine()},
+                {'@', (new List<bool[]> {dot, dash, dash, dot, dash, dot}).Combine()}
                 //{'', (new List<bool[]> {}).Combine()}
             };
         }

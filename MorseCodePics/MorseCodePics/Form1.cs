@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -11,14 +10,16 @@ namespace MorseCodePics
 {
     public partial class Form1 : Form
     {
-        private Bitmap BmpDot;
-        private Bitmap BmpSpace;
-        private Bitmap BmpFinal;
-
+        private Bitmap _bmpDot;
+        private Bitmap _bmpSpace;
+        private Bitmap _bmpFinal;
+        private int _previewOffset;
+    
         public Form1()
         {
             InitializeComponent();
             AlphabetDictionary.Initialize();
+            _previewOffset = pbPreview.Top;
         }
 
         private void btnGenerate_Click(object sender, EventArgs e)
@@ -29,116 +30,17 @@ namespace MorseCodePics
                 return;
             }
 
-            BmpFinal.Save(txtFilePath.Text);
+            if (_bmpFinal == null)
+            {
+                MessageBox.Show("There is nothing to save.", "Data is missing", MessageBoxButtons.OK);
+                return;
+            }
+
+            _bmpFinal.Save(txtFilePath.Text);
 
             MessageBox.Show("Success!", "", MessageBoxButtons.OK);
-
         }
-
-        //private void btnGenerate_Click(object sender, EventArgs e)
-        //{
-        //    #region Validation
-
-        //    if (!txtRes.Text.HasValue())
-        //    {
-        //        MessageBox.Show("Please enter the height and width for a dot.", "Resolution is missing", MessageBoxButtons.OK);
-        //        return;
-        //    }
-
-        //    if (!txtMaxWidth.Text.HasValue())
-        //    {
-        //        MessageBox.Show("Please enter the max width.", "Max width is missing", MessageBoxButtons.OK);
-        //        return;
-        //    }
-
-        //    if (!txtFilePath.Text.HasValue())
-        //    {
-        //        MessageBox.Show("Please enter a file name.", "File name is missing", MessageBoxButtons.OK);
-        //        return;
-        //    }
-
-        //    if (!txtText.Text.HasValue())
-        //    {
-        //        MessageBox.Show("Please enter some text.", "Text is missing", MessageBoxButtons.OK);
-        //        return;
-        //    }
-
-        //    #endregion End - Validation
-
-        //    string text = txtText.Text.ToUpper();
-        //    List<bool> morse = text.ToMorse(false).ToList();
-
-        //    int maxWidth = int.Parse(txtMaxWidth.Text);
-        //    int bmpSize = (int)txtRes.Value;
-
-        //    if (chkGradient.Checked)
-        //    {
-        //        BmpDot = new Bitmap(1, 1);
-        //        BmpSpace = new Bitmap(1, 1);
-
-        //        BmpDot.SetPixel(0, 0, pnlForeColor.BackColor);
-        //        BmpSpace.SetPixel(0, 0, pnlBackColor.BackColor);
-                
-        //        BmpDot = new Bitmap(BmpDot, new Size(bmpSize, bmpSize));
-        //        BmpSpace = new Bitmap(BmpSpace, new Size(bmpSize, bmpSize));
-        //    }
-        //    else
-        //    {
-        //        BmpDot = new Bitmap(bmpSize, bmpSize);
-        //        BmpSpace = new Bitmap(bmpSize, bmpSize);
-
-        //        Graphics g = Graphics.FromImage(BmpDot);
-        //        g.Clear(pnlForeColor.BackColor);
-
-        //        g = Graphics.FromImage(BmpSpace);
-        //        g.Clear(pnlBackColor.BackColor);
-        //    }
-
-        //    int totalWidth;
-        //    int totalHeight;
-
-        //    if (morse.Count*BmpDot.Width > maxWidth)
-        //    {
-        //        totalWidth = maxWidth;
-        //        totalHeight = (((morse.Count*BmpDot.Width)/maxWidth) + 1)*BmpDot.Height;
-        //    }
-        //    else
-        //    {
-        //        totalWidth = morse.Count*BmpDot.Width;
-        //        totalHeight = BmpDot.Height;
-        //    }
-
-        //    using (Bitmap bmpFinal = new Bitmap(totalWidth, totalHeight))
-        //    using (Graphics g = Graphics.FromImage(bmpFinal))
-        //    {
-        //        g.DrawImage(morse[0] ? BmpDot : BmpSpace, new Point(0, 0));
-        //        int currentX = bmpSize;
-        //        int currentY = 0;
-        //        morse.RemoveAt(0);
-
-        //        foreach (bool b in morse)
-        //        {
-        //            if (currentX + bmpSize > maxWidth)
-        //            {
-        //                currentX = 0;
-        //                currentY += bmpSize;
-        //            }
-
-        //            Image currentImage = b ? BmpDot : BmpSpace;
-        //            Point currentPoint = new Point(currentX, currentY);
-        //            g.DrawImage(currentImage, currentPoint);
-        //            currentX += bmpSize;
-        //        }
-                    
-        //        bmpFinal.Save(txtFilePath.Text);
-
-        //        MessageBox.Show("Success!", "", MessageBoxButtons.OK);
-        //    }
-
-        //    BmpDot.Dispose();
-        //    BmpSpace.Dispose();
-        //}
-
+    
         private void btnBrowse_Click(object sender, EventArgs e)
         {
             SaveFileDialog sd = new SaveFileDialog
@@ -174,59 +76,69 @@ namespace MorseCodePics
         
         private void GeneratePreview(object sender, EventArgs e)
         {
-            if (!txtRes.Text.HasValue() || !txtMaxWidth.Text.HasValue() || !txtText.Text.HasValue())
+            if (!nudRes.Text.HasValue() || !nudMaxWidth.Text.HasValue() || !txtText.Text.HasValue())
             {
-                pictureBox1.Image = null;
+                lblPreview.Text = "Preview:";
+                pbPreview.Image = null;
                 return;
             }
 
             string text = txtText.Text.ToUpper();
             List<bool> morse = text.ToMorse(false).ToList();
 
-            int maxWidth = int.Parse(txtMaxWidth.Text);
-            int bmpSize = (int)txtRes.Value;
+            int maxWidth = (int)nudMaxWidth.Value;
+            int bmpSize = (int)nudRes.Value;
+
+            List<int> factors = FindFactors(morse.Count);
+            List<string> recommendations = new List<string>();
+
+            factors.ForEach(x => recommendations.Add((x * bmpSize).ToString()));
+
+            lblPreview.Text = $"Preview: ({morse.Count} dot{(morse.Count > 1 ? "s" : string.Empty)}){Environment.NewLine}" +
+                              $"Recommended Widths: {(recommendations.Any() ? recommendations.Aggregate((c, n) => $"{c}, {n}") : "None")}";
 
             if (chkGradient.Checked)
             {
-                BmpDot = new Bitmap(1, 1);
-                BmpSpace = new Bitmap(1, 1);
+                //Start with a size of 1 pixel and resize in order to get the correct size of dot
+                _bmpDot = new Bitmap(1, 1);
+                _bmpSpace = new Bitmap(1, 1);
+                
+                _bmpDot.SetPixel(0, 0, pnlForeColor.BackColor);
+                _bmpSpace.SetPixel(0, 0, pnlBackColor.BackColor);
 
-                BmpDot.SetPixel(0, 0, pnlForeColor.BackColor);
-                BmpSpace.SetPixel(0, 0, pnlBackColor.BackColor);
-
-                BmpDot = new Bitmap(BmpDot, new Size(bmpSize, bmpSize));
-                BmpSpace = new Bitmap(BmpSpace, new Size(bmpSize, bmpSize));
+                _bmpDot = new Bitmap(_bmpDot, new Size(bmpSize, bmpSize));
+                _bmpSpace = new Bitmap(_bmpSpace, new Size(bmpSize, bmpSize));
             }
             else
             {
-                BmpDot = new Bitmap(bmpSize, bmpSize);
-                BmpSpace = new Bitmap(bmpSize, bmpSize);
+                _bmpDot = new Bitmap(bmpSize, bmpSize);
+                _bmpSpace = new Bitmap(bmpSize, bmpSize);
 
-                Graphics g = Graphics.FromImage(BmpDot);
+                Graphics g = Graphics.FromImage(_bmpDot);
                 g.Clear(pnlForeColor.BackColor);
 
-                g = Graphics.FromImage(BmpSpace);
+                g = Graphics.FromImage(_bmpSpace);
                 g.Clear(pnlBackColor.BackColor);
             }
 
             int totalWidth;
             int totalHeight;
 
-            if (morse.Count * BmpDot.Width > maxWidth)
+            if (morse.Count * _bmpDot.Width > maxWidth)
             {
                 totalWidth = maxWidth;
-                totalHeight = (((morse.Count * BmpDot.Width) / maxWidth) + 1) * BmpDot.Height;
+                totalHeight = (((morse.Count * _bmpDot.Width) / maxWidth) + 1) * _bmpDot.Height;
             }
             else
             {
-                totalWidth = morse.Count * BmpDot.Width;
-                totalHeight = BmpDot.Height;
+                totalWidth = morse.Count * _bmpDot.Width;
+                totalHeight = _bmpDot.Height;
             }
 
-            BmpFinal = new Bitmap(totalWidth, totalHeight);
-            using (Graphics g = Graphics.FromImage(BmpFinal))
+            _bmpFinal = new Bitmap(totalWidth, totalHeight);
+            using (Graphics g = Graphics.FromImage(_bmpFinal))
             {
-                g.DrawImage(morse[0] ? BmpDot : BmpSpace, new Point(0, 0));
+                g.DrawImage(morse[0] ? _bmpDot : _bmpSpace, new Point(0, 0));
                 int currentX = bmpSize;
                 int currentY = 0;
                 morse.RemoveAt(0);
@@ -238,45 +150,72 @@ namespace MorseCodePics
                         currentX = 0;
                         currentY += bmpSize;
                     }
-
-                    Image currentImage = b ? BmpDot : BmpSpace;
-                    Point currentPoint = new Point(currentX, currentY);
-                    g.DrawImage(currentImage, currentPoint);
+                    
+                    g.DrawImage(b ? _bmpDot : _bmpSpace, new Point(currentX, currentY));
                     currentX += bmpSize;
                 }
 
-                pictureBox1.Image = BmpFinal;
-                //pictureBox1.Image.SetPropertyItem(new PropertyItem());//Size = AutoScaleBaseSize
+                if (morse.Count * bmpSize > maxWidth)
+                    while (currentX + bmpSize <= maxWidth)
+                    {
+                        g.DrawImage(_bmpSpace, new Point(currentX, currentY));
+                        currentX += bmpSize;
+                    }
+
+                pbPreview.Image = _bmpFinal;
+                pbPreview.Refresh();
             }
         }
-
+    
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            BmpDot?.Dispose();
-            BmpSpace?.Dispose();
-            BmpFinal?.Dispose();
+            _bmpDot?.Dispose();
+            _bmpSpace?.Dispose();
+            _bmpFinal?.Dispose();
         }
 
         private void txtRes_ValueChanged(object sender, EventArgs e)
         {
-            txtMaxWidth.Increment = (int)((NumericUpDown) sender).Value;
+            nudMaxWidth.Increment = (int)((NumericUpDown) sender).Value;
 
-            if (txtMaxWidth.Text.HasValue() && txtRes.Text.HasValue())
+            if (nudMaxWidth.Text.HasValue() && nudRes.Text.HasValue())
             {
-                decimal remainder = txtMaxWidth.Value%txtRes.Value;
+                decimal remainder = nudMaxWidth.Value % nudRes.Value;
 
                 if (remainder != 0)
                 {
-                    if (remainder > txtRes.Value%2)
-                        txtMaxWidth.Value -= remainder;
+                    if (remainder >= nudRes.Value / 2)
+                        nudMaxWidth.Value += remainder;
                     else
-                        txtMaxWidth.Value += remainder;
+                        nudMaxWidth.Value -= remainder;
                 }
-
-                bool even = txtMaxWidth.Value%txtRes.Value == 0;
             }
 
             GeneratePreview(sender, e);
+        }
+
+        private List<int> FindFactors(int count)
+        {
+          List<int> factors = new List<int>();
+
+          for (int i = 2; i <= count / 2; i++)
+              if (count % i == 0)
+                factors.Add(i);
+          
+          return factors;
+        }
+
+        private void chkZoom_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkZoom.Checked)
+            {
+                pbPreview.SizeMode = PictureBoxSizeMode.Zoom;
+                pbPreview.Size = new Size(panel1.Width - pbPreview.Margin.Left - pbPreview.Margin.Right, panel1.Height - _previewOffset - pbPreview.Margin.Top);
+            }
+            else
+                pbPreview.SizeMode = PictureBoxSizeMode.AutoSize;
+            
+            pbPreview.Refresh();
         }
     }
 }

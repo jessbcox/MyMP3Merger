@@ -61,7 +61,10 @@ namespace MorseCodePics
 
         public static bool[] ToMorse(this char c)
         {
-            return AlphabetDictionary.Alphabet[c];
+            if (AlphabetDictionary.Alphabet.ContainsKey(c))
+                return AlphabetDictionary.Alphabet[c];
+            
+            return new bool[0];
         }
     }
 }
