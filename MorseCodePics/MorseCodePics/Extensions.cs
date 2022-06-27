@@ -65,6 +65,8 @@ namespace MorseCodePics
                 return AlphabetDictionary.Alphabet[c];
             
             return new bool[0];
-        }
     }
+
+        public static bool HasValue(this string str) => !string.IsNullOrWhiteSpace(str);
+  }
 }
