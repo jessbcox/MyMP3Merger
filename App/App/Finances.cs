@@ -9,7 +9,7 @@ namespace App
   {
     public static void Process(string [] args)
     {
-      string filePath = @"C:\Users\Jessica.cox\Downloads\Chase7868_Activity_20220711 - Copy.CSV";
+      string filePath = @"..\..\Finances\Chase7868_Activity - Copy.CSV";
       StringComparison ignoreCase = StringComparison.CurrentCultureIgnoreCase;
 
       string[] lines = File.ReadAllLines(filePath);
@@ -78,7 +78,7 @@ namespace App
       List<string> relevantStrs = new List<string> { lines[0] };
       relevant.ForEach(x => relevantStrs.Add(x.ToString()));
 
-      File.WriteAllLines(@"C:\Users\Jessica.cox\Downloads\Chase7868_Activity_20220711 - relevant.CSV", relevantStrs.ToArray());
+      File.WriteAllLines(@"..\..\Finances\Chase7868_Activity - relevant.CSV", relevantStrs.ToArray());
     }
   }
 

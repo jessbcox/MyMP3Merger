@@ -51,7 +51,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Finances\Chase7868_Activity - Copy.CSV" />
+    <None Include="Finances\Chase7868_Activity - relevant.CSV" />
+    <None Include="Finances\Chase7868_Activity.CSV" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
