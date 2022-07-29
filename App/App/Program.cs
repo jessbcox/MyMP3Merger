@@ -6,7 +6,7 @@ namespace App
     {
         static void Main(string[] args)
         {
-            Finances.Process(args);
+            App.IO.Process(args);
         }
     }
 }
