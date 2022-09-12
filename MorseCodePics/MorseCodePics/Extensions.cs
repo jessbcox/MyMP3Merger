@@ -15,7 +15,7 @@ namespace MorseCodePics
             if (arrays.Count > 0)
                 foreach (bool[] array in arrays)
                 {
-                    list.Add(false); //Space between parts of the same letter
+                    list.AddRange(AlphabetDictionary.InterLetterSpace);
                     list.AddRange(array);
                 }
 
@@ -37,7 +37,7 @@ namespace MorseCodePics
                 if (word.Length > 0)
                     foreach (char c in word)
                     {
-                        list.AddRange(new[] {false, false, false}); //Space between letters of the same word
+                        list.AddRange(AlphabetDictionary.LetterSpace);
                         list.AddRange(c.ToMorse());
                     }
             }
@@ -51,7 +51,7 @@ namespace MorseCodePics
                 if (words.Count > 0)
                     foreach (string word in words)
                     {
-                        list.AddRange(new[] {false, false, false, false, false, false, false}); //Space between words
+                        list.AddRange(AlphabetDictionary.WordSpace);
                         list.AddRange(word.ToMorse(true));
                     }
             }
