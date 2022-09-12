@@ -52,6 +52,7 @@ namespace MorseCodePics
                 {'\'', (new List<bool[]> {dot, dash, dash, dash, dash, dot}).Combine()},
                 {'!', (new List<bool[]> {dash, dot, dash, dot, dash, dash}).Combine()},
                 {'/', (new List<bool[]> {dash, dot, dot, dash, dot}).Combine()},
+                {'\\', (new List<bool[]> {dash, dot, dot, dash, dot}).Combine()},
                 {'(', (new List<bool[]> {dash, dot, dash, dash, dot}).Combine()},
                 {')', (new List<bool[]> {dash, dot, dash, dash, dot, dash}).Combine()},
                 {'&', (new List<bool[]> {dot, dash, dot, dot, dot}).Combine()},
