@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32421.90
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HistoricalWeather", "HistoricalWeather\HistoricalWeather.csproj", "{9180A8CA-67E3-4DE9-AFE2-A7D948E67FC1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HistoricalWeather.Test", "HistoricalWeather.Test\HistoricalWeather.Test.csproj", "{86AA2C52-E109-450F-BA1A-CA496FF57CB7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9180A8CA-67E3-4DE9-AFE2-A7D948E67FC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9180A8CA-67E3-4DE9-AFE2-A7D948E67FC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9180A8CA-67E3-4DE9-AFE2-A7D948E67FC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9180A8CA-67E3-4DE9-AFE2-A7D948E67FC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86AA2C52-E109-450F-BA1A-CA496FF57CB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86AA2C52-E109-450F-BA1A-CA496FF57CB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86AA2C52-E109-450F-BA1A-CA496FF57CB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86AA2C52-E109-450F-BA1A-CA496FF57CB7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7F6CC54-84EF-4D47-90D2-17B5D2AC367C}
+	EndGlobalSection
+EndGlobal
