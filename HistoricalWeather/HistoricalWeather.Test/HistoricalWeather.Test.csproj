@@ -58,6 +58,13 @@
       <Project>{9180a8ca-67e3-4de9-afe2-a7d948e67fc1}</Project>
       <Name>HistoricalWeather</Name>
     </ProjectReference>
+    <ProjectReference Include="..\WeatherData\WeatherData.csproj">
+      <Project>{f74715e7-c00f-4fd1-bbb1-5179fcab124c}</Project>
+      <Name>WeatherData</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

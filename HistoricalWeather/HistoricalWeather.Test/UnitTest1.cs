@@ -1,5 +1,6 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using WeatherData;
 
 namespace HistoricalWeather.Test
 {
@@ -26,6 +27,14 @@ namespace HistoricalWeather.Test
       Assert.IsTrue(CardinalDirection.GetDirection(290) == CardinalDirection.WestNorthWest);
       Assert.IsTrue(CardinalDirection.GetDirection(310) == CardinalDirection.NorthWest);
       Assert.IsTrue(CardinalDirection.GetDirection(330) == CardinalDirection.NorthNorthWest);
+    }
+
+    [TestMethod]
+    public void JsonToObject()
+    {
+      DateTime date = DateTime.Parse("Sep 6 2022");
+
+      WeatherData.WeatherData data = new WeatherData.WeatherData(date);
     }
   }
 }
