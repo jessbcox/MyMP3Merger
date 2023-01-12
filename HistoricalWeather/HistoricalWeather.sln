@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HistoricalWeather.Test", "H
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherData", "WeatherData\WeatherData.csproj", "{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MobileHistoricalWeather.Android", "MobileHistoricalWeather\MobileHistoricalWeather.Android\MobileHistoricalWeather.Android.csproj", "{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MobileHistoricalWeather", "MobileHistoricalWeather\MobileHistoricalWeather\MobileHistoricalWeather.csproj", "{FA9FA11B-1621-498C-808B-F09DAB0C700E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +31,16 @@ Global
 		{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{FA9FA11B-1621-498C-808B-F09DAB0C700E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA9FA11B-1621-498C-808B-F09DAB0C700E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA9FA11B-1621-498C-808B-F09DAB0C700E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA9FA11B-1621-498C-808B-F09DAB0C700E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
