@@ -31,6 +31,8 @@
       this.dtpDate = new System.Windows.Forms.DateTimePicker();
       this.lblDate = new System.Windows.Forms.Label();
       this.btnFetch = new System.Windows.Forms.Button();
+      this.dgvSummary = new System.Windows.Forms.DataGridView();
+      ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).BeginInit();
       this.SuspendLayout();
       // 
       // dtpDate
@@ -60,16 +62,30 @@
       this.btnFetch.UseVisualStyleBackColor = true;
       this.btnFetch.Click += new System.EventHandler(this.btnFetch_Click);
       // 
+      // dgvSummary
+      // 
+      this.dgvSummary.AllowUserToAddRows = false;
+      this.dgvSummary.AllowUserToDeleteRows = false;
+      this.dgvSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+      this.dgvSummary.Location = new System.Drawing.Point(12, 41);
+      this.dgvSummary.Name = "dgvSummary";
+      this.dgvSummary.ReadOnly = true;
+      this.dgvSummary.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
+      this.dgvSummary.Size = new System.Drawing.Size(320, 150);
+      this.dgvSummary.TabIndex = 3;
+      // 
       // FrmHistoricalData
       // 
       this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
       this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
       this.ClientSize = new System.Drawing.Size(344, 450);
+      this.Controls.Add(this.dgvSummary);
       this.Controls.Add(this.btnFetch);
       this.Controls.Add(this.lblDate);
       this.Controls.Add(this.dtpDate);
       this.Name = "FrmHistoricalData";
       this.Text = "Historical Data";
+      ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).EndInit();
       this.ResumeLayout(false);
       this.PerformLayout();
 
@@ -80,6 +96,7 @@
     private System.Windows.Forms.DateTimePicker dtpDate;
     private System.Windows.Forms.Label lblDate;
     private System.Windows.Forms.Button btnFetch;
+    private System.Windows.Forms.DataGridView dgvSummary;
   }
 }
 

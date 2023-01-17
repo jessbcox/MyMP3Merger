@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Data;
 using System.Linq;
 using System.Net;
 using Newtonsoft.Json;
@@ -62,6 +63,18 @@ namespace WeatherData
       }
 
       Details = details.ToImmutableList();
+    }
+
+    public void GetHighs(DataTable dt)
+    {
+      WeatherDetail detail;
+
+      //Temperature
+      detail = Details.OrderByDescending(x => x.)
+      string temp = Details
+
+
+      //data.Details.Max(x => x.Temperature), data.Details.Max(x => x.WindSpeed), data.Details.Max(x => x.Humidity)
     }
   }
 }
