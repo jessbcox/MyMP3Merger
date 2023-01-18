@@ -64,11 +64,11 @@ namespace WeatherData
     public DataRow GetDetailRow(DataTable dt)
     {
       string time = $"{Time:h:mm tt}";
-      string temp = $"{Temperature} °F";
-      string windSpeed = $"{WindSpeed} mph";
-      string humidity = $"{Humidity}%";
-      string pressure = $"{Pressure} \"Hg";
-      string visibility = $"{Visibility} mi";
+      string temp = Temperature != null ? $"{Temperature} °F" : "N/A";
+      string windSpeed = WindSpeed != null ? $"{WindSpeed} mph" : "N/A";
+      string humidity = Humidity != null ? $"{Humidity}%" : "N/A";
+      string pressure = Pressure != null ? $"{Pressure} \"Hg" : "N/A";
+      string visibility = Visibility != null ? $"{Visibility} mi" : "N/A";
 
       DataRow dr = dt.NewRow();
       dr.ItemArray = new[] { time, temp, Description, windSpeed, humidity, pressure, visibility };

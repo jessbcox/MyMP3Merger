@@ -10,6 +10,7 @@ namespace WeatherData
 {
   public class WeatherData
   {
+    public static string NoDataMessage = "No data available for the given date. Try selecting a different day.";
     private const string _url = "https://www.timeanddate.com/scripts/cityajax.php?n=usa/st-louis&mode=historic&hd={0}&month={1}&year={2}&json=1";
 
     public DateTime Date { get; set; }
@@ -140,13 +141,6 @@ namespace WeatherData
 
       DataRow dr = dt.NewRow();
       dr.ItemArray = new[] { type.ToString(), temp, windSpeed, humidity, pressure, visibility };
-      return dr;
-    }
-
-    public DataRow NoDetailsRow(DataTable dt)
-    {
-      DataRow dr = dt.NewRow();
-      dr.ItemArray = new[] { "No data available for the given date. Try selecting a different day." };
       return dr;
     }
   }

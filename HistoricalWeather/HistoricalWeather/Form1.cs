@@ -31,7 +31,7 @@ namespace HistoricalWeather
     private void CreateDetailsSource()
     {
       _details.Columns.Add("Time");
-      _details.Columns.Add("Temperature");
+      _details.Columns.Add("Temp");
       _details.Columns.Add("Weather");
       _details.Columns.Add("Wind Speed");
       _details.Columns.Add("Humidity");
@@ -84,7 +84,7 @@ namespace HistoricalWeather
 
       SetSummary(data);
 
-      SetDetail(data);
+      SetDetails(data);
     }
 
     private void SetDateLabel(DateTime date)
@@ -103,10 +103,13 @@ namespace HistoricalWeather
       dgvSummary.Columns[0].Width = 35;
     }
 
-    private void SetDetail(WeatherData.WeatherData data)
+    private void SetDetails(WeatherData.WeatherData data)
     {
+      _details.Rows.Clear();
+      lblNoDetails.Text = "";
+
       if (!data.Details.Any())
-        data.NoDetailsRow(_details);
+        lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
       else
         data.Details.ForEach(x => _details.Rows.Add(x.GetDetailRow(_details)));
 
