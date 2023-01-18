@@ -6,8 +6,10 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using TagLib;
+using TagLib.Id3v2;
 using File = System.IO.File;
 
 namespace MyMP3Merger
@@ -34,13 +36,34 @@ namespace MyMP3Merger
             {
                 try
                 {
-                    List<FileInfo> files = GetFiles();
-                    List<ChapterData> chapterList = GetChapterList(files);
+                    if (chkTag.Checked)
+                    {
+                        FileInfo[] files = new DirectoryInfo(Path.Combine(txtFolder.Text, "Condensed")).GetFiles("*.mp3", SearchOption.AllDirectories);
+                        uint track = 1;
 
-                    if (!chkSplit.Checked)
-                        MergeFiles(chapterList);
+                        foreach (FileInfo fi in files)
+                        {
+                            Log($"Processing file {track} of {files.Length} - {fi.Name}");
+
+                            TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
+                            newTagFile.Tag.Title = fi.Name.Replace(fi.Extension, "");
+                            newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
+                            newTagFile.Tag.Performers = new[] { txtArtist.Text };
+                            newTagFile.Tag.Album = txtAlbum.Text;
+                            newTagFile.Tag.Track = track++;
+                            newTagFile.Save();
+                        }
+                    }
                     else
-                        SplitFiles(chapterList);
+                    {
+                        List<FileInfo> files = GetFiles();
+                        List<ChapterData> chapterList = GetChapterList(files);
+
+                        if (!chkSplit.Checked)
+                            MergeFiles(chapterList);
+                        else
+                            SplitFiles(chapterList);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -91,14 +114,18 @@ namespace MyMP3Merger
 
             foreach (var l in lines.Where(x => x.HasValue()).Select((line, i) => new { line, i }))
             {
-                string[] parts = l.line.Split(" - ");
+                List<string> parts = new List<string>();
                 string title;
                 string location;
                 string time = "";
 
+                foreach (string part in l.line.Split(" - "))
+                    parts.Add(part.Replace("/-", "-"));
+
                 if (chkPart.Checked)
                 {
-                    title = $"{parts[0]} - {parts[1]}";
+                    //Using AppendDelimited handles the odd case of having a file or 2 not need the "Part - " while the rest do
+                    title = parts[0].AppendDelimited(parts[1], " - ");
                     location = parts[2];
 
                     if (chkSplit.Checked)
@@ -118,24 +145,38 @@ namespace MyMP3Merger
                     Track = l.i + 1,
                     Title = title,
                     Location = location,
-                    Time = TimeSpan.Parse(time)
+                    Time = time.HasValue() ? TimeSpan.Parse(time) : new TimeSpan()
                 });
             }
 
-            for(int i = 0; i < list.Count; i++)
+            for(int listItemIndex = 0; listItemIndex < list.Count; listItemIndex++)
             {
                 foreach (FileInfo file in files)
                 {
-                    if (list[i].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
-                        continue;
+                    if (chkSplit.Checked)
+                    {
+                        if (list[listItemIndex].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
+                            continue;
 
-                    if (i+1 < list.Count && list[i+1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0 && !chkSplit.Checked)
-                        break;
+                        if (!list[listItemIndex].Files.Contains(file))
+                            list[listItemIndex].Files.Add(file);
 
-                    if (i + 1 < list.Count && list[i + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) < 0)
-                        break;
-                    
-                    list[i].Files.Add(file);
+                        if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0)
+                            break;
+
+                        if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) != 0 && list[listItemIndex + 1].Time == new TimeSpan(0))
+                            break;
+                    }
+                    else
+                    {
+                        if (list[listItemIndex].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
+                            continue;
+
+                        if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) <= 0)
+                            break;
+
+                        list[listItemIndex].Files.Add(file);
+                    }
                 }
             }
 
@@ -183,13 +224,27 @@ namespace MyMP3Merger
                 newTagFile.Tag.Album = txtAlbum.Text;
                 newTagFile.Tag.Track = (uint) x.chapter.Track;
                 newTagFile.Save();
-
-                temp.Delete(true);
             }
+
+            temp.Delete(true);
         }
 
         private void SplitFiles(List<ChapterData> chapterList)
         {
+            DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
+            if (!temp.Exists)
+                temp.Create();
+
+            DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
+            string originalPath = original.FullName;
+            Log("Writing temp files");
+            foreach (FileInfo fi in original.GetFiles())
+            {
+                CheckCancel();
+
+                fi.CopyTo(Path.Combine(temp.FullName, fi.Name));
+            }
+
             string condensed = Path.Combine(txtFolder.Text, "Condensed");
             DirectoryInfo cond = new DirectoryInfo(condensed);
             if (!cond.Exists)
@@ -223,6 +278,12 @@ namespace MyMP3Merger
                 newTagFile.Tag.Track = (uint)chapter.Track;
                 newTagFile.Save();
             }
+
+            Log("Removing temp files");
+            foreach (FileInfo fi in original.GetFiles())
+                fi.Delete();
+            original.Delete();
+            temp.MoveTo(originalPath);
         }
 
         private List<byte> SplitFile(string filePath, TimeSpan start, TimeSpan stop)
@@ -271,7 +332,9 @@ namespace MyMP3Merger
             }
             else
             {
+                btnMerge.Enabled = !enabled;
                 btnCancel.Enabled = enabled;
+                btnClear.Enabled = !enabled;
             }
         }
 
@@ -314,11 +377,6 @@ namespace MyMP3Merger
             }
         }
 
-        private void txtFolder_Leave(object sender, EventArgs e)
-        {
-            txtFolder.Text = txtFolder.Text.Replace("\"", "");
-        }
-
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtFolder.Text = "";
@@ -333,9 +391,90 @@ namespace MyMP3Merger
             _TokenSource?.Cancel();
         }
 
+        private void btnGetTitles_Click(object sender, EventArgs e)
+        {
+            Log("Getting titles");
+
+            try
+            {
+                string filepath = txtFolder.Text;
+                FileInfo[] fis = new DirectoryInfo(filepath).GetFiles("*.mp3");
+                string xml = "<xml>";
+                string location = fis.First().Name.Replace(fis.First().Extension, "");
+                location = location.Substring(0, location.Length - 2);
+
+                foreach (FileInfo fi in fis)
+                {
+                    TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
+                    List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
+                    Frame frame = frames.First(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
+                    xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
+                }
+
+                xml += "</xml>";
+
+                List<string> list = new List<string>();
+                XDocument doc = XDocument.Parse(xml);
+                List<XElement> markers = doc.Elements("xml").Elements("Marker").ToList();
+                TimeSpan previous = new TimeSpan();
+                TimeSpan cmpPrevious = new TimeSpan(1);
+                int part = 0;
+
+                foreach (XElement marker in markers)
+                {
+                    string name = marker.Element("Name").Value;
+                    string timeStr = marker.Element("Time").Value;
+
+                    string[] parts = timeStr.Split(':');
+                    int mins = int.Parse(parts[0]);
+
+                    if (mins < 60)
+                        timeStr = $"00:{timeStr}";
+                    else
+                        timeStr = $"01:{mins - 60:00}:{parts[1]}";
+
+                    TimeSpan time = TimeSpan.Parse(timeStr);
+
+                    if (previous == cmpPrevious)
+                        previous = time;
+
+                    if (time <= previous)
+                        part++;
+
+                    previous = time;
+
+                    string timeFormat = time == new TimeSpan() ? "hh\\:mm\\:ss\\.fff" : "hh\\:mm\\:ss\\.";
+                    list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
+                }
+
+                File.WriteAllLines(Path.Combine(txtFolder.Text, "Chapter List.txt"), list);
+            }
+            catch (Exception ex)
+            {
+                Log(ex.Message + Environment.NewLine + ex.StackTrace);
+            }
+
+            Log("Done!");
+        }
+
         private void chkSplit_CheckedChanged(object sender, EventArgs e)
         {
+            chkTag.Checked = false;
             btnMerge.Text = chkSplit.Checked ? "Split" : "Merge";
+            chkTag.Enabled = !chkSplit.Checked;
+        }
+
+        private void chkTag_CheckedChanged(object sender, EventArgs e)
+        {
+            chkSplit.Checked = false;
+            btnMerge.Text = chkTag.Checked ? "Re-Tag" : "Merge";
+            btnClear.Enabled = !chkTag.Checked;
+            chkSplit.Enabled = !chkTag.Checked;
+        }
+
+        private void txtFolder_Leave(object sender, EventArgs e)
+        {
+            txtFolder.Text = txtFolder.Text.Replace("\"", "");
         }
     }
 }

@@ -43,12 +43,14 @@ namespace MyMP3Merger
             this.btnClear = new System.Windows.Forms.Button();
             this.chkPart = new System.Windows.Forms.CheckBox();
             this.chkSplit = new System.Windows.Forms.CheckBox();
+            this.chkTag = new System.Windows.Forms.CheckBox();
+            this.btnGetTitles = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnMerge
             // 
             this.btnMerge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnMerge.Location = new System.Drawing.Point(50, 115);
+            this.btnMerge.Location = new System.Drawing.Point(15, 115);
             this.btnMerge.Name = "btnMerge";
             this.btnMerge.Size = new System.Drawing.Size(75, 23);
             this.btnMerge.TabIndex = 0;
@@ -137,7 +139,7 @@ namespace MyMP3Merger
             // 
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.btnCancel.Enabled = false;
-            this.btnCancel.Location = new System.Drawing.Point(155, 115);
+            this.btnCancel.Location = new System.Drawing.Point(109, 115);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 9;
@@ -148,7 +150,7 @@ namespace MyMP3Merger
             // btnClear
             // 
             this.btnClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClear.Location = new System.Drawing.Point(260, 115);
+            this.btnClear.Location = new System.Drawing.Point(203, 115);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(75, 23);
             this.btnClear.TabIndex = 10;
@@ -177,11 +179,35 @@ namespace MyMP3Merger
             this.chkSplit.UseVisualStyleBackColor = true;
             this.chkSplit.CheckedChanged += new System.EventHandler(this.chkSplit_CheckedChanged);
             // 
+            // chkTag
+            // 
+            this.chkTag.AutoSize = true;
+            this.chkTag.Location = new System.Drawing.Point(268, 92);
+            this.chkTag.Name = "chkTag";
+            this.chkTag.Size = new System.Drawing.Size(69, 17);
+            this.chkTag.TabIndex = 13;
+            this.chkTag.Text = "Tag Only";
+            this.chkTag.UseVisualStyleBackColor = true;
+            this.chkTag.CheckedChanged += new System.EventHandler(this.chkTag_CheckedChanged);
+            // 
+            // btnGetTitles
+            // 
+            this.btnGetTitles.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnGetTitles.Location = new System.Drawing.Point(297, 115);
+            this.btnGetTitles.Name = "btnGetTitles";
+            this.btnGetTitles.Size = new System.Drawing.Size(75, 23);
+            this.btnGetTitles.TabIndex = 14;
+            this.btnGetTitles.Text = "Get Titles";
+            this.btnGetTitles.UseVisualStyleBackColor = true;
+            this.btnGetTitles.Click += new System.EventHandler(this.btnGetTitles_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(384, 356);
+            this.Controls.Add(this.btnGetTitles);
+            this.Controls.Add(this.chkTag);
             this.Controls.Add(this.chkSplit);
             this.Controls.Add(this.chkPart);
             this.Controls.Add(this.btnClear);
@@ -218,6 +244,8 @@ namespace MyMP3Merger
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.CheckBox chkPart;
         private System.Windows.Forms.CheckBox chkSplit;
+        private System.Windows.Forms.CheckBox chkTag;
+        private System.Windows.Forms.Button btnGetTitles;
     }
 }
 
