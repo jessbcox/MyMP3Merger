@@ -5,7 +5,9 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
+using WeatherData;
 
 namespace HistoricalWeather
 {
@@ -25,15 +27,44 @@ namespace HistoricalWeather
       _dt.Columns.Add("Visibility");
 
       dgvSummary.DataSource = _dt;
+
+      SetEmptySummary();
+
+      dgvSummary.AutoResizeColumns();
     }
 
     private void btnFetch_Click(object sender, EventArgs e)
     {
-      WeatherData.WeatherData data = new WeatherData.WeatherData(dtpDate.Value);
+      SetSummary(dtpDate.Value);
+    }
 
-      _dt.Rows.Add("temp", "wind", "humidity", "pressure", "visibility");
+    private void SetSummary(DateTime date)
+    {
+      try
+      {
+        WeatherData.WeatherData data = new WeatherData.WeatherData(date);
 
-      _dt.Rows.Add();
+        _dt.Rows.Clear();
+
+        _dt.Rows.Add(data.GetSummaryRow(_dt, SummaryType.High));
+        _dt.Rows.Add(data.GetSummaryRow(_dt, SummaryType.Low));
+      }
+      catch (DataException de)
+      {
+        MessageBox.Show("No data available for the given date. Try selecting a different day.");
+        
+        SetEmptySummary();
+      }
+
+        dgvSummary.AutoResizeColumns();
+    }
+
+    private void SetEmptySummary()
+    {
+      _dt.Rows.Clear();
+
+      _dt.Rows.Add(SummaryType.High.ToString(), "", "", "", "", "");
+      _dt.Rows.Add(SummaryType.Low.ToString(), "", "", "", "", "");
     }
   }
 }

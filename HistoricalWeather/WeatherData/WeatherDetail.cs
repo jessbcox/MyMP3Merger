@@ -12,7 +12,7 @@ namespace WeatherData
     public int WindSpeed { get; }
     public Direction WindDirection { get; }
     public int Humidity { get; }
-    public double Barometer { get; }
+    public double Pressure { get; }
     public int Visibility { get; }
 
     private string _Line;
@@ -31,14 +31,14 @@ namespace WeatherData
 
       parts = parts.Where(x => !x.StartsWith("\"s")).ToList();
 
-      Time = DateTime.Parse(GetPartSubstring(parts[0], "m", 1));
+      Time = DateTime.Parse(GetPartSubstring(parts[0], "m", -1));
       Temperature = int.Parse(GetPartSubstring(parts[2], "&"));
       Description = GetPartSubstring(parts[3], "~", 1);
       int.TryParse(GetPartSubstring(parts[4], " "), out int windspeed);
       WindSpeed = windspeed;
       //Wind Direction
       Humidity = int.Parse(GetPartSubstring(parts[6], "%"));
-      Barometer = double.Parse(GetPartSubstring(parts[7], " "));
+      Pressure = double.Parse(GetPartSubstring(parts[7], " "));
       Visibility = int.Parse(GetPartSubstring(parts[8], "&"));
     }
 

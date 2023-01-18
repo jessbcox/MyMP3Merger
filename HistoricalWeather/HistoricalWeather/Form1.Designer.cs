@@ -39,9 +39,9 @@
       // 
       this.dtpDate.Location = new System.Drawing.Point(51, 14);
       this.dtpDate.Name = "dtpDate";
-      this.dtpDate.Size = new System.Drawing.Size(200, 20);
+      this.dtpDate.Size = new System.Drawing.Size(196, 20);
       this.dtpDate.TabIndex = 0;
-      this.dtpDate.Value = new System.DateTime(2022, 9, 6, 16, 37, 0, 0);
+      this.dtpDate.Value = new System.DateTime(2023, 1, 18, 0, 9, 25, 0);
       // 
       // lblDate
       // 
@@ -54,7 +54,7 @@
       // 
       // btnFetch
       // 
-      this.btnFetch.Location = new System.Drawing.Point(257, 12);
+      this.btnFetch.Location = new System.Drawing.Point(253, 12);
       this.btnFetch.Name = "btnFetch";
       this.btnFetch.Size = new System.Drawing.Size(75, 23);
       this.btnFetch.TabIndex = 2;
@@ -66,23 +66,33 @@
       // 
       this.dgvSummary.AllowUserToAddRows = false;
       this.dgvSummary.AllowUserToDeleteRows = false;
-      this.dgvSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+      this.dgvSummary.AllowUserToResizeColumns = false;
+      this.dgvSummary.AllowUserToResizeRows = false;
+      this.dgvSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+      this.dgvSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+      this.dgvSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+      this.dgvSummary.Enabled = false;
       this.dgvSummary.Location = new System.Drawing.Point(12, 41);
       this.dgvSummary.Name = "dgvSummary";
       this.dgvSummary.ReadOnly = true;
-      this.dgvSummary.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
-      this.dgvSummary.Size = new System.Drawing.Size(320, 150);
+      this.dgvSummary.RowHeadersVisible = false;
+      this.dgvSummary.RowHeadersWidth = 15;
+      this.dgvSummary.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+      this.dgvSummary.ScrollBars = System.Windows.Forms.ScrollBars.None;
+      this.dgvSummary.Size = new System.Drawing.Size(500, 75);
       this.dgvSummary.TabIndex = 3;
       // 
       // FrmHistoricalData
       // 
       this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
       this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-      this.ClientSize = new System.Drawing.Size(344, 450);
+      this.ClientSize = new System.Drawing.Size(524, 450);
       this.Controls.Add(this.dgvSummary);
       this.Controls.Add(this.btnFetch);
       this.Controls.Add(this.lblDate);
       this.Controls.Add(this.dtpDate);
+      this.MinimumSize = new System.Drawing.Size(540, 0);
       this.Name = "FrmHistoricalData";
       this.Text = "Historical Data";
       ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).EndInit();
