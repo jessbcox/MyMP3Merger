@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 
 namespace WeatherData
@@ -7,13 +8,13 @@ namespace WeatherData
   public class WeatherDetail
   {
     public DateTime Time { get; }
-    public double Temperature { get; }
+    public double? Temperature { get; }
     public string Description { get; }
-    public int WindSpeed { get; }
+    public int? WindSpeed { get; }
     public Direction WindDirection { get; }
-    public int Humidity { get; }
-    public double Pressure { get; }
-    public int Visibility { get; }
+    public int? Humidity { get; }
+    public double? Pressure { get; }
+    public int? Visibility { get; }
 
     private string _Line;
     private int _Offset = 5;
@@ -32,14 +33,25 @@ namespace WeatherData
       parts = parts.Where(x => !x.StartsWith("\"s")).ToList();
 
       Time = DateTime.Parse(GetPartSubstring(parts[0], "m", -1));
-      Temperature = int.Parse(GetPartSubstring(parts[2], "&"));
+
+      if (int.TryParse(GetPartSubstring(parts[2], "&"), out int temp))
+        Temperature = temp;
+      
       Description = GetPartSubstring(parts[3], "~", 1);
-      int.TryParse(GetPartSubstring(parts[4], " "), out int windspeed);
-      WindSpeed = windspeed;
+
+      if (int.TryParse(GetPartSubstring(parts[4], " "), out int windspeed))
+        WindSpeed = windspeed;
+
       //Wind Direction
-      Humidity = int.Parse(GetPartSubstring(parts[6], "%"));
-      Pressure = double.Parse(GetPartSubstring(parts[7], " "));
-      Visibility = int.Parse(GetPartSubstring(parts[8], "&"));
+
+      if (int.TryParse(GetPartSubstring(parts[6], "%"), out int humidity))
+        Humidity = humidity;
+
+      if (double.TryParse(GetPartSubstring(parts[7], " "), out double pressure))
+        Pressure = pressure;
+
+      if (int.TryParse(GetPartSubstring(parts[8], "&"), out int visibility))
+        Visibility = visibility;
     }
 
     private string GetPartSubstring(string part, string character, int offsetMod = 0)
@@ -47,6 +59,20 @@ namespace WeatherData
       int index = part.IndexOf(character) > -1 ? part.IndexOf(character) : part.Length;
 
       return part.Substring(_Offset, index - _Offset - offsetMod);
+    }
+
+    public DataRow GetDetailRow(DataTable dt)
+    {
+      string time = $"{Time:h:mm tt}";
+      string temp = $"{Temperature} °F";
+      string windSpeed = $"{WindSpeed} mph";
+      string humidity = $"{Humidity}%";
+      string pressure = $"{Pressure} \"Hg";
+      string visibility = $"{Visibility} mi";
+
+      DataRow dr = dt.NewRow();
+      dr.ItemArray = new[] { time, temp, Description, windSpeed, humidity, pressure, visibility };
+      return dr;
     }
   }
 }

@@ -17,20 +17,24 @@ namespace WeatherData
 
     public WeatherData(DateTime date)
     {
+      Date = date;
       string html;
+      List<WeatherDetail> details = new List<WeatherDetail>();
 
       using (WebClient client = new WebClient())
         html = client.DownloadString(string.Format(_url, date.ToString("yyyyMMdd"), date.Month, date.Year));
 
       if (html.Contains("No data available for the given date"))
-        throw new DataException();
+      {
+        Details = details.ToImmutableList();
+
+        return;
+      }
 
       string html2 = html.TrimStart('[').TrimEnd(']');
 
       dynamic json = JsonConvert.DeserializeObject(html);
       string jsonStr = json.ToString().Replace("\r\n", "");
-      
-      Date = date;
 
       while (jsonStr.IndexOf("  ") > -1)
         jsonStr = jsonStr.Replace("  ", "");
@@ -38,7 +42,6 @@ namespace WeatherData
       jsonStr = jsonStr.Replace("[", "").Replace("]", "").Replace("\\", "").Replace("{", "").Replace("}", "").Replace(", ", ",").Replace(": ", ":");
       bool moreData = true;
       bool firstLine = true;
-      List<WeatherDetail> details = new List<WeatherDetail>();
 
       while (moreData)
       {
@@ -73,40 +76,77 @@ namespace WeatherData
       if (type == SummaryType.Average)
         throw new NotImplementedException();
 
-      WeatherDetail detail;
+      string temp = "";
+      string windSpeed = "";
+      string humidity = "";
+      string pressure = "";
+      string visibility = "";
 
-      //Temperature
-      detail = type == SummaryType.High 
-        ? Details.OrderByDescending(x => x.Temperature).ThenBy(x => x.Time).First() 
-        : Details.OrderBy(x => x.Temperature).ThenBy(x => x.Time).First();
-      string temp = $"{detail.Temperature} °F ({detail.Time:h:mm tt})";
+      if (Details.Any())
+      {
+        WeatherDetail detail;
+        List<WeatherDetail> tempDetails;
 
-      //Wind Speed
-      detail = type == SummaryType.High
-        ? Details.OrderByDescending(x => x.WindSpeed).ThenBy(x => x.Time).First()
-        : Details.OrderBy(x => x.WindSpeed).ThenBy(x => x.Time).First();
-      string windSpeed = $"{detail.WindSpeed} mph ({detail.Time:h:mm tt})";
+        #region Temperature
+        tempDetails = Details.Where(x => x.Temperature != null).ToList();
+        detail = type == SummaryType.High
+          ? tempDetails.OrderByDescending(x => x.Temperature).ThenBy(x => x.Time).FirstOrDefault()
+          : tempDetails.OrderBy(x => x.Temperature).ThenBy(x => x.Time).FirstOrDefault();
+        if (detail == null)
+          detail = Details.OrderBy(x => x.Time).First();
+        temp = $"{detail.Temperature} °F ({detail.Time:h:mm tt})";
+        #endregion
 
-      //Humidity
-      detail = type == SummaryType.High
-        ? Details.OrderByDescending(x => x.Humidity).ThenBy(x => x.Time).First()
-        : Details.OrderBy(x => x.Humidity).ThenBy(x => x.Time).First();
-      string humidity = $"{detail.Humidity}% ({detail.Time:h:mm tt})";
+        #region Wind Speed
+        tempDetails = Details.Where(x => x.WindSpeed != null).ToList();
+        detail = type == SummaryType.High
+          ? tempDetails.OrderByDescending(x => x.WindSpeed).ThenBy(x => x.Time).FirstOrDefault()
+          : tempDetails.OrderBy(x => x.WindSpeed).ThenBy(x => x.Time).FirstOrDefault();
+        if (detail == null)
+          detail = Details.OrderBy(x => x.Time).First();
+        windSpeed = $"{detail.WindSpeed} mph ({detail.Time:h:mm tt})";
+        #endregion
 
-      //Pressure
-      detail = type == SummaryType.High
-        ? Details.OrderByDescending(x => x.Pressure).ThenBy(x => x.Time).First()
-        : Details.OrderBy(x => x.Pressure).ThenBy(x => x.Time).First();
-      string pressure = $"{detail.Pressure} \"Hg ({detail.Time:h:mm tt})";
+        #region Humidity
+        tempDetails = Details.Where(x => x.Humidity != null).ToList();
+        detail = type == SummaryType.High
+          ? tempDetails.OrderByDescending(x => x.Humidity).ThenBy(x => x.Time).FirstOrDefault()
+          : tempDetails.OrderBy(x => x.Humidity).ThenBy(x => x.Time).FirstOrDefault();
+        if (detail == null)
+          detail = Details.OrderBy(x => x.Time).First();
+        humidity = $"{detail.Humidity}% ({detail.Time:h:mm tt})";
+        #endregion
 
-      //Visibility
-      detail = type == SummaryType.High
-        ? Details.OrderByDescending(x => x.Visibility).ThenBy(x => x.Time).First()
-        : Details.OrderBy(x => x.Visibility).ThenBy(x => x.Time).First();
-      string visibility = $"{detail.Visibility} mi ({detail.Time:h:mm tt})";
+        #region Pressure
+        tempDetails = Details.Where(x => x.Pressure != null).ToList();
+        detail = type == SummaryType.High
+          ? tempDetails.OrderByDescending(x => x.Pressure).ThenBy(x => x.Time).FirstOrDefault()
+          : tempDetails.OrderBy(x => x.Pressure).ThenBy(x => x.Time).FirstOrDefault();
+        if (detail == null)
+          detail = Details.OrderBy(x => x.Time).First();
+        pressure = $"{detail.Pressure} \"Hg ({detail.Time:h:mm tt})";
+        #endregion
+
+        #region Visibility
+        tempDetails = Details.Where(x => x.Visibility != null).ToList();
+        detail = type == SummaryType.High
+          ? tempDetails.OrderByDescending(x => x.Visibility).ThenBy(x => x.Time).FirstOrDefault()
+          : tempDetails.OrderBy(x => x.Visibility).ThenBy(x => x.Time).FirstOrDefault();
+        if (detail == null)
+          detail = Details.OrderBy(x => x.Time).First();
+        visibility = $"{detail.Visibility} mi ({detail.Time:h:mm tt})";
+        #endregion
+      }
 
       DataRow dr = dt.NewRow();
-      dr.ItemArray = new[] {type.ToString(), temp, windSpeed, humidity, pressure, visibility};
+      dr.ItemArray = new[] { type.ToString(), temp, windSpeed, humidity, pressure, visibility };
+      return dr;
+    }
+
+    public DataRow NoDetailsRow(DataTable dt)
+    {
+      DataRow dr = dt.NewRow();
+      dr.ItemArray = new[] { "No data available for the given date. Try selecting a different day." };
       return dr;
     }
   }

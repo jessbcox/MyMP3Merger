@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading;
 using System.Windows.Forms;
 using WeatherData;
 
@@ -13,58 +8,109 @@ namespace HistoricalWeather
 {
   public partial class FrmHistoricalData : Form
   {
-    private DataTable _dt = new DataTable();
+    private DataTable _summary = new DataTable();
+    private DataTable _details = new DataTable();
 
     public FrmHistoricalData()
     {
       InitializeComponent();
+    }
 
-      _dt.Columns.Add(" ");
-      _dt.Columns.Add("Temperature");
-      _dt.Columns.Add("Wind Speed");
-      _dt.Columns.Add("Humidity");
-      _dt.Columns.Add("Pressure");
-      _dt.Columns.Add("Visibility");
+    private void CreateSummarySource()
+    {
+      _summary.Columns.Add(" ");
+      _summary.Columns.Add("Temperature");
+      _summary.Columns.Add("Wind Speed");
+      _summary.Columns.Add("Humidity");
+      _summary.Columns.Add("Pressure");
+      _summary.Columns.Add("Visibility");
 
-      dgvSummary.DataSource = _dt;
+      dgvSummary.DataSource = _summary;
+    }
 
-      SetEmptySummary();
+    private void CreateDetailsSource()
+    {
+      _details.Columns.Add("Time");
+      _details.Columns.Add("Temperature");
+      _details.Columns.Add("Weather");
+      _details.Columns.Add("Wind Speed");
+      _details.Columns.Add("Humidity");
+      _details.Columns.Add("Pressure");
+      _details.Columns.Add("Visibility");
 
-      dgvSummary.AutoResizeColumns();
+      dgvDetails.DataSource = _details;
+    }
+
+    private void FrmHistoricalData_Load(object sender, EventArgs e)
+    {
+      CreateSummarySource();
+      CreateDetailsSource();
+
+      dgvSummary.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
+
+      DateTime date = DateTime.Now.AddDays(-1);
+      dtpDate.Value = date;
+
+      FetchData(date);
+    }
+
+    private void btnFetchPrevDay_Click(object sender, EventArgs e)
+    {
+      MoveDay(-1);
+    }
+
+    private void btnFetchNextDay_Click(object sender, EventArgs e)
+    {
+      MoveDay(1);
+    }
+
+    private void MoveDay(int numDays)
+    {
+      DateTime date = dtpDate.Value.AddDays(numDays);
+      dtpDate.Value = date;
+      FetchData(date);
     }
 
     private void btnFetch_Click(object sender, EventArgs e)
     {
-      SetSummary(dtpDate.Value);
+      FetchData(dtpDate.Value);
     }
 
-    private void SetSummary(DateTime date)
+    private void FetchData(DateTime date)
     {
-      try
-      {
-        WeatherData.WeatherData data = new WeatherData.WeatherData(date);
+      SetDateLabel(date);
 
-        _dt.Rows.Clear();
+      WeatherData.WeatherData data = new WeatherData.WeatherData(date);
 
-        _dt.Rows.Add(data.GetSummaryRow(_dt, SummaryType.High));
-        _dt.Rows.Add(data.GetSummaryRow(_dt, SummaryType.Low));
-      }
-      catch (DataException de)
-      {
-        MessageBox.Show("No data available for the given date. Try selecting a different day.");
-        
-        SetEmptySummary();
-      }
+      SetSummary(data);
 
-        dgvSummary.AutoResizeColumns();
+      SetDetail(data);
     }
 
-    private void SetEmptySummary()
+    private void SetDateLabel(DateTime date)
     {
-      _dt.Rows.Clear();
+      lblCurDate.Text = $"St. Louis Weather History for {date:MMMM d, yyyy}:";
+    }
 
-      _dt.Rows.Add(SummaryType.High.ToString(), "", "", "", "", "");
-      _dt.Rows.Add(SummaryType.Low.ToString(), "", "", "", "", "");
+    private void SetSummary(WeatherData.WeatherData data)
+    {
+      _summary.Rows.Clear();
+
+      _summary.Rows.Add(data.GetSummaryRow(_summary, SummaryType.High));
+      _summary.Rows.Add(data.GetSummaryRow(_summary, SummaryType.Low));
+
+      dgvSummary.AutoResizeColumns();
+      dgvSummary.Columns[0].Width = 35;
+    }
+
+    private void SetDetail(WeatherData.WeatherData data)
+    {
+      if (!data.Details.Any())
+        data.NoDetailsRow(_details);
+      else
+        data.Details.ForEach(x => _details.Rows.Add(x.GetDetailRow(_details)));
+
+      dgvDetails.AutoResizeColumns();
     }
   }
 }
