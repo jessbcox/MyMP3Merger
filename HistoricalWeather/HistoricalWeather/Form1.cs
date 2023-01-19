@@ -26,6 +26,7 @@ namespace HistoricalWeather
       _summary.Columns.Add("Visibility");
 
       dgvSummary.DataSource = _summary;
+      dgvSummary.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
     }
 
     private void CreateDetailsSource()
@@ -39,6 +40,7 @@ namespace HistoricalWeather
       _details.Columns.Add("Visibility");
 
       dgvDetails.DataSource = _details;
+      dgvDetails.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
     }
 
     private void FrmHistoricalData_Load(object sender, EventArgs e)
@@ -46,7 +48,6 @@ namespace HistoricalWeather
       CreateSummarySource();
       CreateDetailsSource();
 
-      dgvSummary.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
 
       DateTime date = DateTime.Now.AddDays(-1);
       dtpDate.Value = date;
