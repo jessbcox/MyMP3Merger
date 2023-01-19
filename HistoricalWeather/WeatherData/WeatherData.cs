@@ -11,7 +11,8 @@ namespace WeatherData
   public class WeatherData
   {
     public static string NoDataMessage = "No data available for the given date. Try selecting a different day.";
-    private const string _url = "https://www.timeanddate.com/scripts/cityajax.php?n=usa/st-louis&mode=historic&hd={0}&month={1}&year={2}&json=1";
+    //private const string _url = "https://www.timeanddate.com/scripts/cityajax.php?n=usa/st-louis&mode=historic&hd={0}&month={1}&year={2}&json=1";
+    private const string _url = "https://www.timeanddate.com/scripts/cityajax.php?n=usa/st-louis&mode=historic&hd={0}&json=1";
 
     public DateTime Date { get; set; }
     public ImmutableList<WeatherDetail> Details;
@@ -23,7 +24,8 @@ namespace WeatherData
       List<WeatherDetail> details = new List<WeatherDetail>();
 
       using (WebClient client = new WebClient())
-        html = client.DownloadString(string.Format(_url, date.ToString("yyyyMMdd"), date.Month, date.Year));
+        //html = client.DownloadString(string.Format(_url, date.ToString("yyyyMMdd"), date.Month, date.Year));
+        html = client.DownloadString(string.Format(_url, date.ToString("yyyyMMdd")));
 
       if (html.Contains("No data available for the given date"))
       {
