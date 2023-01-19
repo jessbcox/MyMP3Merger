@@ -28,6 +28,7 @@
     /// </summary>
     private void InitializeComponent()
     {
+      System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmHistoricalData));
       this.dtpDate = new System.Windows.Forms.DateTimePicker();
       this.lblDate = new System.Windows.Forms.Label();
       this.btnFetch = new System.Windows.Forms.Button();
@@ -174,6 +175,7 @@
       this.Controls.Add(this.btnFetch);
       this.Controls.Add(this.lblDate);
       this.Controls.Add(this.dtpDate);
+      this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
       this.MinimumSize = new System.Drawing.Size(620, 500);
       this.Name = "FrmHistoricalData";
       this.Text = "Historical Data";
