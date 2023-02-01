@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Data;
 using System.Linq;
 using System.Net;
@@ -15,7 +14,7 @@ namespace WeatherData
     private const string _dateParams = "{0}&month={1}&year={2}";
     
     public DateTime Date { get; set; }
-    public ImmutableList<WeatherDetail> Details;
+    public List<WeatherDetail> Details;
 
     public WeatherData(DateTime date)
     {
@@ -39,7 +38,7 @@ namespace WeatherData
 
       if (html.Contains("No data available for the given date"))
       {
-        Details = details.ToImmutableList();
+        Details = details.ToList();
 
         return;
       }
