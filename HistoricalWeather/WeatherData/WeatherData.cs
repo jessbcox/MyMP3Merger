@@ -46,7 +46,7 @@ namespace WeatherData
       string html2 = html.TrimStart('[').TrimEnd(']');
 
       dynamic json = JsonConvert.DeserializeObject(html);
-      string jsonStr = json.ToString().Replace("\r\n", "");
+      string jsonStr = json.ToString().Replace(Environment.NewLine, "");
 
       while (jsonStr.IndexOf("  ") > -1)
         jsonStr = jsonStr.Replace("  ", "");
@@ -80,7 +80,16 @@ namespace WeatherData
           firstLine = false;
       }
 
-      Details = details.ToImmutableList();
+      Details = details.ToList();
+    }
+
+    public void LoadSummary(DataTable summary)
+    {
+      summary.Rows.Clear();
+
+      summary.Rows.Add(GetSummaryRow(summary, SummaryType.High));
+      summary.Rows.Add(GetSummaryRow(summary, SummaryType.Low));
+
     }
 
     public DataRow GetSummaryRow(DataTable dt, SummaryType type)
@@ -153,6 +162,13 @@ namespace WeatherData
       DataRow dr = dt.NewRow();
       dr.ItemArray = new[] { type.ToString(), temp, windSpeed, humidity, pressure, visibility };
       return dr;
+    }
+
+    public void LoadDetails(DataTable details)
+    {
+      details.Rows.Clear();
+
+      Details.ForEach(x => details.Rows.Add(x.GetDetailRow(details)));
     }
   }
 }

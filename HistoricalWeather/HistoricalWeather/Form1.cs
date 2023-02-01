@@ -95,10 +95,7 @@ namespace HistoricalWeather
 
     private void SetSummary(WeatherData.WeatherData data)
     {
-      _summary.Rows.Clear();
-
-      _summary.Rows.Add(data.GetSummaryRow(_summary, SummaryType.High));
-      _summary.Rows.Add(data.GetSummaryRow(_summary, SummaryType.Low));
+      data.LoadSummary(_summary);
 
       dgvSummary.AutoResizeColumns();
       dgvSummary.Columns[0].Width = 35;
@@ -106,13 +103,12 @@ namespace HistoricalWeather
 
     private void SetDetails(WeatherData.WeatherData data)
     {
-      _details.Rows.Clear();
+      data.LoadDetails(_details);
+
       lblNoDetails.Text = "";
 
       if (!data.Details.Any())
         lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
-      else
-        data.Details.ForEach(x => _details.Rows.Add(x.GetDetailRow(_details)));
 
       dgvDetails.AutoResizeColumns();
     }
