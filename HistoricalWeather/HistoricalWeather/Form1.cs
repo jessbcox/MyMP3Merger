@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using WeatherData;
@@ -105,12 +106,23 @@ namespace HistoricalWeather
     {
       data.LoadDetails(_details);
 
-      lblNoDetails.Text = "";
-
-      if (!data.Details.Any())
-        lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
+      SetNoDetailsLbl(data.Details.Count);
 
       dgvDetails.AutoResizeColumns();
+    }
+
+    private void SetNoDetailsLbl(int numDetails)
+    {
+      if (numDetails > 0)
+      {
+        lblNoDetails.ForeColor = SystemColors.ControlText;
+        lblNoDetails.Text = $"({numDetails} records)";
+      }
+      else
+      {
+        lblNoDetails.ForeColor = Color.Red;
+        lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
+      }
     }
   }
 }

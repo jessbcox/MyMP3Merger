@@ -134,11 +134,12 @@
       // lblNoDetails
       // 
       this.lblNoDetails.AutoSize = true;
-      this.lblNoDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+      this.lblNoDetails.ForeColor = System.Drawing.SystemColors.ControlText;
       this.lblNoDetails.Location = new System.Drawing.Point(70, 165);
       this.lblNoDetails.Name = "lblNoDetails";
-      this.lblNoDetails.Size = new System.Drawing.Size(0, 13);
+      this.lblNoDetails.Size = new System.Drawing.Size(35, 13);
       this.lblNoDetails.TabIndex = 10;
+      this.lblNoDetails.Text = "label2";
       // 
       // dgvDetails
       // 
