@@ -5,25 +5,27 @@
   <StackLayout>
     <Grid x:Name="grdNavigation">
       <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <Button Grid.Row="0" x:Name="btnFetchPrevDay" Grid.Column="0" Text="&lt;" Clicked="btnFetchPrevDay_Click"/>
-      <DatePicker Grid.Row="0" x:Name="dtpDate" Grid.Column="1" />
+      <DatePicker Grid.Row="0" x:Name="dtpDate" Grid.Column="1"/>
       <Button Grid.Row="0" x:Name="btnFetchNextDay" Grid.Column="2" Text="&gt;" Clicked="btnFetchNextDay_Click"/>
       <Button Grid.Row="0" x:Name="btnFetch" Grid.Column="3" Text="Fetch Data" Clicked="btnFetch_Click" FontSize="Micro"/>
     </Grid>
     <Label x:Name="lblCurDate" Text="label1" FontSize="Title" Padding="10,10,10,10"/>
     <Grid x:Name="grdSummary" Padding="10,10,10,10" BackgroundColor="Gray">
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="21" />
-        <ColumnDefinition Width="2*" Grid.Column="1" />
-        <ColumnDefinition Width="2*" Grid.Column="2" />
-        <ColumnDefinition Width="2*" Grid.Column="3" />
-        <ColumnDefinition Width="2*" Grid.Column="4" />
-        <ColumnDefinition Width="2*" Grid.Column="5" />
+        <ColumnDefinition Width="21"/>
+        <ColumnDefinition Width="2*" Grid.Column="1"/>
+        <ColumnDefinition Width="2*" Grid.Column="2"/>
+        <ColumnDefinition Width="2*" Grid.Column="3"/>
+        <ColumnDefinition Width="2*" Grid.Column="4"/>
+        <ColumnDefinition Width="2*" Grid.Column="5"/>
       </Grid.ColumnDefinitions>
       <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
+        <RowDefinition Height="15"/>
+        <RowDefinition Height="25"/>
+        <RowDefinition Height="25"/>
       </Grid.RowDefinitions>
       <Label Grid.Row="0" Grid.Column="0" Text="" FontSize="Micro"/>
       <Label Grid.Row="0" Grid.Column="1" Text="Temperature" FontSize="Micro"/>
@@ -44,10 +46,24 @@
       <Label Grid.Row="2" Grid.Column="4" x:Name="LowPressure" Text="" FontSize="Micro"/>
       <Label Grid.Row="2" Grid.Column="5" x:Name="LowVisibility" Text="" FontSize="Micro"/>
     </Grid>
-    <Label x:Name="lblDetails" Text="Details:" FontSize="Subtitle" Padding="10,10,10,10"/>
-    <Label x:Name="lblNoDetails" Text="" FontSize="Micro" TextColor="Red" Padding="10,10,10,10" IsVisible="false"/>
-    <Grid x:Name="grdDetails" Padding="10,10,10,10" BackgroundColor="Gray" IsVisible="true">
-      
+    <StackLayout x:Name="grdDetailsLabel" Orientation="Horizontal">
+      <Label x:Name="lblDetails" Text="Details:" FontSize="Subtitle" Padding="10,10,10,10"/>
+      <Label x:Name="lblNoDetails" Text="label2" FontSize="Micro" Padding="0,0,0,10" VerticalTextAlignment="End"/>
+    </StackLayout>
+    <Grid x:Name="grdDetailHdrs" Padding="10,10,10,0" BackgroundColor="Gray" Margin="0, 0, 0, -6">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <Label Grid.Row="0" Grid.Column="0" Text="Time" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="1" Text="Temp" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="2" Text="Weather" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="3" Text="Wind Speed" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="4" Text="Humidity" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="5" Text="Pressure" FontSize="Micro"/>
+      <Label Grid.Row="0" Grid.Column="6" Text="Visibility" FontSize="Micro"/>      
     </Grid>
+    <ScrollView>
+      <Grid x:Name="grdDetails" Padding="10,5,10,10" BackgroundColor="Gray"/>
+    </ScrollView>
   </StackLayout>
 </ContentPage>

@@ -22,6 +22,8 @@ namespace MobileHistoricalWeather
       DateTime date = DateTime.Now.AddDays(-1);
       dtpDate.Date = date;
 
+      SetDetailColumnDefinitions();
+
       FetchData(date);
     }
 
@@ -84,11 +86,63 @@ namespace MobileHistoricalWeather
       }
     }
 
+    private void SetDetailColumnDefinitions()
+    {
+      ColumnDefinition timeDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star)};
+      grdDetailHdrs.ColumnDefinitions.Add(timeDef);
+      grdDetails.ColumnDefinitions.Add(timeDef);
+
+      ColumnDefinition tempDef = new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(tempDef);
+      grdDetails.ColumnDefinitions.Add(tempDef);
+
+      ColumnDefinition weatherDef = new ColumnDefinition { Width = new GridLength(3, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(weatherDef);
+      grdDetails.ColumnDefinitions.Add(weatherDef);
+
+      ColumnDefinition windDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(windDef);
+      grdDetails.ColumnDefinitions.Add(windDef);
+
+      ColumnDefinition humidityDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(humidityDef);
+      grdDetails.ColumnDefinitions.Add(humidityDef);
+
+      ColumnDefinition pressureDef = new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(pressureDef);
+      grdDetails.ColumnDefinitions.Add(pressureDef);
+
+      ColumnDefinition visibilityDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star) };
+      grdDetailHdrs.ColumnDefinitions.Add(visibilityDef);
+      grdDetails.ColumnDefinitions.Add(visibilityDef);
+    }
+
+    private void CreateDetailGridRow(DataRow row, int rowNum)
+    {
+      int col = 0;
+      foreach(string item in row.ItemArray)
+        CreateDetailLabel(item, col++, rowNum);
+    }
+
+    private void CreateDetailLabel(string text, int colNum, int rowNum)
+    {
+      Label label = new Label
+      {
+        Text = text
+      };
+
+      label.FontSize = Device.GetNamedSize(NamedSize.Micro, label);
+
+      grdDetails.Children.Add(label, colNum, rowNum);
+    }
+
     private void SetDetails(WeatherData data)
     {
       data.LoadDetails(_details);
 
       SetNoDetailsLbl(data.Details.Count);
+
+      DisplayDetails();
     }
 
     private void SetNoDetailsLbl(int numDetails)
@@ -104,6 +158,15 @@ namespace MobileHistoricalWeather
         lblNoDetails.TextColor = Color.Red;
         lblNoDetails.Text = WeatherData.NoDataMessage;
       }
+    }
+
+    private void DisplayDetails()
+    {
+      grdDetails.Children.Clear();
+
+      int rowNum = 0;
+      foreach (DataRow row in _details.Rows)
+        CreateDetailGridRow(row, rowNum++);
     }
   }
 }

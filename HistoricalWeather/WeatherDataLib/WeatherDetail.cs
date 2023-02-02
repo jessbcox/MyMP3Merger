@@ -76,6 +76,7 @@ namespace WeatherDataLib
       return part.Substring(_Offset, index - _Offset - offsetMod);
     }
 
+    //TODO:Maybe create an overload that doesn't take in a DataTable
     public DataRow GetDetailRow(DataTable dt)
     {
       string time = $"{Time:h:mm tt}";

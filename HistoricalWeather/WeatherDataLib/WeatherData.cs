@@ -106,6 +106,7 @@ namespace WeatherDataLib
 
     }
 
+    //TODO:Maybe create an overload that doesn't take in a DataTable
     public DataRow GetSummaryRow(DataTable dt, SummaryType type)
     {
       if (type == SummaryType.Average)
