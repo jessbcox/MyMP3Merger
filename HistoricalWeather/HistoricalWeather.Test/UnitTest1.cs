@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using WeatherData;
+using WeatherDataLib;
 
 namespace HistoricalWeather.Test
 {
@@ -34,7 +34,7 @@ namespace HistoricalWeather.Test
     {
       DateTime date = DateTime.Parse("Sep 6 2022");
 
-      WeatherData.WeatherData data = new WeatherData.WeatherData(date);
+      WeatherData data = new WeatherData(date);
     }
   }
 }

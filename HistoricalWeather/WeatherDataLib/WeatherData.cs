@@ -5,13 +5,27 @@ using System.Linq;
 using System.Net;
 using Newtonsoft.Json;
 
-namespace WeatherData
+namespace WeatherDataLib
 {
   public class WeatherData
   {
     public static string NoDataMessage = "No data available for the given date. Try selecting a different day.";
     private const string _baseUrl = "https://www.timeanddate.com/scripts/cityajax.php?n=usa/st-louis&mode=historic&hd={0}&json=1";
     private const string _dateParams = "{0}&month={1}&year={2}";
+
+    public static DataTable GenerateSummaryTable()
+    {
+      DataTable dt = new DataTable();
+
+      dt.Columns.Add(" ");
+      dt.Columns.Add("Temperature");
+      dt.Columns.Add("WindSpeed");
+      dt.Columns.Add("Humidity");
+      dt.Columns.Add("Pressure");
+      dt.Columns.Add("Visibility");
+
+      return dt;
+    }
     
     public DateTime Date { get; set; }
     public List<WeatherDetail> Details;

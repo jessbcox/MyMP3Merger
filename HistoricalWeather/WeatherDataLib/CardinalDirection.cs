@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace WeatherData
+namespace WeatherDataLib
 {
   public static class CardinalDirection
   {

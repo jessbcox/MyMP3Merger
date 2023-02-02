@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace WeatherData
+namespace WeatherDataLib
 {
   public class WeatherDetail
   {
@@ -18,6 +18,21 @@ namespace WeatherData
 
     private string _Line;
     private int _Offset = 5;
+
+    public static DataTable GenerateDetailTable()
+    {
+      DataTable dt = new DataTable();
+
+      dt.Columns.Add("Time");
+      dt.Columns.Add("Temp");
+      dt.Columns.Add("Weather");
+      dt.Columns.Add("Wind Speed");
+      dt.Columns.Add("Humidity");
+      dt.Columns.Add("Pressure");
+      dt.Columns.Add("Visibility");
+
+      return dt;
+    }
 
     public WeatherDetail(string line, bool firstLine)
     {

@@ -2,49 +2,27 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using WeatherDataLib;
 using Xamarin.Forms;
 
 namespace MobileHistoricalWeather
 {
   public partial class MainPage : ContentPage
   {
-    private DataTable _summary = new DataTable();
-    private DataTable _details = new DataTable();
+    private DataTable _summary;
+    private DataTable _details;
 
     public MainPage()
     {
       InitializeComponent();
 
-      lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
-
-      CreateSummarySource();
-      CreateDetailsSource();
+      _summary = WeatherData.GenerateSummaryTable();
+      _details = WeatherDetail.GenerateDetailTable();
 
       DateTime date = DateTime.Now.AddDays(-1);
       dtpDate.Date = date;
 
       FetchData(date);
-    }
-
-    private void CreateSummarySource()
-    {
-      _summary.Columns.Add(" ");
-      _summary.Columns.Add("Temperature");
-      _summary.Columns.Add("WindSpeed");
-      _summary.Columns.Add("Humidity");
-      _summary.Columns.Add("Pressure");
-      _summary.Columns.Add("Visibility");
-    }
-
-    private void CreateDetailsSource()
-    {
-      _details.Columns.Add("Time");
-      _details.Columns.Add("Temp");
-      _details.Columns.Add("Weather");
-      _details.Columns.Add("Wind Speed");
-      _details.Columns.Add("Humidity");
-      _details.Columns.Add("Pressure");
-      _details.Columns.Add("Visibility");
     }
 
     private void btnFetchPrevDay_Click(object sender, EventArgs e)
@@ -73,7 +51,7 @@ namespace MobileHistoricalWeather
     {
       SetDateLabel(date);
 
-      WeatherData.WeatherData data = new WeatherData.WeatherData(date);
+      WeatherData data = new WeatherData(date);
 
       SetSummary(data);
 
@@ -85,7 +63,7 @@ namespace MobileHistoricalWeather
       lblCurDate.Text = $"St. Louis Weather History for {date:MMMM d, yyyy}:";
     }
 
-    private void SetSummary(WeatherData.WeatherData data)
+    private void SetSummary(WeatherData data)
     {
       List<View> highCells = grdSummary.Children.Where(x => Grid.GetRow(x) == 1 && Grid.GetColumn(x) > 0).ToList();
       List<View> lowCells = grdSummary.Children.Where(x => Grid.GetRow(x) == 2 && Grid.GetColumn(x) > 0).ToList();
@@ -96,21 +74,6 @@ namespace MobileHistoricalWeather
       SetDataLabelText(_summary.Rows[1], lowCells, "Low");
     }
 
-    private void SetDetails(WeatherData.WeatherData data)
-    {
-      if (!data.Details.Any())
-      {
-        lblNoDetails.IsVisible = true; 
-        grdDetails.IsVisible = false;
-      }
-      else
-      {
-        lblNoDetails.IsVisible = false;
-        grdDetails.IsVisible = true;
-        data.LoadDetails(_details);
-      }
-    }
-
     private void SetDataLabelText(DataRow row, List<View> cells, string replaceText)
     {
       foreach (Label cell in cells)
@@ -118,6 +81,28 @@ namespace MobileHistoricalWeather
         string id = cell.StyleId.ToString();
         string value = row[id.Replace(replaceText, "")].ToString();
         cell.Text = value;
+      }
+    }
+
+    private void SetDetails(WeatherData data)
+    {
+      data.LoadDetails(_details);
+
+      SetNoDetailsLbl(data.Details.Count);
+    }
+
+    private void SetNoDetailsLbl(int numDetails)
+    {
+      if (numDetails > 0)
+      {
+
+        lblNoDetails.TextColor = Color.Default;
+        lblNoDetails.Text = $"({numDetails} records)";
+      }
+      else
+      {
+        lblNoDetails.TextColor = Color.Red;
+        lblNoDetails.Text = WeatherData.NoDataMessage;
       }
     }
   }

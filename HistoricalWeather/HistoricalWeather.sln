@@ -7,11 +7,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HistoricalWeather", "Histor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HistoricalWeather.Test", "HistoricalWeather.Test\HistoricalWeather.Test.csproj", "{86AA2C52-E109-450F-BA1A-CA496FF57CB7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherData", "WeatherData\WeatherData.csproj", "{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherDataLib", "WeatherDataLib\WeatherDataLib.csproj", "{F74715E7-C00F-4FD1-BBB1-5179FCAB124C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MobileHistoricalWeather.Android", "MobileHistoricalWeather\MobileHistoricalWeather.Android\MobileHistoricalWeather.Android.csproj", "{A99F7057-0AC0-4294-B775-4E7CE7FF6F25}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MobileHistoricalWeather", "MobileHistoricalWeather\MobileHistoricalWeather\MobileHistoricalWeather.csproj", "{FA9FA11B-1621-498C-808B-F09DAB0C700E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MobileHistoricalWeather", "MobileHistoricalWeather\MobileHistoricalWeather\MobileHistoricalWeather.csproj", "{FA9FA11B-1621-498C-808B-F09DAB0C700E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

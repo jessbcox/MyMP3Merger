@@ -88,9 +88,9 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\WeatherData\WeatherData.csproj">
+    <ProjectReference Include="..\WeatherDataLib\WeatherDataLib.csproj">
       <Project>{f74715e7-c00f-4fd1-bbb1-5179fcab124c}</Project>
-      <Name>WeatherData</Name>
+      <Name>WeatherDataLib</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

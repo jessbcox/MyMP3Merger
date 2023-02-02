@@ -3,14 +3,14 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using WeatherData;
+using WeatherDataLib;
 
 namespace HistoricalWeather
 {
   public partial class FrmHistoricalData : Form
   {
-    private DataTable _summary = new DataTable();
-    private DataTable _details = new DataTable();
+    private DataTable _summary;
+    private DataTable _details;
 
     public FrmHistoricalData()
     {
@@ -19,12 +19,7 @@ namespace HistoricalWeather
 
     private void CreateSummarySource()
     {
-      _summary.Columns.Add(" ");
-      _summary.Columns.Add("Temperature");
-      _summary.Columns.Add("Wind Speed");
-      _summary.Columns.Add("Humidity");
-      _summary.Columns.Add("Pressure");
-      _summary.Columns.Add("Visibility");
+      _summary = WeatherData.GenerateSummaryTable();
 
       dgvSummary.DataSource = _summary;
       dgvSummary.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
@@ -32,13 +27,7 @@ namespace HistoricalWeather
 
     private void CreateDetailsSource()
     {
-      _details.Columns.Add("Time");
-      _details.Columns.Add("Temp");
-      _details.Columns.Add("Weather");
-      _details.Columns.Add("Wind Speed");
-      _details.Columns.Add("Humidity");
-      _details.Columns.Add("Pressure");
-      _details.Columns.Add("Visibility");
+      _details = WeatherDetail.GenerateDetailTable();
 
       dgvDetails.DataSource = _details;
       dgvDetails.Columns.Cast<DataGridViewColumn>().ToList().ForEach(f => f.SortMode = DataGridViewColumnSortMode.NotSortable);
@@ -82,7 +71,7 @@ namespace HistoricalWeather
     {
       SetDateLabel(date);
 
-      WeatherData.WeatherData data = new WeatherData.WeatherData(date);
+      WeatherData data = new WeatherData(date);
 
       SetSummary(data);
 
@@ -94,7 +83,7 @@ namespace HistoricalWeather
       lblCurDate.Text = $"St. Louis Weather History for {date:MMMM d, yyyy}:";
     }
 
-    private void SetSummary(WeatherData.WeatherData data)
+    private void SetSummary(WeatherData data)
     {
       data.LoadSummary(_summary);
 
@@ -102,7 +91,7 @@ namespace HistoricalWeather
       dgvSummary.Columns[0].Width = 35;
     }
 
-    private void SetDetails(WeatherData.WeatherData data)
+    private void SetDetails(WeatherData data)
     {
       data.LoadDetails(_details);
 
@@ -121,7 +110,7 @@ namespace HistoricalWeather
       else
       {
         lblNoDetails.ForeColor = Color.Red;
-        lblNoDetails.Text = WeatherData.WeatherData.NoDataMessage;
+        lblNoDetails.Text = WeatherData.NoDataMessage;
       }
     }
   }
