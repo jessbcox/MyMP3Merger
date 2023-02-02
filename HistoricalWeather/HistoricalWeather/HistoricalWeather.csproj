@@ -33,7 +33,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>Icon\chance-of-storm-512-modified.ico</ApplicationIcon>
+    <ApplicationIcon>chance-of-storm-512-modified.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -94,11 +94,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Icon\chance-of-storm-512-modified.ico" />
-    <Content Include="Icon\chance-of-storm-512-modified.png" />
-    <Content Include="Icon\chance-of-storm-512.ico" />
-    <Content Include="Icon\chance-of-storm-512.png" />
-    <Content Include="Icon\chance-of-storm-512.svg" />
+    <Content Include="chance-of-storm-512-modified.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
