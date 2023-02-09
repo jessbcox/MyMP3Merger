@@ -101,13 +101,11 @@ namespace WeatherDataLib
     {
       summary.Rows.Clear();
 
-      summary.Rows.Add(GetSummaryRow(summary, SummaryType.High));
-      summary.Rows.Add(GetSummaryRow(summary, SummaryType.Low));
-
+      summary.Rows.Add(GetSummaryRow(SummaryType.High));
+      summary.Rows.Add(GetSummaryRow(SummaryType.Low));
     }
 
-    //TODO:Maybe create an overload that doesn't take in a DataTable
-    public DataRow GetSummaryRow(DataTable dt, SummaryType type)
+    public object[] GetSummaryRow(SummaryType type)
     {
       if (type == SummaryType.Average)
         throw new NotImplementedException();
@@ -174,16 +172,14 @@ namespace WeatherDataLib
         #endregion
       }
 
-      DataRow dr = dt.NewRow();
-      dr.ItemArray = new[] { type.ToString(), temp, windSpeed, humidity, pressure, visibility };
-      return dr;
+      return new[] { type.ToString(), temp, windSpeed, humidity, pressure, visibility };
     }
 
     public void LoadDetails(DataTable details)
     {
       details.Rows.Clear();
 
-      Details.ForEach(x => details.Rows.Add(x.GetDetailRow(details)));
+      Details.ForEach(x => details.Rows.Add(x.GetDetailRow()));
     }
   }
 }

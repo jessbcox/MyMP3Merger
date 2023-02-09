@@ -76,8 +76,7 @@ namespace WeatherDataLib
       return part.Substring(_Offset, index - _Offset - offsetMod);
     }
 
-    //TODO:Maybe create an overload that doesn't take in a DataTable
-    public DataRow GetDetailRow(DataTable dt)
+    public object[] GetDetailRow()
     {
       string time = $"{Time:h:mm tt}";
       string temp = Temperature != null ? $"{Temperature} °F" : "N/A";
@@ -86,9 +85,7 @@ namespace WeatherDataLib
       string pressure = Pressure != null ? $"{Pressure} \"Hg" : "N/A";
       string visibility = Visibility != null ? $"{Visibility} mi" : "N/A";
 
-      DataRow dr = dt.NewRow();
-      dr.ItemArray = new[] { time, temp, Description, windSpeed, humidity, pressure, visibility };
-      return dr;
+      return new[] { time, temp, Description, windSpeed, humidity, pressure, visibility };
     }
   }
 }
