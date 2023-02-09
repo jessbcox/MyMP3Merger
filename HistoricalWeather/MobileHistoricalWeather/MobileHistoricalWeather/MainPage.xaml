@@ -8,9 +8,8 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <Button Grid.Row="0" x:Name="btnFetchPrevDay" Grid.Column="0" Text="&lt;" Clicked="btnFetchPrevDay_Click"/>
-      <DatePicker Grid.Row="0" x:Name="dtpDate" Grid.Column="1"/>
+      <DatePicker Grid.Row="0" x:Name="dtpDate" Grid.Column="1" DateSelected="dtpDate_ValueChanged"/>
       <Button Grid.Row="0" x:Name="btnFetchNextDay" Grid.Column="2" Text="&gt;" Clicked="btnFetchNextDay_Click"/>
-      <Button Grid.Row="0" x:Name="btnFetch" Grid.Column="3" Text="Fetch Data" Clicked="btnFetch_Click" FontSize="Micro"/>
     </Grid>
     <Label x:Name="lblCurDate" Text="label1" FontSize="Title" Padding="10,10,10,10"/>
     <Grid x:Name="grdSummary" Padding="10,10,10,10" BackgroundColor="Gray">

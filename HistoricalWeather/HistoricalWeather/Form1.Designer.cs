@@ -31,7 +31,6 @@
       System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmHistoricalData));
       this.dtpDate = new System.Windows.Forms.DateTimePicker();
       this.lblDate = new System.Windows.Forms.Label();
-      this.btnFetch = new System.Windows.Forms.Button();
       this.dgvSummary = new System.Windows.Forms.DataGridView();
       this.lblCurDate = new System.Windows.Forms.Label();
       this.btnFetchPrevDay = new System.Windows.Forms.Button();
@@ -45,11 +44,12 @@
       // 
       // dtpDate
       // 
-      this.dtpDate.Location = new System.Drawing.Point(77, 14);
+      this.dtpDate.Location = new System.Drawing.Point(97, 14);
       this.dtpDate.Name = "dtpDate";
       this.dtpDate.Size = new System.Drawing.Size(196, 20);
       this.dtpDate.TabIndex = 3;
       this.dtpDate.Value = new System.DateTime(2023, 1, 18, 0, 9, 25, 0);
+      this.dtpDate.ValueChanged += new System.EventHandler(this.dtpDate_ValueChanged);
       // 
       // lblDate
       // 
@@ -59,16 +59,6 @@
       this.lblDate.Size = new System.Drawing.Size(33, 13);
       this.lblDate.TabIndex = 1;
       this.lblDate.Text = "Date:";
-      // 
-      // btnFetch
-      // 
-      this.btnFetch.Location = new System.Drawing.Point(305, 12);
-      this.btnFetch.Name = "btnFetch";
-      this.btnFetch.Size = new System.Drawing.Size(75, 23);
-      this.btnFetch.TabIndex = 5;
-      this.btnFetch.Text = "Fetch Data";
-      this.btnFetch.UseVisualStyleBackColor = true;
-      this.btnFetch.Click += new System.EventHandler(this.btnFetch_Click);
       // 
       // dgvSummary
       // 
@@ -105,7 +95,7 @@
       // 
       this.btnFetchPrevDay.Location = new System.Drawing.Point(51, 12);
       this.btnFetchPrevDay.Name = "btnFetchPrevDay";
-      this.btnFetchPrevDay.Size = new System.Drawing.Size(20, 23);
+      this.btnFetchPrevDay.Size = new System.Drawing.Size(40, 23);
       this.btnFetchPrevDay.TabIndex = 2;
       this.btnFetchPrevDay.Text = "<";
       this.btnFetchPrevDay.UseVisualStyleBackColor = true;
@@ -113,9 +103,9 @@
       // 
       // btnFetchNextDay
       // 
-      this.btnFetchNextDay.Location = new System.Drawing.Point(279, 12);
+      this.btnFetchNextDay.Location = new System.Drawing.Point(299, 12);
       this.btnFetchNextDay.Name = "btnFetchNextDay";
-      this.btnFetchNextDay.Size = new System.Drawing.Size(20, 23);
+      this.btnFetchNextDay.Size = new System.Drawing.Size(40, 23);
       this.btnFetchNextDay.TabIndex = 4;
       this.btnFetchNextDay.Text = ">";
       this.btnFetchNextDay.UseVisualStyleBackColor = true;
@@ -173,7 +163,6 @@
       this.Controls.Add(this.btnFetchPrevDay);
       this.Controls.Add(this.lblCurDate);
       this.Controls.Add(this.dgvSummary);
-      this.Controls.Add(this.btnFetch);
       this.Controls.Add(this.lblDate);
       this.Controls.Add(this.dtpDate);
       this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -192,7 +181,6 @@
 
     private System.Windows.Forms.DateTimePicker dtpDate;
     private System.Windows.Forms.Label lblDate;
-    private System.Windows.Forms.Button btnFetch;
     private System.Windows.Forms.DataGridView dgvSummary;
     private System.Windows.Forms.Label lblCurDate;
     private System.Windows.Forms.Button btnFetchPrevDay;

@@ -44,7 +44,7 @@ namespace MobileHistoricalWeather
       FetchData(date);
     }
 
-    private void btnFetch_Click(object sender, EventArgs e)
+    private void dtpDate_ValueChanged(object sender, DateChangedEventArgs e)
     {
       FetchData(dtpDate.Date);
     }

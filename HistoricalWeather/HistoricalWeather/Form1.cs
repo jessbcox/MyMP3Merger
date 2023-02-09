@@ -62,7 +62,7 @@ namespace HistoricalWeather
       FetchData(date);
     }
 
-    private void btnFetch_Click(object sender, EventArgs e)
+    private void dtpDate_ValueChanged(object sender, EventArgs e)
     {
       FetchData(dtpDate.Value);
     }
