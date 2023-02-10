@@ -16,6 +16,8 @@ namespace MobileHistoricalWeather
     {
       InitializeComponent();
 
+      SetGridBackgrounds();
+
       _summary = WeatherData.GenerateSummaryTable();
       _details = WeatherDetail.GenerateDetailTable();
 
@@ -25,6 +27,17 @@ namespace MobileHistoricalWeather
       SetDetailColumnDefinitions();
 
       FetchData(date);
+    }
+
+    private void SetGridBackgrounds()
+    {
+      if (Application.Current.RequestedTheme == OSAppTheme.Light)
+      {
+        grdSummary.BackgroundColor = Color.LightGray;
+        grdDetailHdrs.BackgroundColor = Color.LightGray;
+        grdDetails.BackgroundColor = Color.LightGray;
+      }
+
     }
 
     private void btnFetchPrevDay_Click(object sender, EventArgs e)
@@ -88,7 +101,7 @@ namespace MobileHistoricalWeather
 
     private void SetDetailColumnDefinitions()
     {
-      ColumnDefinition timeDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star)};
+      ColumnDefinition timeDef = new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star) };
       grdDetailHdrs.ColumnDefinitions.Add(timeDef);
       grdDetails.ColumnDefinitions.Add(timeDef);
 
@@ -120,7 +133,7 @@ namespace MobileHistoricalWeather
     private void CreateDetailGridRow(DataRow row, int rowNum)
     {
       int col = 0;
-      foreach(string item in row.ItemArray)
+      foreach (string item in row.ItemArray)
         CreateDetailLabel(item, col++, rowNum);
     }
 
