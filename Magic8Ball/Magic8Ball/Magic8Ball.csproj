@@ -79,5 +79,11 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Magic8BallLib\Magic8BallLib.csproj">
+      <Project>{56464ad9-cd7e-4827-8914-c1241d8941fd}</Project>
+      <Name>Magic8BallLib</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
