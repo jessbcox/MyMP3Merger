@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+      System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
       this.lstItems = new System.Windows.Forms.ListBox();
       this.btnAdd = new System.Windows.Forms.Button();
       this.cmbItem = new System.Windows.Forms.ComboBox();
@@ -96,6 +97,7 @@
       this.Controls.Add(this.cmbItem);
       this.Controls.Add(this.btnAdd);
       this.Controls.Add(this.lstItems);
+      this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
       this.Name = "frmMain";
       this.Text = "Magic 8 Ball";
       this.ResumeLayout(false);
