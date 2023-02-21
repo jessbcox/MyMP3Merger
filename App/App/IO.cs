@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using static App.Extensions;
 
 namespace App
 {
@@ -12,14 +13,16 @@ namespace App
   {
     public static void Process(string[] args)
     {
-      string localPath = @"C:\Users\Jessica.cox\Downloads\Random\Synced to Google Drive\Crochet\Flower of Life Vest";
-      string[] urls = { "https://i.etsystatic.com/12680811/r/il/36907c/1922925212/il_794xN.1922925212_3ec0.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/96b916/1970466593/il_794xN.1970466593_gniv.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/77eb60/1970466637/il_794xN.1970466637_fwt3.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/1de0da/1970466681/il_794xN.1970466681_6f7a.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/a6e3bc/1970466725/il_794xN.1970466725_9bjf.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/4cdea8/1922925436/il_794xN.1922925436_qz1k.jpg",
-                        "https://i.etsystatic.com/12680811/r/il/6e0928/1970466813/il_794xN.1970466813_d943.jpg" };
+      string localPath = @"C:\Users\Jessica.cox\Downloads\Random\Synced to Google Drive\Crochet\Crochet Tops";
+      string[] urls = { "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/05-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/06-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/07-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/08-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/09-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/12-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/13-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/14-crop-top-croche-3.jpg",
+                        "https://defrenteparaomar.com/wp-content/04-diy/202110-crop-top-croche-3/15-crop-top-croche-3.jpg" };
 
       foreach (string url in urls)
         DownloadToLocal(localPath, url);
@@ -28,7 +31,7 @@ namespace App
     private static void DownloadToLocal(string localPath, string url)
     {
       Uri uri = new Uri(url) { };
-      File.WriteAllBytes(Path.Combine(localPath, uri.Segments[uri.Segments.Length - 1]), Download(uri));
+      File.WriteAllBytes(Path.Combine(localPath.DirectoryCheck(), uri.Segments[uri.Segments.Length - 1]), Download(uri));
     }
 
     private static byte[] Download(Uri uri)
