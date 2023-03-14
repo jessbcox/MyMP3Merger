@@ -36,5 +36,11 @@ namespace HistoricalWeather.Test
 
       WeatherData data = new WeatherData(date);
     }
+
+    [TestMethod]
+    public void GetStatistics()
+    {
+      string s = WeatherData.GetStatistics(DateTime.Now.Year);
+    }
   }
 }

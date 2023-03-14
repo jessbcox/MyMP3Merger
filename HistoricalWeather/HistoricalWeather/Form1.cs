@@ -113,5 +113,21 @@ namespace HistoricalWeather
         lblNoDetails.Text = WeatherData.NoDataMessage;
       }
     }
+
+    private void btnStats_Click(object sender, EventArgs e)
+    {
+      FrmYear frmYear = new FrmYear();
+      frmYear.ShowDialog();
+
+      int year = frmYear.Year;
+
+      if (year == 0)
+        return;
+
+      var result = MessageBox.Show("Doing this too often may cause your IP address to be blocked. Are you sure you want to continue?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+      FrmStatistics frmStat = new FrmStatistics(year);
+      frmStat.ShowDialog();
+    }
   }
 }

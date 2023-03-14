@@ -38,6 +38,7 @@
       this.lblDetails = new System.Windows.Forms.Label();
       this.lblNoDetails = new System.Windows.Forms.Label();
       this.dgvDetails = new System.Windows.Forms.DataGridView();
+      this.btnStats = new System.Windows.Forms.Button();
       ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).BeginInit();
       ((System.ComponentModel.ISupportInitialize)(this.dgvDetails)).BeginInit();
       this.SuspendLayout();
@@ -151,11 +152,22 @@
       this.dgvDetails.Size = new System.Drawing.Size(580, 267);
       this.dgvDetails.TabIndex = 9;
       // 
+      // btnStats
+      // 
+      this.btnStats.Location = new System.Drawing.Point(345, 12);
+      this.btnStats.Name = "btnStats";
+      this.btnStats.Size = new System.Drawing.Size(247, 23);
+      this.btnStats.TabIndex = 11;
+      this.btnStats.Text = "Get Statistics For Previous Year";
+      this.btnStats.UseVisualStyleBackColor = true;
+      this.btnStats.Click += new System.EventHandler(this.btnStats_Click);
+      // 
       // FrmHistoricalData
       // 
       this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
       this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
       this.ClientSize = new System.Drawing.Size(604, 461);
+      this.Controls.Add(this.btnStats);
       this.Controls.Add(this.dgvDetails);
       this.Controls.Add(this.lblNoDetails);
       this.Controls.Add(this.lblDetails);
@@ -188,6 +200,7 @@
     private System.Windows.Forms.Label lblDetails;
     private System.Windows.Forms.Label lblNoDetails;
     private System.Windows.Forms.DataGridView dgvDetails;
+    private System.Windows.Forms.Button btnStats;
   }
 }
 
