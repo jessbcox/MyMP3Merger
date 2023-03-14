@@ -158,7 +158,7 @@
       this.btnStats.Name = "btnStats";
       this.btnStats.Size = new System.Drawing.Size(247, 23);
       this.btnStats.TabIndex = 11;
-      this.btnStats.Text = "Get Statistics For Previous Year";
+      this.btnStats.Text = "Get Statistics By Year";
       this.btnStats.UseVisualStyleBackColor = true;
       this.btnStats.Click += new System.EventHandler(this.btnStats_Click);
       // 
