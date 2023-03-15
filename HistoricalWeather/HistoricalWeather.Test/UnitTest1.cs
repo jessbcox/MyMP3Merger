@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using WeatherDataLib;
 
@@ -40,7 +41,7 @@ namespace HistoricalWeather.Test
     [TestMethod]
     public void GetStatistics()
     {
-      string s = WeatherData.GetStatistics(DateTime.Now.Year);
+      DataTable dt = WeatherData.GetStatistics(DateTime.Now.Year);
     }
   }
 }
