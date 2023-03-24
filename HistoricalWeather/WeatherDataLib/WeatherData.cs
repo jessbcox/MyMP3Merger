@@ -211,86 +211,28 @@ namespace WeatherDataLib
       Details.ForEach(x => details.Rows.Add(x.GetDetailRow()));
     }
 
-    public static DataTable GetStatistics(int year)
+    public static DataTable MassFetch(DateTime from, DateTime to)
     {
-      List<double> temps = new List<double>();
+      List<WeatherData> dataList = new List<WeatherData>();
       
-      DateTime d1 = new DateTime(year, 1, 1);
-      DateTime d2 = new DateTime(year + 1, 1, 1);
-      DateTime date = d1;
+      DateTime date = from;
 
-      while (date != d2)
+      while (date <= to)
       {
-        WeatherData data = new WeatherData(date);
-
-        if (data.HighTemp != null)
-          temps.Add((double)data.HighTemp);
-
-        if (data.LowTemp != null)
-          temps.Add((double)data.LowTemp);
+        dataList.Add(new WeatherData(date));
 
         date = date.AddDays(1);
       }
 
-      temps.Sort();
+      DataTable data = new DataTable();
+      data.Columns.Add("Date");
+      data.Columns.Add("High");
+      data.Columns.Add("Low");
 
-      List<double> ranges = new List<double> { -100, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110 };
-      var grouppedItems = temps.GroupBy(x => ranges.LastOrDefault(i => i <= x));
-      DataTable statistics = new DataTable();
-      statistics.Columns.Add("Label");
-      statistics.Columns.Add("Count");
+      foreach (WeatherData weatherData in dataList)
+        data.Rows.Add(weatherData.Date.ToString("dd-MMM-yyyy"), (double)weatherData.HighTemp, (double)weatherData.LowTemp);
 
-      foreach (var group in grouppedItems)
-      {
-        string groupName = "[Not Set]";
-
-        switch (group.Key)
-        {
-          case -100:
-            groupName = "Below 0";
-            break;
-          case 0:
-            groupName = "0-9";
-            break;
-          case 10:
-            groupName = "10-19";
-            break;
-          case 20:
-            groupName = "20-29";
-            break;
-          case 30:
-            groupName = "30-39";
-            break;
-          case 40:
-            groupName = "40-49";
-            break;
-          case 50:
-            groupName = "50-59";
-            break;
-          case 60:
-            groupName = "60-69";
-            break;
-          case 70:
-            groupName = "70-79";
-            break;
-          case 80:
-            groupName = "80-89";
-            break;
-          case 90:
-            groupName = "90-99";
-            break;
-          case 100:
-            groupName = "100-109";
-            break;
-          case 110:
-            groupName = "110+";
-            break;
-        }
-
-        statistics.Rows.Add(groupName, group.Count());
-      }
-
-      return statistics;
+      return data;
     }
   }
 }

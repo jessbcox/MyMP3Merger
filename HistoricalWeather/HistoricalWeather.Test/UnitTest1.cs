@@ -39,9 +39,12 @@ namespace HistoricalWeather.Test
     }
 
     [TestMethod]
-    public void GetStatistics()
+    public void MassFetch()
     {
-      DataTable dt = WeatherData.GetStatistics(DateTime.Now.Year);
+      DateTime from = DateTime.Now.AddDays(-10);
+      DateTime to = DateTime.Now;
+
+      DataTable dt = WeatherData.MassFetch(from, to);
     }
   }
 }

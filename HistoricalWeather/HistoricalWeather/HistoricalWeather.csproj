@@ -55,28 +55,28 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmStatistics.cs">
+    <Compile Include="FrmData.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmStatistics.Designer.cs">
-      <DependentUpon>FrmStatistics.cs</DependentUpon>
+    <Compile Include="FrmData.Designer.cs">
+      <DependentUpon>FrmData.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmYear.cs">
+    <Compile Include="FrmDateRange.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmYear.Designer.cs">
-      <DependentUpon>FrmYear.cs</DependentUpon>
+    <Compile Include="FrmDateRange.Designer.cs">
+      <DependentUpon>FrmDateRange.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmStatistics.resx">
-      <DependentUpon>FrmStatistics.cs</DependentUpon>
+    <EmbeddedResource Include="FrmData.resx">
+      <DependentUpon>FrmData.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmYear.resx">
-      <DependentUpon>FrmYear.cs</DependentUpon>
+    <EmbeddedResource Include="FrmDateRange.resx">
+      <DependentUpon>FrmDateRange.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

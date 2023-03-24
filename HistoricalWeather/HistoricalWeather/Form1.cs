@@ -114,20 +114,21 @@ namespace HistoricalWeather
       }
     }
 
-    private void btnStats_Click(object sender, EventArgs e)
+    private void btnMassFetch_Click(object sender, EventArgs e)
     {
-      FrmYear frmYear = new FrmYear();
-      frmYear.ShowDialog();
+      FrmDateRange frmRange = new FrmDateRange();
+      frmRange.ShowDialog();
 
-      int year = frmYear.Year;
-
-      if (year == 0)
+      if (frmRange.From == DateTime.MinValue || frmRange.To == DateTime.MinValue)
         return;
 
       var result = MessageBox.Show("Doing this too often may cause your IP address to be blocked. Are you sure you want to continue?", "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
-      FrmStatistics frmStat = new FrmStatistics(year);
-      frmStat.ShowDialog();
+      if (result == DialogResult.Yes)
+      {
+        FrmData frmData = new FrmData(frmRange.From, frmRange.To);
+        frmData.ShowDialog();
+      }
     }
   }
 }
