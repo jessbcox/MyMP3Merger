@@ -1,9 +1,0 @@
-sh	Sherlock
-se	1	Sherlock	
-ep	1	1		None	Sherlock	1/1/2001
-ep	1	2		None	Sherlock	1/1/2001
-ep	1	3		None	Sherlock	1/1/2001
-se	2	Sherlock	
-ep	2	1		None	Sherlock	1/1/2001
-ep	2	2		None	Sherlock	1/1/2001
-ep	2	3		None	Sherlock	1/1/2001

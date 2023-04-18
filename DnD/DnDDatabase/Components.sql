@@ -1,5 +1,0 @@
-﻿CREATE TABLE [dbo].[Components]
-(
-	[Id] INT NOT NULL PRIMARY KEY IDENTITY, 
-    [Name] VARCHAR(10) NOT NULL
-)

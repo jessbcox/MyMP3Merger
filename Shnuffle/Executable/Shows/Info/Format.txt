@@ -1,6 +1,0 @@
-﻿show format:
-code	show
-season format:
-code	seasNum	show	airY
-episode format:
-code	season	epNum	epName	syn	show	date	characters

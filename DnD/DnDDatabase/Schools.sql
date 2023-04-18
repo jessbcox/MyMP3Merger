@@ -1,5 +1,0 @@
-﻿CREATE TABLE [dbo].[Schools]
-(
-	[Id] INT NOT NULL PRIMARY KEY IDENTITY, 
-    [Name] VARCHAR(15) NOT NULL
-)
