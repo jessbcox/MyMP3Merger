@@ -10,6 +10,7 @@ using System.Xml.Linq;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using TagLib;
 using TagLib.Id3v2;
+using static MyMP3Merger.Extensions;
 using File = System.IO.File;
 
 namespace MyMP3Merger
@@ -185,14 +186,8 @@ namespace MyMP3Merger
 
         private void MergeFiles(List<ChapterData> chapterList)
         {
-            DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
-            if (!temp.Exists)
-                temp.Create();
-
-            string condensed = Path.Combine(txtFolder.Text, "Condensed");
-            DirectoryInfo cond = new DirectoryInfo(condensed);
-            if (!cond.Exists)
-                cond.Create();
+      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
+      string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
 
             foreach (var x in chapterList.Select((chapter, i) => new { chapter, i }))
             {
@@ -231,10 +226,7 @@ namespace MyMP3Merger
 
         private void SplitFiles(List<ChapterData> chapterList)
         {
-            DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
-            if (!temp.Exists)
-                temp.Create();
-
+      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
             DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
             string originalPath = original.FullName;
             Log("Writing temp files");
@@ -245,10 +237,7 @@ namespace MyMP3Merger
                 fi.CopyTo(Path.Combine(temp.FullName, fi.Name));
             }
 
-            string condensed = Path.Combine(txtFolder.Text, "Condensed");
-            DirectoryInfo cond = new DirectoryInfo(condensed);
-            if (!cond.Exists)
-                cond.Create();
+      string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
 
             for (int i = 0; i < chapterList.Count; i++)
             {
