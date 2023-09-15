@@ -4,3 +4,5 @@
 
 /.vs
 /MyMP3Merger/obj/Debug
+/MyMP3Merger/bin/Release
+/MyMP3Merger/obj
