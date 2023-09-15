@@ -18,6 +18,7 @@ namespace MyMP3Merger
   {
     private static CancellationTokenSource _TokenSource = null;
     private CancellationToken _CancellationToken = CancellationToken.None;
+    private Dictionary<Setting, string> _Settings = null;
     delegate void LogDelegate(string text);
     delegate void SetCancelEnabledDelegate(bool enabled);
 
@@ -38,6 +39,7 @@ namespace MyMP3Merger
       _TokenSource = new CancellationTokenSource();
       _CancellationToken = _TokenSource.Token;
       SetCancelButtonEnabled(true);
+      _Settings = LoadSettings();
 
       Task.Run(() =>
       {
@@ -116,7 +118,7 @@ namespace MyMP3Merger
 
     private List<ChapterData> GetChapterList(List<FileInfo> files)
     {
-            string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Original", "Chapter List.txt"));
+      string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
 
       foreach (var l in lines.Where(x => x.HasValue()).Select((line, i) => new { line, i }))
@@ -147,16 +149,25 @@ namespace MyMP3Merger
             time = parts[2];
         }
 
-                list.Add(new ChapterData
+        ChapterData chapterData = new ChapterData
         {
           Track = l.i + 1,
           Title = title,
           Location = location,
           Time = time.HasValue() ? TimeSpan.Parse(time) : new TimeSpan()
-                });
+        };
+
+        if (!chapterData.Time.Equals(new TimeSpan()) && _Settings.ContainsKey(Setting.Offset))
+        {
+          int offset = int.Parse(_Settings[Setting.Offset]);
+
+          chapterData.Time = chapterData.Time.Add(new TimeSpan(0, 0, 0, 0, offset));//TODO: Need to test this
         }
 
-            for(int listItemIndex = 0; listItemIndex < list.Count; listItemIndex++)
+        list.Add(chapterData);
+      }
+
+      for (int listItemIndex = 0; listItemIndex < list.Count; listItemIndex++)
       {
         foreach (FileInfo file in files)
         {
@@ -386,8 +397,8 @@ namespace MyMP3Merger
 
       try
       {
-                string filepath = txtFolder.Text;
-                FileInfo[] fis = new DirectoryInfo(filepath).GetFiles("*.mp3");
+        DirectoryInfo di = new DirectoryInfo(txtFolder.Text);
+        FileInfo[] fis = di.GetFiles("*.mp3");
         string xml = "<xml>";
         string location = fis.First().Name.Replace(fis.First().Extension, "");
         location = location.Substring(0, location.Length - 2);
@@ -436,7 +447,8 @@ namespace MyMP3Merger
           list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
         }
 
-                File.WriteAllLines(Path.Combine(txtFolder.Text, "Chapter List.txt"), list);
+        string metaPath = DirectoryCheck(Path.Combine(di.Parent.FullName, "Meta"));
+        File.WriteAllLines(Path.Combine(metaPath, "Chapter List.txt"), list);
       }
       catch (Exception ex)
       {
@@ -457,6 +469,23 @@ namespace MyMP3Merger
     private void txtFolder_Leave(object sender, EventArgs e)
     {
       txtFolder.Text = txtFolder.Text.Replace("\"", "");
+    }
+
+    private Dictionary<Setting, string> LoadSettings()
+    {
+      Dictionary<Setting, string> settings = new Dictionary<Setting, string>();
+      FileInfo fi = new FileInfo(Path.Combine(txtFolder.Text, "Meta", "Settings.txt"));
+
+      if (fi.Exists)
+      {
+        foreach (string line in File.ReadAllLines(fi.FullName).Where(x => x.HasValue()))
+        {
+          string[] parts = line.Split(':');
+          settings.Add(((Setting)Enum.Parse(typeof(Setting), parts[0])), parts[1]);
+        }
+      }
+
+      return settings;
     }
 
     private void Log(string text)
