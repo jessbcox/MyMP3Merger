@@ -3,7 +3,9 @@
 ################################################################################
 
 /.vs
-/MyMP3Merger/obj/Debug
-/MyMP3Merger/bin/Release
 /MyMP3Merger/obj
+/MyMP3Merger/obj/Debug
+/MyMP3Merger/obj/Release
+/MyMP3Merger/bin
 /MyMP3Merger/bin/Debug
+/MyMP3Merger/bin/Release
