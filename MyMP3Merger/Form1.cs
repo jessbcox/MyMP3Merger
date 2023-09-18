@@ -42,11 +42,9 @@ namespace MyMP3Merger
         {
           if (rbMergeSplit.Checked)
             MergeOrSplit();
-
-          if (rbTitles.Checked)
+          else if (rbTitles.Checked)
             GetTitles();
-
-          if (rbRetag.Checked)
+          else if (rbRetag.Checked)
             Retag();
         }
         catch (Exception ex)
@@ -211,6 +209,10 @@ namespace MyMP3Merger
       if (_Settings.ContainsKey(Setting.IncludePartNum))
         bool.TryParse(_Settings[Setting.IncludePartNum], out includePartNum);
 
+      TimeSpan offset = new TimeSpan();
+      if (_Settings.ContainsKey(Setting.Offset))
+        offset = new TimeSpan(0, 0, 0, 0, int.Parse(_Settings[Setting.Offset]));
+
       foreach (var l in lines.Where(x => x.HasValue()).Select((line, i) => new { line, i }))
       {
         List<string> parts = new List<string>();
@@ -246,10 +248,6 @@ namespace MyMP3Merger
           Location = location,
           Time = time.HasValue() ? TimeSpan.Parse(time) : new TimeSpan()
         };
-
-        TimeSpan offset = new TimeSpan();
-        if (_Settings.ContainsKey(Setting.Offset))
-          offset = new TimeSpan(0, 0, 0, 0, int.Parse(_Settings[Setting.Offset]));
 
         if (chapterData.Time > offset)
           chapterData.Time = chapterData.Time.Subtract(offset);
