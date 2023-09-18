@@ -120,6 +120,10 @@ namespace MyMP3Merger
     {
       string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
+      bool includePartNum = false;
+
+      if (_Settings.ContainsKey(Setting.IncludePartNum))
+        bool.TryParse(_Settings[Setting.IncludePartNum], out includePartNum);
 
       foreach (var l in lines.Where(x => x.HasValue()).Select((line, i) => new { line, i }))
       {
@@ -131,7 +135,7 @@ namespace MyMP3Merger
         foreach (string part in l.line.Split(" - "))
           parts.Add(part.Replace("/-", "-"));
 
-        if (_Settings.ContainsKey(Setting.IncludePartNum))
+        if (includePartNum)
         {
           //Using AppendDelimited handles the odd case of having a file or 2 not need the "Part - " while the rest do
           title = parts[0].AppendDelimited(parts[1], " - ");
