@@ -252,7 +252,7 @@ namespace MyMP3Merger
           offset = new TimeSpan(0, 0, 0, 0, int.Parse(_Settings[Setting.Offset]));
 
         if (chapterData.Time > offset)
-          chapterData.Time = chapterData.Time.Add(offset);//TODO: Need to test this
+          chapterData.Time = chapterData.Time.Subtract(offset);
 
         list.Add(chapterData);
       }
