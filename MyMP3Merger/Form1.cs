@@ -131,7 +131,7 @@ namespace MyMP3Merger
         foreach (string part in l.line.Split(" - "))
           parts.Add(part.Replace("/-", "-"));
 
-        if (chkPart.Checked)
+        if (_Settings.ContainsKey(Setting.IncludePartNum))
         {
           //Using AppendDelimited handles the odd case of having a file or 2 not need the "Part - " while the rest do
           title = parts[0].AppendDelimited(parts[1], " - ");
