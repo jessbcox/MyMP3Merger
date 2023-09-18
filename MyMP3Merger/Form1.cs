@@ -247,12 +247,12 @@ namespace MyMP3Merger
           Time = time.HasValue() ? TimeSpan.Parse(time) : new TimeSpan()
         };
 
-        if (!chapterData.Time.Equals(new TimeSpan()) && _Settings.ContainsKey(Setting.Offset))
-        {
-          int offset = int.Parse(_Settings[Setting.Offset]);
+        TimeSpan offset = new TimeSpan();
+        if (_Settings.ContainsKey(Setting.Offset))
+          offset = new TimeSpan(0, 0, 0, 0, int.Parse(_Settings[Setting.Offset]));
 
-          chapterData.Time = chapterData.Time.Add(new TimeSpan(0, 0, 0, 0, offset));//TODO: Need to test this
-        }
+        if (chapterData.Time > offset)
+          chapterData.Time = chapterData.Time.Add(offset);//TODO: Need to test this
 
         list.Add(chapterData);
       }
