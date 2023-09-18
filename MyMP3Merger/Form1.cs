@@ -27,14 +27,9 @@ namespace MyMP3Merger
       InitializeComponent();
     }
 
-    //TODO: Turn check boxes into radio buttons and make sure proper controls get disabled for each function/radio button
-    //TODO: Rename "Merge" button to "Go"
     //TODO: Create "Generate Settings" function
-    //TODO: Don't try to push these changes until you've fixed your local repos!!!
 
-    #region btnMerge
-
-    private void btnMerge_Click(object sender, EventArgs e)
+    private void btnGo_Click(object sender, EventArgs e)
     {
       _TokenSource = new CancellationTokenSource();
       _CancellationToken = _TokenSource.Token;
@@ -45,34 +40,14 @@ namespace MyMP3Merger
       {
         try
         {
-          if (chkTag.Checked)
-          {
-            FileInfo[] files = new DirectoryInfo(Path.Combine(txtFolder.Text, "Condensed")).GetFiles("*.mp3", SearchOption.AllDirectories);
-            uint track = 1;
+          if (rbMergeSplit.Checked)
+            MergeOrSplit();
 
-            foreach (FileInfo fi in files)
-            {
-              Log($"Processing file {track} of {files.Length} - {fi.Name}");
+          if (rbTitles.Checked)
+            GetTitles();
 
-              TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
-              newTagFile.Tag.Title = fi.Name.Replace(fi.Extension, "");
-              newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
-              newTagFile.Tag.Performers = new[] { txtArtist.Text };
-              newTagFile.Tag.Album = txtAlbum.Text;
-              newTagFile.Tag.Track = track++;
-              newTagFile.Save();
-            }
-          }
-          else
-          {
-            List<FileInfo> files = GetFiles();
-            List<ChapterData> chapterList = GetChapterList(files);
-
-            if (!chkSplit.Checked)
-              MergeFiles(chapterList);
-            else
-              SplitFiles(chapterList);
-          }
+          if (rbRetag.Checked)
+            Retag();
         }
         catch (Exception ex)
         {
@@ -84,6 +59,116 @@ namespace MyMP3Merger
 
         SetCancelButtonEnabled(false);
       });
+    }
+
+    private void MergeOrSplit()
+    {
+      List<FileInfo> files = GetFiles();
+      List<ChapterData> chapterList = GetChapterList(files);
+
+      if (!_Settings.ContainsKey(Setting.MergeOrSplit))
+        _Settings.Add(Setting.MergeOrSplit, null);
+
+      switch (_Settings[Setting.MergeOrSplit])
+      {
+        case "Merge":
+          MergeFiles(chapterList);
+          break;
+        case "Split":
+          SplitFiles(chapterList);
+          break;
+        default:
+          throw new Exception("Please specify if files need to primarily be merged or split in the Settings file.");
+      }
+    }
+
+    private void GetTitles()
+    {
+      Log("Getting titles");
+
+      DirectoryInfo di = new DirectoryInfo(txtFolder.Text);
+      FileInfo[] fis = di.GetFiles("*.mp3");
+      string xml = "<xml>";
+      string location = fis.First().Name.Replace(fis.First().Extension, "");
+      location = location.Substring(0, location.Length - 2);
+
+      foreach (FileInfo fi in fis)
+      {
+        CheckCancel();
+
+        TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
+        List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
+        Frame frame = frames.First(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
+        xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
+      }
+
+      CheckCancel();
+
+      xml += "</xml>";
+
+      List<string> list = new List<string>();
+      XDocument doc = XDocument.Parse(xml);
+      List<XElement> markers = doc.Elements("xml").Elements("Marker").ToList();
+      TimeSpan previous = new TimeSpan();
+      TimeSpan cmpPrevious = new TimeSpan(1);
+      int part = 0;
+
+      foreach (XElement marker in markers)
+      {
+        CheckCancel();
+
+        string name = marker.Element("Name").Value;
+        string timeStr = marker.Element("Time").Value;
+
+        string[] parts = timeStr.Split(':');
+        int mins = int.Parse(parts[0]);
+
+        if (mins < 60)
+          timeStr = $"00:{timeStr}";
+        else
+          timeStr = $"01:{mins - 60:00}:{parts[1]}";
+
+        TimeSpan time = TimeSpan.Parse(timeStr);
+
+        if (previous == cmpPrevious)
+          previous = time;
+
+        if (time <= previous)
+          part++;
+
+        previous = time;
+
+        string timeFormat = time == new TimeSpan() ? "hh\\:mm\\:ss\\.fff" : "hh\\:mm\\:ss\\.";
+        list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
+      }
+
+      CheckCancel();
+
+      string metaPath = DirectoryCheck(Path.Combine(di.Parent.FullName, "Meta"));
+      File.WriteAllLines(Path.Combine(metaPath, "Chapter List.txt"), list);
+    }
+
+    private void Retag()
+    {
+      Log("Tagging Files");
+
+      FileInfo[] files = new DirectoryInfo(Path.Combine(txtFolder.Text, "Condensed")).GetFiles("*.mp3", SearchOption.AllDirectories);
+      uint track = 1;
+
+      foreach (FileInfo fi in files)
+      {
+        CheckCancel();
+
+        Log($"Processing file {track} of {files.Length} - {fi.Name}");
+
+        TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
+        newTagFile.Tag.Title = fi.Name.Replace(fi.Extension, "");
+        newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
+        newTagFile.Tag.Performers = new[] { txtArtist.Text };
+        newTagFile.Tag.Album = txtAlbum.Text;
+        newTagFile.Tag.Track = track++;
+        newTagFile.Save();
+      }
     }
 
     private List<FileInfo> GetFiles()
@@ -121,6 +206,7 @@ namespace MyMP3Merger
       string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
       bool includePartNum = false;
+      bool split = _Settings[Setting.MergeOrSplit].Equals("split", StringComparison.CurrentCultureIgnoreCase);
 
       if (_Settings.ContainsKey(Setting.IncludePartNum))
         bool.TryParse(_Settings[Setting.IncludePartNum], out includePartNum);
@@ -141,7 +227,7 @@ namespace MyMP3Merger
           title = parts[0].AppendDelimited(parts[1], " - ");
           location = parts[2];
 
-          if (chkSplit.Checked)
+          if (split)
             time = parts[3];
         }
         else
@@ -149,7 +235,7 @@ namespace MyMP3Merger
           title = parts[0];
           location = parts[1];
 
-          if (chkSplit.Checked)
+          if (split)
             time = parts[2];
         }
 
@@ -175,7 +261,7 @@ namespace MyMP3Merger
       {
         foreach (FileInfo file in files)
         {
-          if (chkSplit.Checked)
+          if (split)
           {
             if (list[listItemIndex].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
               continue;
@@ -327,7 +413,7 @@ namespace MyMP3Merger
       }
       else
       {
-        btnMerge.Enabled = !enabled;
+        btnGo.Enabled = !enabled;
         btnCancel.Enabled = enabled;
         btnClear.Enabled = !enabled;
       }
@@ -342,15 +428,6 @@ namespace MyMP3Merger
         _CancellationToken.ThrowIfCancellationRequested();
       }
     }
-
-    private void chkSplit_CheckedChanged(object sender, EventArgs e)
-    {
-      chkTag.Checked = false;
-      btnMerge.Text = chkSplit.Checked ? "Split" : "Merge";
-      chkTag.Enabled = !chkSplit.Checked;
-    }
-
-    #endregion End - btnMerge
 
     private void btnOpenFolder_Click(object sender, EventArgs e)
     {
@@ -395,84 +472,15 @@ namespace MyMP3Merger
       _TokenSource?.Cancel();
     }
 
-    private void btnGetTitles_Click(object sender, EventArgs e)
-    {
-      Log("Getting titles");
-
-      try
-      {
-        DirectoryInfo di = new DirectoryInfo(txtFolder.Text);
-        FileInfo[] fis = di.GetFiles("*.mp3");
-        string xml = "<xml>";
-        string location = fis.First().Name.Replace(fis.First().Extension, "");
-        location = location.Substring(0, location.Length - 2);
-
-        foreach (FileInfo fi in fis)
-        {
-          TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
-          List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
-          Frame frame = frames.First(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
-          xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
-        }
-
-        xml += "</xml>";
-
-        List<string> list = new List<string>();
-        XDocument doc = XDocument.Parse(xml);
-        List<XElement> markers = doc.Elements("xml").Elements("Marker").ToList();
-        TimeSpan previous = new TimeSpan();
-        TimeSpan cmpPrevious = new TimeSpan(1);
-        int part = 0;
-
-        foreach (XElement marker in markers)
-        {
-          string name = marker.Element("Name").Value;
-          string timeStr = marker.Element("Time").Value;
-
-          string[] parts = timeStr.Split(':');
-          int mins = int.Parse(parts[0]);
-
-          if (mins < 60)
-            timeStr = $"00:{timeStr}";
-          else
-            timeStr = $"01:{mins - 60:00}:{parts[1]}";
-
-          TimeSpan time = TimeSpan.Parse(timeStr);
-
-          if (previous == cmpPrevious)
-            previous = time;
-
-          if (time <= previous)
-            part++;
-
-          previous = time;
-
-          string timeFormat = time == new TimeSpan() ? "hh\\:mm\\:ss\\.fff" : "hh\\:mm\\:ss\\.";
-          list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
-        }
-
-        string metaPath = DirectoryCheck(Path.Combine(di.Parent.FullName, "Meta"));
-        File.WriteAllLines(Path.Combine(metaPath, "Chapter List.txt"), list);
-      }
-      catch (Exception ex)
-      {
-        Log(ex.Message + Environment.NewLine + ex.StackTrace);
-      }
-
-      Log("Done!");
-    }
-
-    private void chkTag_CheckedChanged(object sender, EventArgs e)
-    {
-      chkSplit.Checked = false;
-      btnMerge.Text = chkTag.Checked ? "Re-Tag" : "Merge";
-      btnClear.Enabled = !chkTag.Checked;
-      chkSplit.Enabled = !chkTag.Checked;
-    }
-
     private void txtFolder_Leave(object sender, EventArgs e)
     {
       txtFolder.Text = txtFolder.Text.Replace("\"", "");
+    }
+
+    private void rbTitles_CheckedChanged(object sender, EventArgs e)
+    {
+      txtArtist.Enabled = !rbTitles.Checked;
+      txtAlbum.Enabled = !rbTitles.Checked;
     }
 
     private Dictionary<Setting, string> LoadSettings()
@@ -485,7 +493,10 @@ namespace MyMP3Merger
         foreach (string line in File.ReadAllLines(fi.FullName).Where(x => x.HasValue()))
         {
           string[] parts = line.Split(':');
-          settings.Add(((Setting)Enum.Parse(typeof(Setting), parts[0])), parts[1]);
+          Setting settingName = (Setting)Enum.Parse(typeof(Setting), parts[0].Trim());
+          string settingValue = parts[1].Trim();
+
+          settings.Add(settingName, settingValue);
         }
       }
 
