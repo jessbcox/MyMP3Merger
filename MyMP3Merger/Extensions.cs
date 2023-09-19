@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace MyMP3Merger
 {
@@ -63,6 +65,26 @@ namespace MyMP3Merger
         di.Create();
 
       return path;
+    }
+
+    public static Dictionary<Setting, string> LoadSettings(string parentFolder)
+    {
+      Dictionary<Setting, string> settings = new Dictionary<Setting, string>();
+      FileInfo fi = new FileInfo(Path.Combine(parentFolder, "Meta", "Settings.txt"));
+
+      if (fi.Exists)
+      {
+        foreach (string line in File.ReadAllLines(fi.FullName).Where(x => x.HasValue()))
+        {
+          string[] parts = line.Split(':');
+          Setting settingName = (Setting)Enum.Parse(typeof(Setting), parts[0].Trim());
+          string settingValue = parts[1].Trim();
+
+          settings.Add(settingName, settingValue);
+        }
+      }
+
+      return settings;
     }
   }
 }

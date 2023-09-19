@@ -27,36 +27,45 @@ namespace MyMP3Merger
       InitializeComponent();
     }
 
-    //TODO: Create "Generate Settings" function
-
     private void btnGo_Click(object sender, EventArgs e)
     {
-      _TokenSource = new CancellationTokenSource();
-      _CancellationToken = _TokenSource.Token;
-      SetCancelButtonEnabled(true);
-      _Settings = LoadSettings();
-
-      Task.Run(() =>
+      if (!txtFolder.Text.HasValue())
       {
-        try
-        {
-          if (rbMergeSplit.Checked)
-            MergeOrSplit();
-          else if (rbTitles.Checked)
-            GetTitles();
-          else if (rbRetag.Checked)
-            Retag();
-        }
-        catch (Exception ex)
-        {
-          if (ex.GetType() != typeof(OperationCanceledException))
-            Log(ex.Message + Environment.NewLine + ex.StackTrace);
-        }
+        MessageBox.Show("Please enter the parent folder for the book", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        return;
+      }
 
-        Log("Done!");
+      if (rbSettings.Checked)
+        OpenSettingsDialog();
+      else
+      {
+        _TokenSource = new CancellationTokenSource();
+        _CancellationToken = _TokenSource.Token;
+        SetCancelButtonEnabled(true);
+        _Settings = LoadSettings(txtFolder.Text);
 
-        SetCancelButtonEnabled(false);
-      });
+        Task.Run(() =>
+        {
+          try
+          {
+            if (rbMergeSplit.Checked)
+              MergeOrSplit();
+            else if (rbTitles.Checked)
+              GetTitles();
+            else if (rbRetag.Checked)
+              Retag();
+          }
+          catch (Exception ex)
+          {
+            if (ex.GetType() != typeof(OperationCanceledException))
+              Log(ex.Message + Environment.NewLine + ex.StackTrace);
+          }
+
+          Log("Done!");
+
+          SetCancelButtonEnabled(false);
+        });
+      }
     }
 
     private void MergeOrSplit()
@@ -84,7 +93,7 @@ namespace MyMP3Merger
     {
       Log("Getting titles");
 
-      DirectoryInfo di = new DirectoryInfo(txtFolder.Text);
+      DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
       FileInfo[] fis = di.GetFiles("*.mp3");
       string xml = "<xml>";
       string location = fis.First().Name.Replace(fis.First().Extension, "");
@@ -167,6 +176,12 @@ namespace MyMP3Merger
         newTagFile.Tag.Track = track++;
         newTagFile.Save();
       }
+    }
+
+    private void OpenSettingsDialog()
+    {
+      FrmSettings settings = new FrmSettings(txtFolder.Text);
+      settings.ShowDialog();
     }
 
     private List<FileInfo> GetFiles()
@@ -481,24 +496,10 @@ namespace MyMP3Merger
       txtAlbum.Enabled = !rbTitles.Checked;
     }
 
-    private Dictionary<Setting, string> LoadSettings()
+    private void rbSettings_CheckedChanged(object sender, EventArgs e)
     {
-      Dictionary<Setting, string> settings = new Dictionary<Setting, string>();
-      FileInfo fi = new FileInfo(Path.Combine(txtFolder.Text, "Meta", "Settings.txt"));
-
-      if (fi.Exists)
-      {
-        foreach (string line in File.ReadAllLines(fi.FullName).Where(x => x.HasValue()))
-        {
-          string[] parts = line.Split(':');
-          Setting settingName = (Setting)Enum.Parse(typeof(Setting), parts[0].Trim());
-          string settingValue = parts[1].Trim();
-
-          settings.Add(settingName, settingValue);
-        }
-      }
-
-      return settings;
+      txtArtist.Enabled = !rbSettings.Checked;
+      txtAlbum.Enabled = !rbSettings.Checked;
     }
 
     private void Log(string text)
@@ -515,6 +516,11 @@ namespace MyMP3Merger
         txtLogs.Select(txtLogs.Text.Length, 0);
         txtLogs.ScrollToCaret();
       }
+    }
+
+    private void btnClose_Click(object sender, EventArgs e)
+    {
+      Close();
     }
   }
 }
