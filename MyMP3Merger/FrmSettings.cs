@@ -16,6 +16,7 @@ namespace MyMP3Merger
     public FrmSettings(string parentFolder)
     {
       InitializeComponent();
+      nudOffset.Maximum = decimal.MaxValue;
 
       _ParentFolder = parentFolder;
       _Settings = LoadSettings(parentFolder);
