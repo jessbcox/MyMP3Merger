@@ -376,20 +376,7 @@ namespace MyMP3Merger
           else
           {
             newFile.AddRange(SplitFile(chapter.Files.First().FullName, chapter.Time, new TimeSpan()));
-
-            foreach (FileInfo file in chapter.Files.Skip(1))
-            {
-              if (i + 1 < chapterList.Count)
-                newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
-            }
-
-            if (i + 1 < chapterList.Count)
-              newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
-            else
-              foreach (FileInfo file in chapter.Files.Skip(1))
-              {
-
-              }
+            newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
           }
 
           string condensedPath = Path.Combine(condensed, chapter.Title + ".mp3");
