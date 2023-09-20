@@ -376,7 +376,18 @@ namespace MyMP3Merger
           else
           {
             newFile.AddRange(SplitFile(chapter.Files.First().FullName, chapter.Time, new TimeSpan()));
-            newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
+
+            FileInfo stopFile = null;  //stopFile here is the next file that needs to be split
+            if (i + 1 < chapterList.Count)
+              stopFile = chapter.Files.Last();
+
+            foreach (FileInfo file in chapter.Files.Skip(1))
+            {
+              if (file != stopFile)
+                newFile.AddRange(SplitFile(file.FullName, new TimeSpan(), new TimeSpan()));
+              else
+                newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
+            }
           }
 
           string condensedPath = Path.Combine(condensed, chapter.Title + ".mp3");
