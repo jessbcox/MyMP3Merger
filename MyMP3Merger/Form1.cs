@@ -238,9 +238,8 @@ namespace MyMP3Merger
         foreach (string part in l.line.Split(" - "))
           parts.Add(part.Replace("/-", "-"));
 
-        if (includePartNum)
+        if (includePartNum && parts.Count == 4) //Double checking that there are 4 parts handles the odd case of having a file or 2 not need the "Part - " while the rest do
         {
-          //Using AppendDelimited handles the odd case of having a file or 2 not need the "Part - " while the rest do
           title = parts[0].AppendDelimited(parts[1], " - ");
           location = parts[2];
 
@@ -377,7 +376,7 @@ namespace MyMP3Merger
           {
             newFile.AddRange(SplitFile(chapter.Files.First().FullName, chapter.Time, new TimeSpan()));
 
-            FileInfo stopFile = null;  //stopFile here is the next file that needs to be split
+            FileInfo stopFile = null; //stopFile here is the next file that needs to be split
             if (i + 1 < chapterList.Count)
               stopFile = chapter.Files.Last();
 
