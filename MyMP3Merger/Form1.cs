@@ -443,8 +443,13 @@ namespace MyMP3Merger
       }
       else
       {
-        btnGo.Enabled = !enabled;
         btnCancel.Enabled = enabled;
+        txtFolder.Enabled = !enabled;
+        btnOpenFolder.Enabled = !enabled;
+        txtArtist.Enabled = !enabled;
+        txtAlbum.Enabled = !enabled;
+        gbAction.Enabled = !enabled;
+        btnGo.Enabled = !enabled;
         btnClear.Enabled = !enabled;
       }
     }
