@@ -405,11 +405,32 @@ namespace MyMP3Merger
       }
       finally
       {
+        RemoveTempFiles();
+      }
+    }
+
+    private void RemoveTempFiles()
+    {
+      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
+      DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
+
+      if (temp.Exists)
+      {
         Log("Removing temp files");
+
+        if (temp.GetFiles().Count() == original.GetFiles().Count())
+        {
         foreach (FileInfo fi in original.GetFiles())
           fi.Delete();
         original.Delete();
-        temp.MoveTo(originalPath);
+          temp.MoveTo(original.FullName);
+        }
+        else
+        {
+          foreach (FileInfo fi in temp.GetFiles())
+            fi.Delete();
+          temp.Delete();
+        }
       }
     }
 
@@ -459,6 +480,8 @@ namespace MyMP3Merger
       if (_CancellationToken.IsCancellationRequested)
       {
         Log("Canceling...");
+
+        RemoveTempFiles();
 
         _CancellationToken.ThrowIfCancellationRequested();
       }
