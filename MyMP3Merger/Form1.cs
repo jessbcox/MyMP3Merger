@@ -269,33 +269,31 @@ namespace MyMP3Merger
 
       for (int listItemIndex = 0; listItemIndex < list.Count; listItemIndex++)
       {
-        foreach (FileInfo file in files)
+        List<FileInfo> chapterFiles = new List<FileInfo>();
+        bool nextChapterExists = listItemIndex + 1 < list.Count;
+
+        if (nextChapterExists)
         {
           if (split)
           {
-            if (list[listItemIndex].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
-              continue;
+            chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0
+                                         && x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex + 1].Location) <= 0).ToList();
 
-            if (!list[listItemIndex].Files.Contains(file))
-              list[listItemIndex].Files.Add(file);
-
-            if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0)
-              break;
-
-            if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) != 0 && list[listItemIndex + 1].Time == new TimeSpan(0))
-              break;
+            foreach (FileInfo file in chapterFiles)
+              if (list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0 && list[listItemIndex + 1].Time == new TimeSpan(0))
+              {
+                chapterFiles.Remove(file);
+                break;
+              }
           }
           else
-          {
-            if (list[listItemIndex].Location.CompareTo(file.Name.Replace(".mp3", "")) > 0)
-              continue;
-
-            if (listItemIndex + 1 < list.Count && list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) <= 0)
-              break;
-
-            list[listItemIndex].Files.Add(file);
-          }
+            chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0
+                                         && x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex + 1].Location) < 0).ToList();
         }
+        else
+          chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0).ToList();
+
+        list[listItemIndex].Files.AddRange(chapterFiles);
       }
 
       return list;
@@ -420,9 +418,9 @@ namespace MyMP3Merger
 
         if (temp.GetFiles().Count() == original.GetFiles().Count())
         {
-        foreach (FileInfo fi in original.GetFiles())
-          fi.Delete();
-        original.Delete();
+          foreach (FileInfo fi in original.GetFiles())
+            fi.Delete();
+          original.Delete();
           temp.MoveTo(original.FullName);
         }
         else
