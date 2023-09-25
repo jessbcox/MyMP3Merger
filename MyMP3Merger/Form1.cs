@@ -70,11 +70,11 @@ namespace MyMP3Merger
 
     private void MergeOrSplit()
     {
+      if (!_Settings.ContainsKey(Setting.MergeOrSplit))
+        throw new Exception("Please specify if files need to primarily be merged or split in the Settings file.");
+
       List<FileInfo> files = GetFiles();
       List<ChapterData> chapterList = GetChapterList(files);
-
-      if (!_Settings.ContainsKey(Setting.MergeOrSplit))
-        _Settings.Add(Setting.MergeOrSplit, null);
 
       switch (_Settings[Setting.MergeOrSplit])
       {
@@ -84,8 +84,6 @@ namespace MyMP3Merger
         case "Split":
           SplitFiles(chapterList);
           break;
-        default:
-          throw new Exception("Please specify if files need to primarily be merged or split in the Settings file.");
       }
     }
 
