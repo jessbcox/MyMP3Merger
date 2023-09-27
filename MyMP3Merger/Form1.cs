@@ -301,28 +301,17 @@ namespace MyMP3Merger
 
     private void MergeFiles(List<ChapterData> chapterList)
     {
-      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
       string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
 
       foreach (var x in chapterList.Select((chapter, i) => new { chapter, i }))
       {
+        CheckCancel();
         Log($"Processing file {x.i + 1} of {chapterList.Count} - {x.chapter.Title}");
 
         List<byte> newFile = new List<byte>();
 
         foreach (var file in x.chapter.Files.Select((fi, i) => new { fi, i }))
-        {
-          CheckCancel();
-
-          string newPath = Path.Combine(temp.FullName, file.fi.Name);
-          file.fi.CopyTo(newPath, true);
-
-          TagLib.File tagFile = TagLib.File.Create(newPath);
-          tagFile.RemoveTags(TagTypes.AllTags);
-          tagFile.Save();
-
-          newFile.AddRange(File.ReadAllBytes(newPath));
-        }
+          newFile.AddRange(File.ReadAllBytes(file.fi.FullName));
 
         string condensedPath = Path.Combine(condensed, x.chapter.Title + ".mp3");
         File.WriteAllBytes(condensedPath, newFile.ToArray());
@@ -335,8 +324,6 @@ namespace MyMP3Merger
         newTagFile.Tag.Track = (uint)x.chapter.Track;
         newTagFile.Save();
       }
-
-      temp.Delete(true);
     }
 
     private void SplitFiles(List<ChapterData> chapterList)
