@@ -318,7 +318,7 @@ namespace MyMP3Merger
         foreach (var file in x.chapter.Files.Select((fi, i) => new { fi, i }))
           newFile.AddRange(File.ReadAllBytes(file.fi.FullName));
 
-        string condensedPath = Path.Combine(condensed, x.chapter.Title + ".mp3");
+        string condensedPath = Path.Combine(condensed, x.chapter.FileName);
         File.WriteAllBytes(condensedPath, newFile.ToArray());
 
         TagLib.File newTagFile = TagLib.File.Create(condensedPath);
@@ -377,7 +377,7 @@ namespace MyMP3Merger
             }
           }
 
-          string condensedPath = Path.Combine(condensed, chapter.Title + ".mp3");
+          string condensedPath = Path.Combine(condensed, chapter.FileName);
           File.WriteAllBytes(condensedPath, newFile.ToArray());
 
           TagLib.File newTagFile = TagLib.File.Create(condensedPath);

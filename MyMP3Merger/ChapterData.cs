@@ -12,14 +12,8 @@ namespace MyMP3Merger
     }
 
     public int Track { get; set; }
-
-    private string _Title;
-    public string Title
-    {
-      get => _Title;
-      set => _Title = value.Replace("--", "-");
-    }
-
+    public string Title { get; set; }
+    public string FileName => $"{Track} - {Title}.mp3";
     public string Location { get; set; }
     public TimeSpan Time { get; set; }
     public List<FileInfo> Files { get; }
