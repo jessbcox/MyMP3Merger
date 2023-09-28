@@ -13,9 +13,15 @@ namespace MyMP3Merger
 
     public int Track { get; set; }
     public string Title { get; set; }
-    public string FileName => $"{Track} - {Title}.mp3";
     public string Location { get; set; }
     public TimeSpan Time { get; set; }
     public List<FileInfo> Files { get; }
+
+    public string FileName(int trackCount)
+    {
+      string trackNum = Track.ToString().PadLeft(trackCount.ToString().Length, '0');
+
+      return $"{trackNum} - {Title}.mp3";
+    }
   }
 }
