@@ -232,11 +232,16 @@ namespace MyMP3Merger
         string title;
         string location;
         string time = "";
+        string line = l.line;
+        int tildaIndex = line.IndexOf(" ~ ");
 
-        foreach (string part in l.line.Split(" - "))
+        if (tildaIndex > 0)
+          line = line.Substring(0, tildaIndex);
+
+        foreach (string part in line.Split(" - "))
           parts.Add(part.Replace("/-", "-"));
 
-        if (includePartNum && parts.Count == 4) //Double checking that there are 4 parts handles the odd case of having a file or 2 not need the "Part - " while the rest do
+        if (includePartNum && ((split && parts.Count == 4) || (!split && parts.Count == 3))) //Double checking that there are 4 parts handles the odd case of having a file or 2 not need the "Part - " while the rest do
         {
           title = parts[0].AppendDelimited(parts[1], " - ");
           location = parts[2];
