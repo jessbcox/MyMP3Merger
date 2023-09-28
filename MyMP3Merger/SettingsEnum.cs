@@ -9,7 +9,6 @@ namespace MyMP3Merger
   public enum Setting
   {
     MergeOrSplit,
-    IncludePartNum,
     Offset
   }
 }

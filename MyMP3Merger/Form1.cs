@@ -216,11 +216,7 @@ namespace MyMP3Merger
     {
       string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
-      bool includePartNum = false;
       bool split = _Settings[Setting.MergeOrSplit].Equals("split", StringComparison.CurrentCultureIgnoreCase);
-
-      if (_Settings.ContainsKey(Setting.IncludePartNum))
-        bool.TryParse(_Settings[Setting.IncludePartNum], out includePartNum);
 
       TimeSpan offset = new TimeSpan();
       if (_Settings.ContainsKey(Setting.Offset))
@@ -231,7 +227,8 @@ namespace MyMP3Merger
         List<string> parts = new List<string>();
         string title;
         string location;
-        string time = "";
+        string timeStr = "";
+        TimeSpan time = new TimeSpan();
         string line = l.line;
         int tildaIndex = line.IndexOf(" ~ ");
 
@@ -241,21 +238,15 @@ namespace MyMP3Merger
         foreach (string part in line.Split(" - "))
           parts.Add(part.Replace("/-", "-"));
 
-        if (includePartNum && ((split && parts.Count == 4) || (!split && parts.Count == 3))) //Double checking that there are 4 parts handles the odd case of having a file or 2 not need the "Part - " while the rest do
-        {
-          title = parts[0].AppendDelimited(parts[1], " - ");
-          location = parts[2];
+        title = parts[0];
+        location = parts[1];
 
-          if (split)
-            time = parts[3];
-        }
-        else
+        if (split)
         {
-          title = parts[0];
-          location = parts[1];
+          timeStr = parts[2];
 
-          if (split)
-            time = parts[2];
+          if (!TimeSpan.TryParse(timeStr, out time))
+            throw new Exception($"Invalid timestamp on line {l.i + 1}");
         }
 
         ChapterData chapterData = new ChapterData
@@ -263,7 +254,7 @@ namespace MyMP3Merger
           Track = l.i + 1,
           Title = title,
           Location = location,
-          Time = time.HasValue() ? TimeSpan.Parse(time) : new TimeSpan()
+          Time = time
         };
 
         if (chapterData.Time > offset)

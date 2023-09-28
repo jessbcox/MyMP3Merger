@@ -27,12 +27,6 @@ namespace MyMP3Merger
         rbSplit.Checked = _Settings[Setting.MergeOrSplit] == "Split";
       }
 
-      if (_Settings.ContainsKey(Setting.IncludePartNum))
-      {
-        rbYes.Checked = _Settings[Setting.IncludePartNum] == "True";
-        rbNo.Checked = _Settings[Setting.IncludePartNum] == "False";
-      }
-
       if (_Settings.ContainsKey(Setting.Offset))
       {
         int.TryParse(_Settings[Setting.Offset], out int offset);
@@ -45,7 +39,6 @@ namespace MyMP3Merger
       StringBuilder sb = new StringBuilder();
 
       sb.AppendLine($"MergeOrSplit:{(rbMerge.Checked ? "Merge" : "Split")}");
-      sb.AppendLine($"IncludePartNum:{(rbYes.Checked ? "True" : "False")}");
       sb.AppendLine($"Offset:{nudOffset.Value}");
 
       string path = Path.Combine(DirectoryCheck(Path.Combine(_ParentFolder, "Meta")), "Settings.txt");
