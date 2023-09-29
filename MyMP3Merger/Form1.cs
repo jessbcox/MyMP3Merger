@@ -184,9 +184,12 @@ namespace MyMP3Merger
 
     private List<FileInfo> GetFiles()
     {
+      List<FileInfo> files = new List<FileInfo>();
       FileInfo[] originalFiles = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original")).GetFiles("*.mp3", SearchOption.AllDirectories);
       FileInfo[] editedFiles = new FileInfo[0];
-      List<FileInfo> files = new List<FileInfo>();
+      FileInfo removeBeforeMerging = new FileInfo(Path.Combine(txtFolder.Text, "Meta", "Remove Before Merging.txt"));
+
+      files.AddRange(originalFiles.ToList());
 
       DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Edited Files"));
       if (di.Exists)
@@ -194,20 +197,30 @@ namespace MyMP3Merger
 
       foreach (FileInfo fi in editedFiles)
       {
+        //Get the original name of the edited file
         string name = fi.Name;
         int nameIndex = name.IndexOf(" ");
         if (nameIndex > -1)
           name = name.Substring(0, nameIndex) + ".mp3";
 
-        int? index = originalFiles.Select((x, i) => new { x, i }).FirstOrDefault(x => x.x.Name == name)?.i;
+        FileInfo existing = files.Where(x => x.Name == name).FirstOrDefault();
+        if (existing != null)
+          files.Remove(existing);
 
-        if (index.HasValue)
-          originalFiles[index.Value] = fi;
-        else
-          files.Add(fi);
+        files.Add(fi);
       }
 
-      files.AddRange(originalFiles.ToList());
+      if (removeBeforeMerging.Exists)
+      {
+        string[] lines = File.ReadAllLines(removeBeforeMerging.FullName);
+
+        foreach (string line in lines)
+        {
+          FileInfo existing = files.Where(x => x.Name == line + ".mp3").FirstOrDefault();
+          if (existing != null)
+            files.Remove(existing);
+        }
+      }
 
       return files.OrderBy(x => x.Name).ToList();
     }
