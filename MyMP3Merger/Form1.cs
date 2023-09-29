@@ -92,7 +92,7 @@ namespace MyMP3Merger
       Log("Getting titles");
 
       DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
-      FileInfo[] fis = di.GetFiles("*.mp3");
+      FileInfo[] fis = di.GetFiles("*.mp3", SearchOption.AllDirectories);
       string xml = "<xml>";
       string location = fis.First().Name.Replace(fis.First().Extension, "");
       location = location.Substring(0, location.Length - 2);
@@ -103,8 +103,10 @@ namespace MyMP3Merger
 
         TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
         List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
-        Frame frame = frames.First(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
-        xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
+        Frame frame = frames.FirstOrDefault(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
+
+        if (frame != null)
+          xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
       }
 
       CheckCancel();
