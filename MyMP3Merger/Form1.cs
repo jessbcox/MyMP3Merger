@@ -407,7 +407,7 @@ namespace MyMP3Merger
 
     private void RemoveTempFiles()
     {
-      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
+      DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
       DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
 
       if (temp.Exists)
