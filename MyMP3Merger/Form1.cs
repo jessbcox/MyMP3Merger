@@ -151,6 +151,12 @@ namespace MyMP3Merger
 
       CheckCancel();
 
+      if (list.Count() == 0)
+      {
+        list.Add("Opening Credits - ");
+        list.Add("End Credits - ");
+      }
+
       string metaPath = DirectoryCheck(Path.Combine(di.Parent.FullName, "Meta"));
       File.WriteAllLines(Path.Combine(metaPath, "Chapter List.txt"), list);
     }
@@ -468,6 +474,12 @@ namespace MyMP3Merger
         gbAction.Enabled = !enabled;
         btnGo.Enabled = !enabled;
         btnClear.Enabled = !enabled;
+
+        if (enabled == false && (rbTitles.Checked || rbSettings.Checked))
+        {
+          txtArtist.Enabled = false;
+          txtAlbum.Enabled = false;
+        }
       }
     }
 
