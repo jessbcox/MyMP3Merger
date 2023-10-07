@@ -49,7 +49,7 @@ namespace MyMP3Merger
           try
           {
             if (rbMergeSplit.Checked)
-              MergeOrSplit();
+              ProcessFiles();
             else if (rbTitles.Checked)
               GetTitles();
             else if (rbRetag.Checked)
@@ -65,25 +65,6 @@ namespace MyMP3Merger
 
           SetCancelButtonEnabled(false);
         });
-      }
-    }
-
-    private void MergeOrSplit()
-    {
-      if (!_Settings.ContainsKey(Setting.MergeOrSplit))
-        throw new Exception("Please specify if files need to primarily be merged or split in the Settings file.");
-
-      List<FileInfo> files = GetFiles();
-      List<ChapterData> chapterList = GetChapterList(files);
-
-      switch (_Settings[Setting.MergeOrSplit])
-      {
-        case "Merge":
-          MergeFiles(chapterList);
-          break;
-        case "Split":
-          SplitFiles(chapterList);
-          break;
       }
     }
 
@@ -190,6 +171,54 @@ namespace MyMP3Merger
       settings.ShowDialog();
     }
 
+    private void ProcessFiles()
+    {
+      List<FileInfo> files = GetFiles();
+      List<ChapterData> chapterList = GetChapterList(files);
+
+      string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
+
+      for (int i = 0; i < chapterList.Count; i++)
+      {
+        CheckCancel();
+
+        ChapterData chapter = chapterList[i];
+        Log($"Processing file {i + 1} of {chapterList.Count} - {chapter.Title}");
+
+        List<byte> newFile = new List<byte>();
+
+        if (chapter.Files.Count == 1)
+          newFile = ProcessFile(chapter.Files.First().FullName, chapter.Time, i < chapterList.Count - 1 ? chapterList[i + 1].Time : new TimeSpan());
+        else
+        {
+          newFile.AddRange(ProcessFile(chapter.Files.First().FullName, chapter.Time, new TimeSpan()));
+
+          FileInfo stopFile = null; //stopFile here is the next file that needs to be split
+          if (i + 1 < chapterList.Count)
+            stopFile = chapter.Files.Last();
+
+          foreach (FileInfo file in chapter.Files.Skip(1))
+          {
+            if (file != stopFile)
+              newFile.AddRange(ProcessFile(file.FullName, new TimeSpan(), new TimeSpan()));
+            else
+              newFile.AddRange(ProcessFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
+          }
+        }
+
+        string condensedPath = Path.Combine(condensed, chapter.FileName(chapterList.Count));
+        File.WriteAllBytes(condensedPath, newFile.ToArray());
+
+        TagLib.File newTagFile = TagLib.File.Create(condensedPath);
+        newTagFile.Tag.Title = chapter.Title;
+        newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
+        newTagFile.Tag.Performers = new[] { txtArtist.Text };
+        newTagFile.Tag.Album = txtAlbum.Text;
+        newTagFile.Tag.Track = (uint)chapter.Track;
+        newTagFile.Save();
+      }
+    }
+
     private List<FileInfo> GetFiles()
     {
       List<FileInfo> files = new List<FileInfo>();
@@ -237,7 +266,6 @@ namespace MyMP3Merger
     {
       string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
-      bool split = _Settings[Setting.MergeOrSplit].Equals("split", StringComparison.CurrentCultureIgnoreCase);
 
       TimeSpan offset = new TimeSpan();
       if (_Settings.ContainsKey(Setting.Offset))
@@ -261,14 +289,10 @@ namespace MyMP3Merger
 
         title = parts[0];
         location = parts[1];
+        timeStr = parts[2];
 
-        if (split)
-        {
-          timeStr = parts[2];
-
-          if (!TimeSpan.TryParse(timeStr, out time))
-            throw new Exception($"Invalid timestamp on line {l.i + 1}");
-        }
+        if (!TimeSpan.TryParse(timeStr, out time))
+          throw new Exception($"Invalid timestamp on line {l.i + 1}");
 
         ChapterData chapterData = new ChapterData
         {
@@ -291,21 +315,15 @@ namespace MyMP3Merger
 
         if (nextChapterExists)
         {
-          if (split)
-          {
-            chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0
-                                         && x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex + 1].Location) <= 0).ToList();
+          chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0
+                                        && x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex + 1].Location) <= 0).ToList();
 
-            foreach (FileInfo file in chapterFiles)
-              if (list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0 && list[listItemIndex + 1].Time == new TimeSpan(0))
-              {
-                chapterFiles.Remove(file);
-                break;
-              }
-          }
-          else
-            chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0
-                                         && x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex + 1].Location) < 0).ToList();
+          foreach (FileInfo file in chapterFiles)
+            if (list[listItemIndex + 1].Location.CompareTo(file.Name.Replace(".mp3", "")) == 0 && list[listItemIndex + 1].Time == new TimeSpan(0))
+            {
+              chapterFiles.Remove(file);
+              break;
+            }
         }
         else
           chapterFiles = files.Where(x => x.Name.Replace(".mp3", "").CompareTo(list[listItemIndex].Location) >= 0).ToList();
@@ -316,132 +334,12 @@ namespace MyMP3Merger
       return list;
     }
 
-    private void MergeFiles(List<ChapterData> chapterList)
-    {
-      string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
-
-      foreach (var x in chapterList.Select((chapter, i) => new { chapter, i }))
-      {
-        CheckCancel();
-        Log($"Processing file {x.i + 1} of {chapterList.Count} - {x.chapter.Title}");
-
-        List<byte> newFile = new List<byte>();
-
-        foreach (var file in x.chapter.Files.Select((fi, i) => new { fi, i }))
-          newFile.AddRange(File.ReadAllBytes(file.fi.FullName));
-
-        string condensedPath = Path.Combine(condensed, x.chapter.FileName(chapterList.Count));
-        File.WriteAllBytes(condensedPath, newFile.ToArray());
-
-        TagLib.File newTagFile = TagLib.File.Create(condensedPath);
-        newTagFile.Tag.Title = x.chapter.Title;
-        newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
-        newTagFile.Tag.Performers = new[] { txtArtist.Text };
-        newTagFile.Tag.Album = txtAlbum.Text;
-        newTagFile.Tag.Track = (uint)x.chapter.Track;
-        newTagFile.Save();
-      }
-    }
-
-    private void SplitFiles(List<ChapterData> chapterList)
-    {
-      DirectoryInfo temp = new DirectoryInfo(DirectoryCheck(Path.Combine(txtFolder.Text, "temp")));
-      DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
-      string originalPath = original.FullName;
-      Log("Writing temp files");
-
-      foreach (FileInfo fi in original.GetFiles())
-      {
-        CheckCancel();
-
-        fi.CopyTo(Path.Combine(temp.FullName, fi.Name));
-      }
-
-      try
-      {
-        string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
-
-        for (int i = 0; i < chapterList.Count; i++)
-        {
-          CheckCancel();
-
-          ChapterData chapter = chapterList[i];
-          Log($"Processing file {i + 1} of {chapterList.Count} - {chapter.Title}");
-
-          List<byte> newFile = new List<byte>();
-
-          if (chapter.Files.Count == 1)
-            newFile = SplitFile(chapter.Files.First().FullName, chapter.Time, i < chapterList.Count - 1 ? chapterList[i + 1].Time : new TimeSpan());
-          else
-          {
-            newFile.AddRange(SplitFile(chapter.Files.First().FullName, chapter.Time, new TimeSpan()));
-
-            FileInfo stopFile = null; //stopFile here is the next file that needs to be split
-            if (i + 1 < chapterList.Count)
-              stopFile = chapter.Files.Last();
-
-            foreach (FileInfo file in chapter.Files.Skip(1))
-            {
-              if (file != stopFile)
-                newFile.AddRange(SplitFile(file.FullName, new TimeSpan(), new TimeSpan()));
-              else
-                newFile.AddRange(SplitFile(chapter.Files.Last().FullName, new TimeSpan(), chapterList[i + 1].Time));
-            }
-          }
-
-          string condensedPath = Path.Combine(condensed, chapter.FileName(chapterList.Count));
-          File.WriteAllBytes(condensedPath, newFile.ToArray());
-
-          TagLib.File newTagFile = TagLib.File.Create(condensedPath);
-          newTagFile.Tag.Title = chapter.Title;
-          newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
-          newTagFile.Tag.Performers = new[] { txtArtist.Text };
-          newTagFile.Tag.Album = txtAlbum.Text;
-          newTagFile.Tag.Track = (uint)chapter.Track;
-          newTagFile.Save();
-        }
-      }
-      catch (Exception ex)
-      {
-        throw ex;
-      }
-      finally
-      {
-        RemoveTempFiles();
-      }
-    }
-
-    private void RemoveTempFiles()
-    {
-      DirectoryInfo temp = new DirectoryInfo(Path.Combine(txtFolder.Text, "temp"));
-      DirectoryInfo original = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
-
-      if (temp.Exists)
-      {
-        Log("Removing temp files");
-
-        if (temp.GetFiles().Count() == original.GetFiles().Count())
-        {
-          foreach (FileInfo fi in original.GetFiles())
-            fi.Delete();
-          original.Delete();
-          temp.MoveTo(original.FullName);
-        }
-        else
-        {
-          foreach (FileInfo fi in temp.GetFiles())
-            fi.Delete();
-          temp.Delete();
-        }
-      }
-    }
-
-    private List<byte> SplitFile(string filePath, TimeSpan start, TimeSpan stop)
+    private List<byte> ProcessFile(string filePath, TimeSpan start, TimeSpan stop)
     {
       TagLib.File file = TagLib.File.Create(filePath);
-      file.RemoveTags(TagTypes.AllTags);
-      file.Save();
-      List<byte> bytes = File.ReadAllBytes(filePath).ToList();
+      List<byte> fileBytes = File.ReadAllBytes(filePath).ToList();
+      int headerLength = fileBytes.IndexOf(0xFF);
+      List<byte> bytes = fileBytes.Skip(headerLength).ToList();
       double interval = file.Properties.Duration.TotalMilliseconds / bytes.Count;
 
       int skip = (int)(start.TotalMilliseconds / interval);
@@ -488,8 +386,6 @@ namespace MyMP3Merger
       if (_CancellationToken.IsCancellationRequested)
       {
         Log("Canceling...");
-
-        RemoveTempFiles();
 
         _CancellationToken.ThrowIfCancellationRequested();
       }

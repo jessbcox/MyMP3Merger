@@ -8,7 +8,6 @@ namespace MyMP3Merger
 {
   public enum Setting
   {
-    MergeOrSplit,
     Offset
   }
 }

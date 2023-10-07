@@ -21,12 +21,6 @@ namespace MyMP3Merger
       _ParentFolder = parentFolder;
       _Settings = LoadSettings(parentFolder);
 
-      if (_Settings.ContainsKey(Setting.MergeOrSplit))
-      {
-        rbMerge.Checked = _Settings[Setting.MergeOrSplit] == "Merge";
-        rbSplit.Checked = _Settings[Setting.MergeOrSplit] == "Split";
-      }
-
       if (_Settings.ContainsKey(Setting.Offset))
       {
         int.TryParse(_Settings[Setting.Offset], out int offset);
@@ -38,7 +32,6 @@ namespace MyMP3Merger
     {
       StringBuilder sb = new StringBuilder();
 
-      sb.AppendLine($"MergeOrSplit:{(rbMerge.Checked ? "Merge" : "Split")}");
       sb.AppendLine($"Offset:{nudOffset.Value}");
 
       string path = Path.Combine(DirectoryCheck(Path.Combine(_ParentFolder, "Meta")), "Settings.txt");
