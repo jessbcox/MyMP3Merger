@@ -155,14 +155,27 @@ namespace MyMP3Merger
 
         Log($"Processing file {track} of {files.Length} - {fi.Name}");
 
-        TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
-        newTagFile.Tag.Title = fi.Name.Replace(fi.Extension, "");
-        newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
-        newTagFile.Tag.Performers = new[] { txtArtist.Text };
-        newTagFile.Tag.Album = txtAlbum.Text;
-        newTagFile.Tag.Track = track++;
-        newTagFile.Save();
+        CreateTag(fi, track++);
       }
+    }
+
+    private void CreateTag(FileInfo fi, uint track)
+    {
+      CreateTag(fi.FullName, fi.Name.Replace(fi.Extension, ""), track);
+    }
+
+    private void CreateTag(string path, string title, uint track)
+    {
+      string artist = _Settings.ContainsKey(Setting.Artist) ? _Settings[Setting.Artist] : "";
+      string album = _Settings.ContainsKey(Setting.Album) ? _Settings[Setting.Album] : "";
+
+      TagLib.File tagFile = TagLib.File.Create(path);
+      tagFile.Tag.Title = title;
+      tagFile.Tag.AlbumArtists = new[] { artist };
+      tagFile.Tag.Performers = new[] { artist };
+      tagFile.Tag.Album = album;
+      tagFile.Tag.Track = track;
+      tagFile.Save();
     }
 
     private void OpenSettingsDialog()
@@ -209,13 +222,7 @@ namespace MyMP3Merger
         string condensedPath = Path.Combine(condensed, chapter.FileName(chapterList.Count));
         File.WriteAllBytes(condensedPath, newFile.ToArray());
 
-        TagLib.File newTagFile = TagLib.File.Create(condensedPath);
-        newTagFile.Tag.Title = chapter.Title;
-        newTagFile.Tag.AlbumArtists = new[] { txtArtist.Text };
-        newTagFile.Tag.Performers = new[] { txtArtist.Text };
-        newTagFile.Tag.Album = txtAlbum.Text;
-        newTagFile.Tag.Track = (uint)chapter.Track;
-        newTagFile.Save();
+        CreateTag(condensedPath, chapter.Title, (uint)chapter.Track);
       }
     }
 
@@ -367,17 +374,9 @@ namespace MyMP3Merger
         btnCancel.Enabled = enabled;
         txtFolder.Enabled = !enabled;
         btnOpenFolder.Enabled = !enabled;
-        txtArtist.Enabled = !enabled;
-        txtAlbum.Enabled = !enabled;
         gbAction.Enabled = !enabled;
         btnGo.Enabled = !enabled;
         btnClear.Enabled = !enabled;
-
-        if (enabled == false && (rbTitles.Checked || rbSettings.Checked))
-        {
-          txtArtist.Enabled = false;
-          txtAlbum.Enabled = false;
-        }
       }
     }
 
@@ -400,7 +399,7 @@ namespace MyMP3Merger
         DirectoryInfo di = new DirectoryInfo(txtFolder.Text);
         if (di.Exists)
           beginningFolder = di.FullName;
-        else
+        else //This is here to make it easier if there is a file included in the path
         {
           FileInfo fi = new FileInfo(txtFolder.Text);
           if (fi.Exists)
@@ -423,8 +422,6 @@ namespace MyMP3Merger
     private void btnClear_Click(object sender, EventArgs e)
     {
       txtFolder.Text = "";
-      txtAlbum.Text = "";
-      txtArtist.Text = "";
       txtLogs.Text = "";
       txtFolder.Focus();
     }
@@ -437,18 +434,6 @@ namespace MyMP3Merger
     private void txtFolder_Leave(object sender, EventArgs e)
     {
       txtFolder.Text = txtFolder.Text.Replace("\"", "");
-    }
-
-    private void rbTitles_CheckedChanged(object sender, EventArgs e)
-    {
-      txtArtist.Enabled = !rbTitles.Checked;
-      txtAlbum.Enabled = !rbTitles.Checked;
-    }
-
-    private void rbSettings_CheckedChanged(object sender, EventArgs e)
-    {
-      txtArtist.Enabled = !rbSettings.Checked;
-      txtAlbum.Enabled = !rbSettings.Checked;
     }
 
     private void Log(string text)

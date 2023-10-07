@@ -21,6 +21,12 @@ namespace MyMP3Merger
       _ParentFolder = parentFolder;
       _Settings = LoadSettings(parentFolder);
 
+      if (_Settings.ContainsKey(Setting.Artist))
+        txtArtist.Text = _Settings[Setting.Artist];
+
+      if (_Settings.ContainsKey(Setting.Album))
+        txtAlbum.Text = _Settings[Setting.Album];
+
       if (_Settings.ContainsKey(Setting.Offset))
       {
         int.TryParse(_Settings[Setting.Offset], out int offset);
@@ -32,6 +38,8 @@ namespace MyMP3Merger
     {
       StringBuilder sb = new StringBuilder();
 
+      sb.AppendLine($"Artist:{txtArtist.Text}");
+      sb.AppendLine($"Album:{txtAlbum.Text}");
       sb.AppendLine($"Offset:{nudOffset.Value}");
 
       string path = Path.Combine(DirectoryCheck(Path.Combine(_ParentFolder, "Meta")), "Settings.txt");

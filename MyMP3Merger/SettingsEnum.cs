@@ -8,6 +8,8 @@ namespace MyMP3Merger
 {
   public enum Setting
   {
+    Artist,
+    Album,
     Offset
   }
 }
