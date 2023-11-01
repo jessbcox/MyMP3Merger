@@ -296,7 +296,11 @@ namespace MyMP3Merger
 
         title = parts[0];
         location = parts[1];
+
+        if (parts.Count > 2)
         timeStr = parts[2];
+        else 
+          timeStr = "0";
 
         if (!TimeSpan.TryParse(timeStr, out time))
           throw new Exception($"Invalid timestamp on line {l.i + 1}");
