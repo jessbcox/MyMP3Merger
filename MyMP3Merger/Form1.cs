@@ -298,7 +298,7 @@ namespace MyMP3Merger
         location = parts[1];
 
         if (parts.Count > 2)
-        timeStr = parts[2];
+          timeStr = parts[2];
         else 
           timeStr = "0";
 
@@ -348,8 +348,8 @@ namespace MyMP3Merger
     private List<byte> ProcessFile(string filePath, TimeSpan start, TimeSpan stop)
     {
       TagLib.File file = TagLib.File.Create(filePath);
+      int headerLength = (int)file.InvariantStartPosition;
       List<byte> fileBytes = File.ReadAllBytes(filePath).ToList();
-      int headerLength = fileBytes.IndexOf(0xFF);
       List<byte> bytes = fileBytes.Skip(headerLength).ToList();
       double interval = file.Properties.Duration.TotalMilliseconds / bytes.Count;
 
