@@ -20,8 +20,14 @@ namespace MyMP3Merger
     public string FileName(int trackCount)
     {
       string trackNum = Track.ToString().PadLeft(trackCount.ToString().Length, '0');
+      string title = Title.Replace("\t", " ");
 
-      return $"{trackNum} - {Title}.mp3";
+      string[] illegals = new[] { "\\", "/", ":", "*", "?", "\"", "<", ">", "|" };
+
+      foreach (string illegal in illegals)
+        title = title.Replace(illegal, "_");
+
+      return $"{trackNum} - {title}.mp3";
     }
   }
 }
