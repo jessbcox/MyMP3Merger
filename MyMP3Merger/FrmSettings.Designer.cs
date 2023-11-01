@@ -55,14 +55,14 @@ namespace MyMP3Merger
       this.nudOffset.Location = new System.Drawing.Point(132, 65);
       this.nudOffset.Name = "nudOffset";
       this.nudOffset.Size = new System.Drawing.Size(125, 20);
-      this.nudOffset.TabIndex = 5;
+      this.nudOffset.TabIndex = 3;
       // 
       // btnSave
       // 
       this.btnSave.Location = new System.Drawing.Point(58, 91);
       this.btnSave.Name = "btnSave";
       this.btnSave.Size = new System.Drawing.Size(75, 23);
-      this.btnSave.TabIndex = 6;
+      this.btnSave.TabIndex = 4;
       this.btnSave.Text = "Save";
       this.btnSave.UseVisualStyleBackColor = true;
       this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -73,7 +73,7 @@ namespace MyMP3Merger
       this.btnCancel.Location = new System.Drawing.Point(139, 91);
       this.btnCancel.Name = "btnCancel";
       this.btnCancel.Size = new System.Drawing.Size(75, 23);
-      this.btnCancel.TabIndex = 7;
+      this.btnCancel.TabIndex = 5;
       this.btnCancel.Text = "Cancel";
       this.btnCancel.UseVisualStyleBackColor = true;
       this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -83,14 +83,14 @@ namespace MyMP3Merger
       this.txtAlbum.Location = new System.Drawing.Point(57, 39);
       this.txtAlbum.Name = "txtAlbum";
       this.txtAlbum.Size = new System.Drawing.Size(200, 20);
-      this.txtAlbum.TabIndex = 9;
+      this.txtAlbum.TabIndex = 2;
       // 
       // txtArtist
       // 
       this.txtArtist.Location = new System.Drawing.Point(57, 12);
       this.txtArtist.Name = "txtArtist";
       this.txtArtist.Size = new System.Drawing.Size(200, 20);
-      this.txtArtist.TabIndex = 8;
+      this.txtArtist.TabIndex = 1;
       // 
       // lblAlbum
       // 
@@ -98,7 +98,7 @@ namespace MyMP3Merger
       this.lblAlbum.Location = new System.Drawing.Point(12, 42);
       this.lblAlbum.Name = "lblAlbum";
       this.lblAlbum.Size = new System.Drawing.Size(39, 13);
-      this.lblAlbum.TabIndex = 11;
+      this.lblAlbum.TabIndex = 0;
       this.lblAlbum.Text = "Album:";
       // 
       // lblArtist
@@ -107,7 +107,7 @@ namespace MyMP3Merger
       this.lblArtist.Location = new System.Drawing.Point(12, 15);
       this.lblArtist.Name = "lblArtist";
       this.lblArtist.Size = new System.Drawing.Size(33, 13);
-      this.lblArtist.TabIndex = 10;
+      this.lblArtist.TabIndex = 0;
       this.lblArtist.Text = "Artist:";
       // 
       // FrmSettings
