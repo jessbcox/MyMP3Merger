@@ -16,6 +16,7 @@ namespace MyMP3Merger
 {
   public partial class Form1 : Form
   {
+    private const string _RemoveChapterName = "XRemoveX";
     private static CancellationTokenSource _TokenSource = null;
     private CancellationToken _CancellationToken = CancellationToken.None;
     private Dictionary<Setting, string> _Settings = null;
@@ -188,6 +189,7 @@ namespace MyMP3Merger
     {
       List<FileInfo> files = GetFiles();
       List<ChapterData> chapterList = GetChapterList(files);
+      List<byte> longTermBytes = new List<byte>();
 
       string condensed = DirectoryCheck(Path.Combine(txtFolder.Text, "Condensed"));
 
@@ -196,9 +198,16 @@ namespace MyMP3Merger
         CheckCancel();
 
         ChapterData chapter = chapterList[i];
-        Log($"Processing file {i + 1} of {chapterList.Count} - {chapter.Title}");
 
         List<byte> newFile = new List<byte>();
+
+        if (chapter.Title != _RemoveChapterName && longTermBytes.Any())
+        {
+          newFile.AddRange(longTermBytes);
+          longTermBytes = new List<byte>();
+        }
+        else if (chapter.Title != _RemoveChapterName)
+          Log($"Processing file {chapter.Track} of {chapterList.Max(x => x.Track)} - {chapter.Title}");
 
         if (chapter.Files.Count == 1)
           newFile = ProcessFile(chapter.Files.First().FullName, chapter.Time, i < chapterList.Count - 1 ? chapterList[i + 1].Time : new TimeSpan());
@@ -219,7 +228,18 @@ namespace MyMP3Merger
           }
         }
 
-        string condensedPath = Path.Combine(condensed, chapter.FileName(chapterList.Count));
+        if (chapter.Title == _RemoveChapterName)
+          continue;
+                
+        if (i + 2 < chapterList.Count //If there are at least 2 more chapters
+         && chapterList[i + 1].Title == _RemoveChapterName //And the next chapter's title it the remove chapter indicator
+         && chapterList[i + 2].Title == chapter.Title) //And the name of the chapter following the chapter to be removed is the same as the current chapter
+        {
+            longTermBytes.AddRange(newFile);
+            continue;
+        }//Otherwise save the current chapter as normal
+
+        string condensedPath = Path.Combine(condensed, chapter.FileName(chapterList.Max(x => x.Track)));
         File.WriteAllBytes(condensedPath, newFile.ToArray());
 
         CreateTag(condensedPath, chapter.Title, (uint)chapter.Track);
@@ -228,43 +248,7 @@ namespace MyMP3Merger
 
     private List<FileInfo> GetFiles()
     {
-      List<FileInfo> files = new List<FileInfo>();
-      FileInfo[] originalFiles = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original")).GetFiles("*.mp3", SearchOption.AllDirectories);
-      FileInfo[] editedFiles = new FileInfo[0];
-      FileInfo removeBeforeMerging = new FileInfo(Path.Combine(txtFolder.Text, "Meta", "Remove Before Merging.txt"));
-
-      files.AddRange(originalFiles.ToList());
-
-      DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Edited Files"));
-      if (di.Exists)
-        editedFiles = di.GetFiles("*.mp3", SearchOption.AllDirectories);
-
-      foreach (FileInfo fi in editedFiles)
-      {
-        //Get the original name of the edited file
-        string name = fi.Name;
-        int nameIndex = name.IndexOf(" ");
-        if (nameIndex > -1)
-          name = name.Substring(0, nameIndex) + ".mp3";
-
-        FileInfo existing = files.Where(x => x.Name == name).FirstOrDefault();
-        if (existing != null)
-          files.Remove(existing);
-
-        files.Add(fi);
-      }
-
-      if (removeBeforeMerging.Exists)
-      {
-        string[] lines = File.ReadAllLines(removeBeforeMerging.FullName);
-
-        foreach (string line in lines)
-        {
-          FileInfo existing = files.Where(x => x.Name == line + ".mp3").FirstOrDefault();
-          if (existing != null)
-            files.Remove(existing);
-        }
-      }
+      FileInfo[] files = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original")).GetFiles("*.mp3", SearchOption.AllDirectories);
 
       return files.OrderBy(x => x.Name).ToList();
     }
@@ -273,6 +257,7 @@ namespace MyMP3Merger
     {
       string[] lines = File.ReadAllLines(Path.Combine(txtFolder.Text, "Meta", "Chapter List.txt"));
       List<ChapterData> list = new List<ChapterData>();
+      int currentTrackNum = 1;
 
       TimeSpan offset = new TimeSpan();
       if (_Settings.ContainsKey(Setting.Offset))
@@ -287,6 +272,7 @@ namespace MyMP3Merger
         TimeSpan time = new TimeSpan();
         string line = l.line;
         int tildaIndex = line.IndexOf(" ~ ");
+        int track;
 
         if (tildaIndex > 0)
           line = line.Substring(0, tildaIndex);
@@ -305,9 +291,16 @@ namespace MyMP3Merger
         if (!TimeSpan.TryParse(timeStr, out time))
           throw new Exception($"Invalid timestamp on line {l.i + 1}");
 
+        if (title == _RemoveChapterName)
+          track = 0;
+        else if (list.LastOrDefault()?.Title == _RemoveChapterName && title == list.LastOrDefault(x => x.Track == currentTrackNum - 1)?.Title)
+          track = currentTrackNum - 1;
+        else
+          track = currentTrackNum++;
+
         ChapterData chapterData = new ChapterData
         {
-          Track = l.i + 1,
+          Track = track,
           Title = title,
           Location = location,
           Time = time
