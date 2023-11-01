@@ -86,7 +86,7 @@ namespace MyMP3Merger
       this.txtLogs.Name = "txtLogs";
       this.txtLogs.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
       this.txtLogs.Size = new System.Drawing.Size(377, 244);
-      this.txtLogs.TabIndex = 12;
+      this.txtLogs.TabIndex = 10;
       // 
       // btnCancel
       // 
@@ -95,7 +95,7 @@ namespace MyMP3Merger
       this.btnCancel.Location = new System.Drawing.Point(247, 76);
       this.btnCancel.Name = "btnCancel";
       this.btnCancel.Size = new System.Drawing.Size(75, 23);
-      this.btnCancel.TabIndex = 11;
+      this.btnCancel.TabIndex = 9;
       this.btnCancel.Text = "Cancel";
       this.btnCancel.UseVisualStyleBackColor = true;
       this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -106,7 +106,7 @@ namespace MyMP3Merger
       this.btnClear.Location = new System.Drawing.Point(166, 76);
       this.btnClear.Name = "btnClear";
       this.btnClear.Size = new System.Drawing.Size(75, 23);
-      this.btnClear.TabIndex = 10;
+      this.btnClear.TabIndex = 8;
       this.btnClear.Text = "Clear";
       this.btnClear.UseVisualStyleBackColor = true;
       this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
@@ -121,7 +121,7 @@ namespace MyMP3Merger
       this.gbAction.Location = new System.Drawing.Point(18, 38);
       this.gbAction.Name = "gbAction";
       this.gbAction.Size = new System.Drawing.Size(371, 32);
-      this.gbAction.TabIndex = 5;
+      this.gbAction.TabIndex = 3;
       this.gbAction.TabStop = false;
       // 
       // rbSettings
@@ -130,7 +130,7 @@ namespace MyMP3Merger
       this.rbSettings.Location = new System.Drawing.Point(255, 10);
       this.rbSettings.Name = "rbSettings";
       this.rbSettings.Size = new System.Drawing.Size(110, 17);
-      this.rbSettings.TabIndex = 8;
+      this.rbSettings.TabIndex = 6;
       this.rbSettings.Text = "Generate Settings";
       this.rbSettings.UseVisualStyleBackColor = true;
       // 
@@ -140,7 +140,7 @@ namespace MyMP3Merger
       this.rbRetag.Location = new System.Drawing.Point(168, 10);
       this.rbRetag.Name = "rbRetag";
       this.rbRetag.Size = new System.Drawing.Size(81, 17);
-      this.rbRetag.TabIndex = 7;
+      this.rbRetag.TabIndex = 5;
       this.rbRetag.Text = "Re-tag Files";
       this.rbRetag.UseVisualStyleBackColor = true;
       // 
@@ -150,7 +150,7 @@ namespace MyMP3Merger
       this.rbTitles.Location = new System.Drawing.Point(92, 10);
       this.rbTitles.Name = "rbTitles";
       this.rbTitles.Size = new System.Drawing.Size(70, 17);
-      this.rbTitles.TabIndex = 6;
+      this.rbTitles.TabIndex = 4;
       this.rbTitles.Text = "Get Titles";
       this.rbTitles.UseVisualStyleBackColor = true;
       // 
@@ -161,7 +161,7 @@ namespace MyMP3Merger
       this.rbMergeSplit.Location = new System.Drawing.Point(6, 10);
       this.rbMergeSplit.Name = "rbMergeSplit";
       this.rbMergeSplit.Size = new System.Drawing.Size(80, 17);
-      this.rbMergeSplit.TabIndex = 5;
+      this.rbMergeSplit.TabIndex = 3;
       this.rbMergeSplit.TabStop = true;
       this.rbMergeSplit.Text = "Merge/Split";
       this.rbMergeSplit.UseVisualStyleBackColor = true;
@@ -172,7 +172,7 @@ namespace MyMP3Merger
       this.btnGo.Location = new System.Drawing.Point(85, 76);
       this.btnGo.Name = "btnGo";
       this.btnGo.Size = new System.Drawing.Size(75, 23);
-      this.btnGo.TabIndex = 9;
+      this.btnGo.TabIndex = 7;
       this.btnGo.Text = "Go";
       this.btnGo.UseVisualStyleBackColor = true;
       this.btnGo.Click += new System.EventHandler(this.btnGo_Click);
@@ -180,10 +180,11 @@ namespace MyMP3Merger
       // btnClose
       // 
       this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-      this.btnClose.Location = new System.Drawing.Point(15, 160);
+      this.btnClose.Location = new System.Drawing.Point(15, 105);
       this.btnClose.Name = "btnClose";
       this.btnClose.Size = new System.Drawing.Size(75, 23);
-      this.btnClose.TabIndex = 13;
+      this.btnClose.TabIndex = 0;
+      this.btnClose.TabStop = false;
       this.btnClose.Text = "Close";
       this.btnClose.UseVisualStyleBackColor = true;
       this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
