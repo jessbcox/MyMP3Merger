@@ -209,7 +209,7 @@ namespace MyMP3Merger
         else if (chapter.Title != _RemoveChapterName)
           Log($"Processing file {chapter.Track} of {chapterList.Max(x => x.Track)} - {chapter.Title}");
 
-        if (chapter.Files.Count == 1)
+        if (chapter.Files.Count == 1 && !newFile.Any()) //If newFile already has bytes at this point then we don't want to override them
           newFile = ProcessFile(chapter.Files.First().FullName, chapter.Time, i < chapterList.Count - 1 ? chapterList[i + 1].Time : new TimeSpan());
         else
         {
