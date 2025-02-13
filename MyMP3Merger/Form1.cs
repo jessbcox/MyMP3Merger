@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -162,7 +163,12 @@ namespace MyMP3Merger
 
     private void CreateTag(FileInfo fi, uint track)
     {
-      CreateTag(fi.FullName, fi.Name.Replace(fi.Extension, ""), track);
+      string title = fi.Name.Replace(fi.Extension, "");
+      string regex = "(\\d{2,3} - )";
+
+      title = Regex.Replace(title, regex, "");
+
+      CreateTag(fi.FullName, title, track);
     }
 
     private void CreateTag(string path, string title, uint track)
