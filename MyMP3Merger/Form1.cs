@@ -74,6 +74,17 @@ namespace MyMP3Merger
     {
       Log("Getting titles");
 
+      string metaPath = DirectoryCheck(Path.Combine(txtFolder.Text, "Meta"));
+      string fileName = Path.Combine(metaPath, "Chapter List.txt");
+
+      if (new FileInfo(fileName).Exists)
+      {
+        DialogResult result = MessageBox.Show("A Chapter List file already exist. Overwrite?", "Warning", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+
+        if (result == DialogResult.Cancel)
+          return;
+      }
+
       DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
       FileInfo[] fis = di.GetFiles("*.mp3", SearchOption.AllDirectories);
       string xml = "<xml>";
@@ -140,8 +151,7 @@ namespace MyMP3Merger
         list.Add("End Credits - ");
       }
 
-      string metaPath = DirectoryCheck(Path.Combine(di.Parent.FullName, "Meta"));
-      File.WriteAllLines(Path.Combine(metaPath, "Chapter List.txt"), list);
+      File.WriteAllLines(fileName, list);
     }
 
     private void Retag()
