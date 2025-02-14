@@ -359,7 +359,7 @@ namespace MyMP3Merger
       TagLib.File file = TagLib.File.Create(filePath);
       int headerLength = (int)file.InvariantStartPosition;
       List<byte> fileBytes = File.ReadAllBytes(filePath).ToList();
-      List<byte> bytes = fileBytes;//.Skip(headerLength).ToList();
+      List<byte> bytes = fileBytes.Skip(headerLength).ToList();
       double interval = file.Properties.Duration.TotalMilliseconds / bytes.Count;
 
       int skip = (int)(start.TotalMilliseconds / interval);
