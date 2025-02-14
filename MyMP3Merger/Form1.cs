@@ -359,7 +359,7 @@ namespace MyMP3Merger
       TagLib.File file = TagLib.File.Create(filePath);
       int headerLength = (int)file.InvariantStartPosition;
       List<byte> fileBytes = File.ReadAllBytes(filePath).ToList();
-      List<byte> bytes = fileBytes.Skip(headerLength).ToList();
+      List<byte> bytes = fileBytes;//.Skip(headerLength).ToList();
       double interval = file.Properties.Duration.TotalMilliseconds / bytes.Count;
 
       int skip = (int)(start.TotalMilliseconds / interval);
@@ -397,8 +397,6 @@ namespace MyMP3Merger
     {
       if (_CancellationToken.IsCancellationRequested)
       {
-        Log("Canceling...");
-
         _CancellationToken.ThrowIfCancellationRequested();
       }
     }
@@ -441,6 +439,8 @@ namespace MyMP3Merger
 
     private void btnCancel_Click(object sender, EventArgs e)
     {
+      Log("Canceling...");
+
       _TokenSource?.Cancel();
     }
 
