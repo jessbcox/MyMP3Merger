@@ -86,5 +86,10 @@ namespace MyMP3Merger
 
       return settings;
     }
+
+    public static bool ToBool(this string str)
+    {
+      return Convert.ToBoolean(str);
+    }
   }
 }
