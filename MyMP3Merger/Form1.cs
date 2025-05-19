@@ -85,69 +85,89 @@ namespace MyMP3Merger
           return;
       }
 
-      DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
-      FileInfo[] fis = di.GetFiles("*.mp3", SearchOption.AllDirectories);
-      string xml = "<xml>";
-      string location = fis.First().Name.Replace(fis.First().Extension, "");
-      location = location.Substring(0, location.Length - 2);
-
-      foreach (FileInfo fi in fis)
-      {
-        CheckCancel();
-
-        TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
-        List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
-        Frame frame = frames.FirstOrDefault(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
-
-        if (frame != null)
-          xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
-      }
-
-      CheckCancel();
-
-      xml += "</xml>";
-
       List<string> list = new List<string>();
-      XDocument doc = XDocument.Parse(xml);
-      List<XElement> markers = doc.Elements("xml").Elements("Marker").ToList();
-      TimeSpan previous = new TimeSpan();
-      TimeSpan cmpPrevious = new TimeSpan(1);
-      int part = 0;
+      DirectoryInfo di = new DirectoryInfo(Path.Combine(txtFolder.Text, "Original"));
+      FileInfo[] fis = di.GetFiles("*.mp3");
+      DirectoryInfo[] dis = di.GetDirectories();
 
-      foreach (XElement marker in markers)
+      if (fis.Any())
       {
+        string xml = "<xml>";
+        string location = fis.First().Name.Replace(fis.First().Extension, "");
+        location = location.Substring(0, location.Length - 2);
+
+        foreach (FileInfo fi in fis)
+        {
+          CheckCancel();
+
+          TagLib.File newTagFile = TagLib.File.Create(fi.FullName);
+          List<Frame> frames = ((TagLib.Id3v2.Tag)((TagLib.NonContainer.Tag)((TagLib.NonContainer.File)newTagFile).Tag).Tags[0]).GetFrames<Frame>().ToList();
+          Frame frame = frames.FirstOrDefault(x => x.ToString().StartsWith("[OverDrive MediaMarkers]"));
+
+          if (frame != null)
+            xml += frame.ToString().Replace("[OverDrive MediaMarkers] <Markers>", "").Replace("</Markers>", "");
+        }
+
         CheckCancel();
 
-        string name = marker.Element("Name").Value;
-        string timeStr = marker.Element("Time").Value;
+        xml += "</xml>";
 
-        string[] parts = timeStr.Split(':');
-        int mins = int.Parse(parts[0]);
+        XDocument doc = XDocument.Parse(xml);
+        List<XElement> markers = doc.Elements("xml").Elements("Marker").ToList();
+        TimeSpan previous = new TimeSpan();
+        TimeSpan cmpPrevious = new TimeSpan(1);
+        int part = 0;
 
-        if (mins < 60)
-          timeStr = $"00:{timeStr}";
-        else
-          timeStr = $"01:{mins - 60:00}:{parts[1]}";
+        foreach (XElement marker in markers)
+        {
+          CheckCancel();
 
-        TimeSpan time = TimeSpan.Parse(timeStr);
+          string name = marker.Element("Name").Value;
+          string timeStr = marker.Element("Time").Value;
 
-        if (previous == cmpPrevious)
+          string[] parts = timeStr.Split(':');
+          int mins = int.Parse(parts[0]);
+
+          if (mins < 60)
+            timeStr = $"00:{timeStr}";
+          else
+            timeStr = $"01:{mins - 60:00}:{parts[1]}";
+
+          TimeSpan time = TimeSpan.Parse(timeStr);
+
+          if (previous == cmpPrevious)
+            previous = time;
+
+          if (time <= previous)
+            part++;
+
           previous = time;
 
-        if (time <= previous)
-          part++;
+          string timeFormat = time == new TimeSpan() ? "hh\\:mm\\:ss\\.fff" : "hh\\:mm\\:ss\\.";
+          list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
+        }
 
-        previous = time;
-
-        string timeFormat = time == new TimeSpan() ? "hh\\:mm\\:ss\\.fff" : "hh\\:mm\\:ss\\.";
-        list.Add($"{name} - {location}{part:00} - {time.ToString(timeFormat)}");
+        CheckCancel();
       }
+      else if (dis.Any() && _Settings[Setting.EndOfDisc].ToBool())
+        for (int i = 0; i < dis.Count(); i++)
+        {
+          DirectoryInfo d = dis[i];
 
-      CheckCancel();
+          if (i > 0)
+            list.Add($" - {i:00}-01 - 00:00:05.");
 
-      if (list.Count() == 0)
+          if (i < dis.Count())
+          {
+            string lastFileName = d.GetFiles().ToList().Last().Name.Replace(".mp3", "");
+
+            list.Add($"XRemoveX - {lastFileName} - 00:0");
+          }
+        }
+
+      if (list.Count() == 0 || _Settings[Setting.EndOfDisc].ToBool())
       {
-        list.Add("Opening Credits - ");
+        list.Insert(0, "Opening Credits - ");
         list.Add("End Credits - ");
       }
 

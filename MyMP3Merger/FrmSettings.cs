@@ -32,6 +32,12 @@ namespace MyMP3Merger
         int.TryParse(_Settings[Setting.Offset], out int offset);
         nudOffset.Value = offset;
       }
+
+      if (_Settings.ContainsKey(Setting.EndOfDisc)) 
+      {
+        bool.TryParse(_Settings[Setting.EndOfDisc], out bool endOfDisc);
+        chkDiscEnd.Checked = endOfDisc;
+      }
     }
 
     private void btnSave_Click(object sender, EventArgs e)
@@ -41,6 +47,7 @@ namespace MyMP3Merger
       sb.AppendLine($"Artist:{txtArtist.Text}");
       sb.AppendLine($"Album:{txtAlbum.Text}");
       sb.AppendLine($"Offset:{nudOffset.Value}");
+      sb.AppendLine($"EndOfDisc:{chkDiscEnd.Checked}");
 
       string path = Path.Combine(DirectoryCheck(Path.Combine(_ParentFolder, "Meta")), "Settings.txt");
       File.WriteAllText(path, sb.ToString());

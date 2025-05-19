@@ -10,6 +10,7 @@ namespace MyMP3Merger
   {
     Artist,
     Album,
-    Offset
+    Offset,
+    EndOfDisc
   }
 }

@@ -38,6 +38,7 @@ namespace MyMP3Merger
       this.txtArtist = new System.Windows.Forms.TextBox();
       this.lblAlbum = new System.Windows.Forms.Label();
       this.lblArtist = new System.Windows.Forms.Label();
+      this.chkDiscEnd = new System.Windows.Forms.CheckBox();
       ((System.ComponentModel.ISupportInitialize)(this.nudOffset)).BeginInit();
       this.SuspendLayout();
       // 
@@ -59,7 +60,8 @@ namespace MyMP3Merger
       // 
       // btnSave
       // 
-      this.btnSave.Location = new System.Drawing.Point(58, 91);
+      this.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+      this.btnSave.Location = new System.Drawing.Point(58, 114);
       this.btnSave.Name = "btnSave";
       this.btnSave.Size = new System.Drawing.Size(75, 23);
       this.btnSave.TabIndex = 4;
@@ -69,8 +71,9 @@ namespace MyMP3Merger
       // 
       // btnCancel
       // 
+      this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
       this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-      this.btnCancel.Location = new System.Drawing.Point(139, 91);
+      this.btnCancel.Location = new System.Drawing.Point(139, 114);
       this.btnCancel.Name = "btnCancel";
       this.btnCancel.Size = new System.Drawing.Size(75, 23);
       this.btnCancel.TabIndex = 5;
@@ -110,13 +113,24 @@ namespace MyMP3Merger
       this.lblArtist.TabIndex = 0;
       this.lblArtist.Text = "Artist:";
       // 
+      // chkDiscEnd
+      // 
+      this.chkDiscEnd.AutoSize = true;
+      this.chkDiscEnd.Location = new System.Drawing.Point(15, 91);
+      this.chkDiscEnd.Name = "chkDiscEnd";
+      this.chkDiscEnd.Size = new System.Drawing.Size(124, 17);
+      this.chkDiscEnd.TabIndex = 6;
+      this.chkDiscEnd.Text = "\"End/Start of Disc\"?";
+      this.chkDiscEnd.UseVisualStyleBackColor = true;
+      // 
       // FrmSettings
       // 
       this.AcceptButton = this.btnSave;
       this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
       this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
       this.CancelButton = this.btnCancel;
-      this.ClientSize = new System.Drawing.Size(269, 126);
+      this.ClientSize = new System.Drawing.Size(269, 149);
+      this.Controls.Add(this.chkDiscEnd);
       this.Controls.Add(this.txtAlbum);
       this.Controls.Add(this.txtArtist);
       this.Controls.Add(this.lblAlbum);
@@ -144,6 +158,7 @@ namespace MyMP3Merger
     private System.Windows.Forms.TextBox txtArtist;
     private System.Windows.Forms.Label lblAlbum;
     private System.Windows.Forms.Label lblArtist;
+    private System.Windows.Forms.CheckBox chkDiscEnd;
   }
 }
 
