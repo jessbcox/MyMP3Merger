@@ -174,9 +174,7 @@ namespace MyMP3Merger
     private void CreateTag(FileInfo fi, uint track)
     {
       string title = fi.Name.Replace(fi.Extension, "");
-      string regex = "(\\d{2,3} - )";
-
-      title = Regex.Replace(title, regex, "");
+      title = title.Substring(title.IndexOf("-") +  2);
 
       CreateTag(fi.FullName, title, track);
     }
