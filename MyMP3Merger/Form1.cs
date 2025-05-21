@@ -155,7 +155,7 @@ namespace MyMP3Merger
           DirectoryInfo d = dis[i];
 
           if (i > 0)
-            list.Add($" - {i:00}-01 - 00:00:05.");
+            list.Add($" - {i + 1:00}-01 - 00:00:05.");
 
           if (i < dis.Count())
           {
